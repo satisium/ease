@@ -10,4 +10,4 @@ permissions:
 
 jobs:
   release:
-    uses: satisium/.github/.github/workflows/release.yml@main
+    uses: satisium/.github/.github/workflows/release.yml@v1
