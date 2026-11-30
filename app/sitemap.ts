@@ -2,6 +2,8 @@ import { MetadataRoute } from "next"
 import { PRODUCT, SITE_URL } from "@/lib/config"
 import { LEGAL } from "@/config/site"
 
+export const dynamic = "force-static"
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseDate = new Date(LEGAL.updated || "2026-01-01")
 

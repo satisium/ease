@@ -3,22 +3,47 @@
   "entry": [
     "app/**/{page,layout,route,error,global-error,not-found,loading,manifest,robots,sitemap,icon,apple-icon}.{ts,tsx}",
     "scripts/*.mjs",
-    "registry/index.ts",
-    "source.config.ts",
-    "next.config.mjs",
-    "eslint.config.mjs",
-    "postcss.config.mjs"
+    "core/index.ts",
+    "core/registry/tracks/index.ts",
+    "core/store/create-ease-store.ts",
+    "lib/analytics.ts",
+    "lib/config.ts",
+    "lib/motion.ts",
+    "lib/routes.ts",
+    "lib/social-links.ts"
   ],
   "project": ["**/*.{ts,tsx,mjs}"],
-  "ignore": [".source/**", "public/**", "content/**", ".next/**"],
+  "ignore": [
+    "components/callout.tsx",
+    "components/code-block/**",
+    "components/command-block.tsx",
+    "components/icons.tsx",
+    "components/mdx-components.tsx",
+    "components/mdx/**",
+    "components/studio/modes/audition/right-flank/archetype-laws.ts",
+    "components/studio/modes/audition/right-flank/sponsor-ad-slab.tsx",
+    "components/ui/**",
+    "hooks/use-media-query.ts",
+    "hooks/use-scroll-spy.ts",
+    "hooks/use-track-event.ts",
+    "lib/nav.ts",
+    "lib/pricing.ts",
+    "postcss.config.mjs",
+    "store/index.ts"
+  ],
   "ignoreDependencies": [
-    "tailwindcss",
-    "@tailwindcss/postcss",
+    "@gsap/react",
+    "@lhci/cli",
+    "@next/third-parties",
     "@tailwindcss/typography",
-    "tw-animate-css",
+    "@testing-library/user-event",
+    "fumadocs-core",
+    "fumadocs-mdx",
+    "gsap",
+    "lucide-react",
     "shadcn",
-    "eslint-config-next",
-    "prettier-plugin-tailwindcss"
+    "tailwindcss",
+    "tw-animate-css"
   ],
   "ignoreExportsUsedInFile": true
 }

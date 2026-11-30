@@ -2,7 +2,7 @@ import { NextResponse } from "next/server"
 
 import { features } from "@/lib/env"
 
-export const dynamic = "force-dynamic"
+export const dynamic = "force-static"
 
 /** Liveness + which optional integrations are live. Never exposes secret values. */
 export async function GET() {

@@ -1,6 +1,8 @@
 import { MetadataRoute } from "next"
 import { PRODUCT } from "@/lib/config"
 
+export const dynamic = "force-static"
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: PRODUCT.name,
