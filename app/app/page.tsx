@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import { cookies } from "next/headers"
 import { StudioShell } from "@/components/studio/studio-shell"
 import { EaseStoreProvider } from "@/hooks/use-ease-store"
 import { PRODUCT } from "@/lib/config"
@@ -15,12 +14,9 @@ export const metadata: Metadata = {
   title: { absolute: "Ease | Satisium" },
 }
 
-export default async function AppPage() {
-  const cookieStore = await cookies()
-  const rawHash = cookieStore.get("ease_hash")?.value
-
+export default function AppPage() {
   return (
-    <EaseStoreProvider initialHash={rawHash}>
+    <EaseStoreProvider>
       <StudioShell />
     </EaseStoreProvider>
   )

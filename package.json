@@ -28,8 +28,10 @@
   ],
   "scripts": {
     "dev": "next dev --turbo",
+    "prebuild": "node scripts/gen-headers.mjs",
     "build": "next build",
     "start": "next start",
+    "gen:headers": "node scripts/gen-headers.mjs",
     "analyze": "ANALYZE=true pnpm build",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

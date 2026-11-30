@@ -4,7 +4,7 @@ import { readFile } from "fs/promises"
 import path from "path"
 import { logger } from "@/lib/logger"
 
-export const runtime = "nodejs"
+export const dynamic = "force-static"
 
 async function loadFont() {
   const fontPath = path.join(

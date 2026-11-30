@@ -10,13 +10,11 @@ declare global {
 
 export function isAnalyticsEnabled(
   nodeEnv: string | undefined = process.env.NODE_ENV,
-  vercelEnv: string | undefined = process.env.NEXT_PUBLIC_VERCEL_ENV
+  appEnv: string | undefined = process.env.NEXT_PUBLIC_APP_ENV,
+  cfPagesBranch: string | undefined = process.env.NEXT_PUBLIC_CF_PAGES_BRANCH
 ): boolean {
-  return (
-    nodeEnv === "production" &&
-    vercelEnv !== "preview" &&
-    vercelEnv !== "development"
-  )
+  if (nodeEnv !== "production") return false
+  return cfPagesBranch === "main" || appEnv === "production"
 }
 
 export function initGa4(
@@ -99,7 +97,10 @@ export async function trackEvent(
   if (typeof window === "undefined" || !isAnalyticsEnabled()) return
   if (!hasConsent()) return
 
-  if (process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN) {
+  if (
+    process.env.NEXT_PUBLIC_POSTHOG_KEY ||
+    process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN
+  ) {
     posthog.capture(eventName, properties)
   }
 

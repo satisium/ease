@@ -16,11 +16,15 @@ export function CSPostHogProvider({ children }: { children: React.ReactNode }) {
     if (!isAnalyticsEnabled()) return
 
     if (status === "accepted" || hasConsent()) {
-      if (process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN) {
-        posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN, {
-          api_host: "/ingest",
-          ui_host:
-            process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.posthog.com",
+      const posthogKey =
+        process.env.NEXT_PUBLIC_POSTHOG_KEY ||
+        process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN
+
+      if (posthogKey) {
+        posthog.init(posthogKey, {
+          api_host:
+            process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com",
+          ui_host: "https://us.posthog.com",
           capture_pageview: false,
           capture_pageleave: true,
           capture_exceptions: true,
