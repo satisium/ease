@@ -7,7 +7,6 @@ import {
   Newsreader,
 } from "next/font/google"
 import { Suspense } from "react"
-import { Analytics } from "@vercel/analytics/next"
 import localFont from "next/font/local"
 
 import "./globals.css"
@@ -284,7 +283,6 @@ export default function RootLayout({
             <PostHogPageView />
             <WebVitals />
           </Suspense>
-          <Analytics />
           <GoogleAnalytics />
           {children}
         </RootProviders>
