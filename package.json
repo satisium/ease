@@ -37,6 +37,7 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "doctor": "node scripts/doctor.mjs",
+    "doctor:invariants": "node scripts/doctor.mjs --invariants-only",
     "check:doctor": "node scripts/doctor.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
