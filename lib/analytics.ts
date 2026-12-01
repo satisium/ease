@@ -14,6 +14,8 @@ export function isAnalyticsEnabled(
   cfPagesBranch: string | undefined = process.env.NEXT_PUBLIC_CF_PAGES_BRANCH
 ): boolean {
   if (nodeEnv !== "production") return false
+  if (cfPagesBranch && cfPagesBranch !== "main") return false
+  if (appEnv && appEnv !== "production") return false
   return cfPagesBranch === "main" || appEnv === "production"
 }
 
@@ -97,16 +99,12 @@ export async function trackEvent(
   if (typeof window === "undefined" || !isAnalyticsEnabled()) return
   if (!hasConsent()) return
 
-  if (
-    process.env.NEXT_PUBLIC_POSTHOG_KEY ||
-    process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN
-  ) {
+  if (process.env.NEXT_PUBLIC_POSTHOG_KEY) {
     posthog.capture(eventName, properties)
   }
 
   if (
-    (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ||
-      process.env.NEXT_PUBLIC_GA_ID) &&
+    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID &&
     typeof window.gtag === "function"
   ) {
     window.gtag("event", eventName, properties ?? {})

@@ -30,7 +30,7 @@ function PageViewTracker({ gaId }: { gaId: string }) {
 
 export function GoogleAnalytics() {
   const { status } = useConsent()
-  const gaId = env.NEXT_PUBLIC_GA_MEASUREMENT_ID || env.NEXT_PUBLIC_GA_ID
+  const gaId = env.NEXT_PUBLIC_GA_MEASUREMENT_ID
   const enabled = isAnalyticsEnabled() && Boolean(gaId)
 
   useEffect(() => {

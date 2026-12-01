@@ -4,7 +4,10 @@ import { expect, test } from "@playwright/test"
 const ROUTES = ["/app", "/privacy", "/terms", "/cookies"]
 
 for (const route of ROUTES) {
-  test(`${route} renders without console errors`, async ({ page }) => {
+  test(`${route} renders without console errors`, async ({
+    page,
+    isMobile,
+  }) => {
     const errors: string[] = []
     page.on("console", (message) => {
       if (message.type() === "error") {
@@ -26,7 +29,13 @@ for (const route of ROUTES) {
 
     await page.goto(route)
     if (route === "/app") {
-      await expect(page.locator("main").first()).toBeVisible()
+      if (isMobile) {
+        await expect(
+          page.getByRole("heading", { name: "Satisium Ease" })
+        ).toBeVisible()
+      } else {
+        await expect(page.locator("main").first()).toBeVisible()
+      }
     } else {
       await expect(page.locator("h1, h2").first()).toBeVisible()
     }
