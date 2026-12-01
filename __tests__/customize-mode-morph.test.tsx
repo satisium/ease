@@ -49,7 +49,7 @@ describe("Phase C Master Integration: Mode 1 <-> Mode 2 In-Place Morph (Step C-5
 
     // Anchors are continuously mounted: BrandSlab, PresetCatalog, TimelineConsole, CompareQueueSlab, Export
     expect(screen.getByText("Ease")).toBeDefined()
-    expect(screen.getByText("v1.0")).toBeDefined()
+    expect(screen.getByText(/^v\d+\.\d+\.\d+$/)).toBeDefined()
     expect(screen.getByLabelText("Preset Catalog")).toBeDefined()
     expect(screen.getByLabelText("Play animation")).toBeDefined()
     expect(screen.getByLabelText("Compare Queue")).toBeDefined()
