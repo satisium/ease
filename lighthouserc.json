@@ -1,12 +1,8 @@
 {
   "ci": {
     "collect": {
-      "startServerCommand": "pnpm start",
-      "url": [
-        "http://localhost:3000/",
-        "http://localhost:3000/docs",
-        "http://localhost:3000/docs/getting-started/installation"
-      ],
+      "startServerCommand": "node scripts/serve-out.mjs",
+      "url": ["http://localhost:3000/", "http://localhost:3000/app"],
       "numberOfRuns": 1
     },
     "assert": {
