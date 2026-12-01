@@ -10,12 +10,10 @@ const clientSchema = z.object({
   NEXT_PUBLIC_SITE_URL: z.string().url().default("http://localhost:3000"),
   NEXT_PUBLIC_DOCS_LAYOUT: z.enum(["spatial", "three-pane"]).default("spatial"),
   NEXT_PUBLIC_POSTHOG_KEY: z.string().optional(),
-  NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: z.string().optional(),
   NEXT_PUBLIC_POSTHOG_HOST: z
     .string()
     .url()
     .default("https://us.i.posthog.com"),
-  NEXT_PUBLIC_GA_ID: z.string().optional(),
   NEXT_PUBLIC_GA_MEASUREMENT_ID: z.string().optional(),
   NEXT_PUBLIC_APP_ENV: z.string().optional(),
   NEXT_PUBLIC_CF_PAGES_BRANCH: z.string().optional(),
@@ -28,7 +26,6 @@ const serverSchema = z.object({
     .enum(["development", "test", "production"])
     .default("development"),
   GIT_TOKEN: z.string().optional(),
-  SENTRY_DSN: z.string().optional(),
 })
 
 // Static property access only. Next.js inlines NEXT_PUBLIC_* at build time and cannot
@@ -37,10 +34,7 @@ const clientRaw = {
   NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
   NEXT_PUBLIC_DOCS_LAYOUT: process.env.NEXT_PUBLIC_DOCS_LAYOUT,
   NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
-  NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN:
-    process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN,
   NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,
-  NEXT_PUBLIC_GA_ID: process.env.NEXT_PUBLIC_GA_ID,
   NEXT_PUBLIC_GA_MEASUREMENT_ID: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
   NEXT_PUBLIC_APP_ENV: process.env.NEXT_PUBLIC_APP_ENV,
   NEXT_PUBLIC_CF_PAGES_BRANCH: process.env.NEXT_PUBLIC_CF_PAGES_BRANCH,
@@ -79,7 +73,6 @@ export const env = {
         {
           NODE_ENV: process.env.NODE_ENV,
           GIT_TOKEN: process.env.GIT_TOKEN,
-          SENTRY_DSN: process.env.SENTRY_DSN,
         },
         "server"
       )
@@ -88,10 +81,8 @@ export const env = {
 
 /** Feature switches — never gate UI on raw process.env. */
 export const features = {
-  analytics: Boolean(
-    env.NEXT_PUBLIC_POSTHOG_KEY || env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN
-  ),
-  ga: Boolean(env.NEXT_PUBLIC_GA_MEASUREMENT_ID || env.NEXT_PUBLIC_GA_ID),
-  errorTracking: Boolean(env.SENTRY_DSN || env.NEXT_PUBLIC_SENTRY_DSN),
+  analytics: Boolean(env.NEXT_PUBLIC_POSTHOG_KEY),
+  ga: Boolean(env.NEXT_PUBLIC_GA_MEASUREMENT_ID),
+  errorTracking: Boolean(env.NEXT_PUBLIC_SENTRY_DSN),
   lastModified: Boolean(env.GIT_TOKEN),
 } as const

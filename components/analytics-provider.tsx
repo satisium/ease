@@ -16,9 +16,7 @@ export function CSPostHogProvider({ children }: { children: React.ReactNode }) {
     if (!isAnalyticsEnabled()) return
 
     if (status === "accepted" || hasConsent()) {
-      const posthogKey =
-        process.env.NEXT_PUBLIC_POSTHOG_KEY ||
-        process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN
+      const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY
 
       if (posthogKey) {
         posthog.init(posthogKey, {
