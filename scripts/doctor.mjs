@@ -8,6 +8,7 @@ import path from "path"
 import { fileURLToPath } from "url"
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..")
+const invariantsOnly = process.argv.includes("--invariants-only")
 const problems = []
 const warnings = []
 const passed = []
@@ -15,6 +16,117 @@ const passed = []
 const abs = (p) => path.join(ROOT, p)
 const exists = (p) => fs.existsSync(abs(p))
 const read = (p) => fs.readFileSync(abs(p), "utf-8")
+
+function walkDir(dir) {
+  if (!exists(dir)) return []
+  const out = []
+  for (const entry of fs.readdirSync(abs(dir), { withFileTypes: true })) {
+    const rel = `${dir}/${entry.name}`
+    if (entry.isDirectory()) out.push(...walkDir(rel))
+    else out.push(rel)
+  }
+  return out
+}
+
+function runInvariants() {
+  const invFailures = []
+
+  const scanTargets = [
+    ...walkDir("app"),
+    ...walkDir("components"),
+    ...walkDir("lib"),
+    ...walkDir("core"),
+    ...walkDir("hooks"),
+    ...walkDir("store"),
+    ...walkDir("config"),
+    ...walkDir(".github"),
+    ".env.example",
+    "package.json",
+  ]
+  for (const rel of scanTargets) {
+    if (!exists(rel)) continue
+    const content = read(rel)
+    if (content.includes("NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION")) {
+      invFailures.push(
+        `Legacy verification violation: NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION found in ${rel}.`
+      )
+    }
+    if (/vercel/i.test(content)) {
+      invFailures.push(`Forbidden platform reference: "vercel" found in ${rel}.`)
+    }
+  }
+
+  for (const seoRel of ["app/sitemap.ts", "app/robots.ts"]) {
+    if (!exists(seoRel)) {
+      invFailures.push(`Missing required SEO route: "${seoRel}".`)
+      continue
+    }
+    const seoContent = read(seoRel)
+    if (!seoContent.includes("SITE_URL")) {
+      invFailures.push(`SEO invariant failed: ${seoRel} must use SITE_URL.`)
+    }
+    if (/https:\/\//.test(seoContent)) {
+      invFailures.push(
+        `SEO invariant failed: ${seoRel} must not hardcode literal https:// URLs.`
+      )
+    }
+  }
+
+  if (!exists("public/_headers")) {
+    invFailures.push('Missing required file on disk: "public/_headers".')
+  } else {
+    const headersContent = read("public/_headers")
+    if (
+      !/https:\/\/:project\.pages\.dev\/\*\r?\n\s+X-Robots-Tag:\s*noindex\b/.test(
+        headersContent
+      )
+    ) {
+      invFailures.push(
+        'Headers invariant failed: public/_headers must declare "https://:project.pages.dev/*" with "X-Robots-Tag: noindex".'
+      )
+    }
+    const requiredDomains = [
+      "www.googletagmanager.com",
+      "www.google-analytics.com",
+      "region1.google-analytics.com",
+      "*.google-analytics.com",
+      "*.analytics.google.com",
+      "us.i.posthog.com",
+      "us-assets.i.posthog.com",
+    ]
+    for (const domain of requiredDomains) {
+      if (!headersContent.includes(domain)) {
+        invFailures.push(
+          `Headers CSP invariant failed: public/_headers missing required telemetry domain "${domain}".`
+        )
+      }
+    }
+    for (const banned of ["'unsafe-eval'", "cdn.jsdelivr.net"]) {
+      if (headersContent.includes(banned)) {
+        invFailures.push(
+          `Headers CSP invariant failed: public/_headers contains banned pattern "${banned}".`
+        )
+      }
+    }
+  }
+
+  return invFailures
+}
+
+if (invariantsOnly) {
+  console.log("\n▶ Running repository invariants...")
+  const invFailures = runInvariants()
+  if (invFailures.length > 0) {
+    for (const f of invFailures) console.error(`  ✗ ${f}`)
+    process.exit(1)
+  }
+  console.log("  ✓ Clean env/platform surface (zero site-verification or vercel refs)")
+  console.log("  ✓ Dynamic SEO routes (app/sitemap.ts & app/robots.ts use SITE_URL)")
+  console.log(
+    "  ✓ Security headers & CSP (GA4 + PostHog domains, pages.dev noindex, zero unsafe-eval)"
+  )
+  process.exit(0)
+}
 
 // 1 — runtime
 const major = Number(process.versions.node.split(".")[0])
@@ -151,6 +263,12 @@ else {
     `Forbidden domain detected (Satisium is strictly 'satisium.com'):\n    ${domainOffenders.join("\n    ")}`
   )
 }
+
+const invFailures = runInvariants()
+if (invFailures.length === 0)
+  passed.push("telemetry, SEO & security header invariants")
+else
+  problems.push(...invFailures)
 
 
 // report
