@@ -1,7 +1,12 @@
 "use client"
 
 import * as React from "react"
+import packageJson from "@/package.json"
 import { SatisiumLogo } from "@/components/satisium-logo"
+
+const APP_VERSION = (
+  process.env.NEXT_PUBLIC_APP_VERSION || packageJson.version
+).replace(/^v/, "")
 
 export function BrandSlab() {
   return (
@@ -26,7 +31,7 @@ export function BrandSlab() {
               </span>
             </div>
             <span className="font-sans text-[11px] font-normal text-muted-foreground">
-              v1.0
+              {`v${APP_VERSION}`}
             </span>
           </div>
         </div>

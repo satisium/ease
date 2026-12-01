@@ -127,8 +127,15 @@ When instructing or acting as an AI agent to build a specific app, studio, or Sa
 
 1. `pnpm verify` passes, `pnpm doctor` reports no problems.
 2. Docs updated when behaviour changed; `pnpm changeset` when the user can see the change.
-3. Route or screenshot included in the PR description (templates in `.github/PULL_REQUEST_TEMPLATE/`).
+3. Route or screenshot included in the PR description (inherited from `satisium/.github/.github/PULL_REQUEST_TEMPLATE.md`).
 4. Dead code and unused exports removed (`pnpm knip`).
+
+## Git & Release Protocol
+
+- **Branches:** `<type>/<kebab-case-slug>` (`feat/`, `fix/`, `chore/`, `docs/`, `refactor/`). Never commit or push directly to `main`.
+- **PR Titles:** Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `!:`), validated by CI.
+- **Merges:** Squash-only merges (`PR_TITLE`, blank commit body) with automatic branch deletion.
+- **Releases:** Atomic build-injected SemVer via `satisium/.github` `deploy-pages.yml@v1` (`NEXT_PUBLIC_APP_VERSION` injected before `pnpm build`; GitHub Release sealed only after Cloudflare Direct Upload succeeds).
 
 ## Layout map
 
