@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 
-import { features } from "@/lib/env"
+import { env, features } from "@/lib/env"
 
 export const dynamic = "force-static"
 
@@ -10,7 +10,7 @@ export async function GET() {
     status: "ok",
     timestamp: new Date().toISOString(),
     uptimeSeconds: Math.round(process.uptime()),
-    version: process.env.NEXT_PUBLIC_APP_VERSION ?? "dev",
+    version: env.NEXT_PUBLIC_APP_VERSION ?? "dev",
     features,
   })
 }

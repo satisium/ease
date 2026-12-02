@@ -16,6 +16,28 @@ const eslintConfig = defineConfig([
       "react-hooks/set-state-in-effect": "warn",
     },
   },
+  {
+    files: [
+      "app/**/*.{ts,tsx,js,jsx,mjs}",
+      "components/**/*.{ts,tsx,js,jsx,mjs}",
+      "config/**/*.{ts,tsx,js,jsx,mjs}",
+      "core/**/*.{ts,tsx,js,jsx,mjs}",
+      "hooks/**/*.{ts,tsx,js,jsx,mjs}",
+      "lib/**/*.{ts,tsx,js,jsx,mjs}",
+    ],
+    ignores: ["lib/env.ts", "lib/csp.mjs"],
+    rules: {
+      "no-restricted-properties": [
+        "error",
+        {
+          object: "process",
+          property: "env",
+          message:
+            "Read environment variables through `@/lib/env` instead of raw `process.env`.",
+        },
+      ],
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

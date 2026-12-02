@@ -3,9 +3,10 @@
 import * as React from "react"
 import packageJson from "@/package.json"
 import { SatisiumLogo } from "@/components/satisium-logo"
+import { env } from "@/lib/env"
 
 const APP_VERSION = (
-  process.env.NEXT_PUBLIC_APP_VERSION || packageJson.version
+  env.NEXT_PUBLIC_APP_VERSION || packageJson.version
 ).replace(/^v/, "")
 
 export function BrandSlab() {

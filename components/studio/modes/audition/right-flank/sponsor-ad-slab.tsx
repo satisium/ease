@@ -7,6 +7,7 @@ import { SiGithub, SiDiscord, SiX } from "@icons-pack/react-simple-icons"
 import { PROJECT, AUTHOR } from "@/lib/config"
 import { SATISIUM_PRESS_CLASS } from "@/lib/motion"
 import { cn } from "@/lib/utils"
+import { env } from "@/lib/env"
 
 export type SponsorAdVariant = "open-source" | "rent-space" | "satisium-ui"
 export type SponsorVariant = SponsorAdVariant
@@ -16,7 +17,7 @@ interface SponsorAdSlabProps {
   className?: string
 }
 
-const isDev = process.env.NODE_ENV === "development"
+const isDev = env.NODE_ENV === "development"
 
 export function SponsorAdSlab({
   initialVariant = "open-source",

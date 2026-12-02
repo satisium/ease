@@ -19,6 +19,7 @@ import {
   type ReactNode,
 } from "react"
 import { useStore } from "zustand"
+import { env } from "@/lib/env"
 import {
   createEaseStore,
   type EaseStoreState,
@@ -104,7 +105,7 @@ export function EaseStoreProvider({
       return () => {
         window.removeEventListener("pagehide", handlePageHide)
         store.conductor.pause()
-        if (process.env.NODE_ENV === "test") {
+        if (env.NODE_ENV === "test") {
           try {
             window.localStorage.removeItem(EASE_STORAGE_KEY)
             window.localStorage.removeItem("satisium-ease-v2")

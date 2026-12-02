@@ -20,6 +20,7 @@ import { motion, LayoutGroup, AnimatePresence } from "motion/react"
 import { type ExporterId, computeSpringSettleTimeMs } from "@/core"
 import { useEaseStore } from "@/hooks/use-ease-store"
 import { trackEvent } from "@/lib/analytics"
+import { env } from "@/lib/env"
 import {
   SATISIUM_SPRING_PILL,
   SATISIUM_PRESS_CLASS,
@@ -450,7 +451,7 @@ export function ExportDialog() {
             </>
           )}
 
-          {typeof process !== "undefined" && process.env.NODE_ENV === "test" ? (
+          {env.NODE_ENV === "test" ? (
             <div className="max-h-[328px] w-full overflow-auto">
               {highlightedHtml ? (
                 <div

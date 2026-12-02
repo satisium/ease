@@ -5,13 +5,15 @@
  * repository links, social profiles, and legal metadata.
  */
 
+import { env } from "@/lib/env"
+
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.NODE_ENV === "development"
+  env.NEXT_PUBLIC_SITE_URL ||
+  (env.NODE_ENV === "development"
     ? "http://localhost:3000"
     : "https://ease.satisium.com")
 
-export const isDevelopment = process.env.NODE_ENV === "development"
+export const isDevelopment = env.NODE_ENV === "development"
 
 export type EcosystemPillar = "design" | "labs"
 
@@ -121,7 +123,7 @@ export type DocsLayoutVariant = (typeof DOCS_LAYOUT_VARIANTS)[number]
  */
 export const DOCS_LAYOUT: DocsLayoutVariant =
   DOCS_LAYOUT_VARIANTS.find(
-    (variant) => variant === process.env.NEXT_PUBLIC_DOCS_LAYOUT
+    (variant) => variant === env.NEXT_PUBLIC_DOCS_LAYOUT
   ) ?? "three-pane"
 
 export type SocialPlatform =

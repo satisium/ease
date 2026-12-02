@@ -25,6 +25,7 @@ import {
   SATISIUM_SPRING_PILL,
 } from "@/lib/motion"
 import { cn } from "@/lib/utils"
+import { env } from "@/lib/env"
 
 const librarySlideVariants = {
   enter: (dir: number) => ({
@@ -553,7 +554,7 @@ export function CatalogLevel0() {
           onScroll={checkScroll}
           className="no-scrollbar min-h-0 flex-1 overflow-y-auto pt-0.5 pb-2"
         >
-          {typeof process !== "undefined" && process.env.NODE_ENV === "test" ? (
+          {env.NODE_ENV === "test" ? (
             <div
               key={`${activeLibraryTab}-${catalogFilter}`}
               className="w-full"

@@ -16,6 +16,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
+import { env } from "@/lib/env"
 import {
   listComponents,
   getPairedTrackId,
@@ -230,7 +231,7 @@ export function AuditionToolbar() {
               variants={SATISIUM_POPOVER_VARIANTS}
               initial="initial"
               animate="animate"
-              exit={process.env.NODE_ENV === "test" ? undefined : "exit"}
+              exit={env.NODE_ENV === "test" ? undefined : "exit"}
               className="absolute bottom-full left-0 z-50 mb-2 no-scrollbar flex max-h-[300px] w-48 origin-bottom-left flex-col gap-0.5 overflow-y-auto rounded-[12px] bg-card p-1 select-none"
             >
               <span className="sr-only">Components</span>
@@ -410,7 +411,7 @@ export function AuditionToolbar() {
               variants={SATISIUM_POPOVER_VARIANTS}
               initial="initial"
               animate="animate"
-              exit={process.env.NODE_ENV === "test" ? undefined : "exit"}
+              exit={env.NODE_ENV === "test" ? undefined : "exit"}
               className="absolute bottom-full left-0 z-50 mb-2 flex w-56 origin-bottom-left flex-col gap-0.5 rounded-[14px] bg-card p-1.5 select-none"
             >
               <span className="px-2 py-1 font-sans text-[10px] font-semibold text-muted-foreground uppercase">

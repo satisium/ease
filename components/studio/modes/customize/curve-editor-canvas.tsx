@@ -35,6 +35,7 @@ import {
   type MotionEngine,
 } from "@/core"
 import { cn } from "@/lib/utils"
+import { env } from "@/lib/env"
 import {
   SATISIUM_SPRING_PILL,
   SATISIUM_PRESS_CLASS,
@@ -50,7 +51,7 @@ const SVG_HEIGHT = 380
 const PAD_X = 38
 const PAD_Y = 38
 
-const isTest = typeof process !== "undefined" && process.env.NODE_ENV === "test"
+const isTest = env.NODE_ENV === "test"
 
 /**
  * Tactile SVG Curve & Spring Editor Canvas with integrated controls.

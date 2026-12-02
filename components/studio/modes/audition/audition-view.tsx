@@ -22,6 +22,7 @@ import {
   SATISIUM_LEFT_COLLAPSE_TRANSITION,
 } from "@/lib/motion"
 import { cn } from "@/lib/utils"
+import { env } from "@/lib/env"
 
 const blockSlideVariants = {
   enter: (direction: number) => ({
@@ -44,7 +45,7 @@ const MODE_ORDER: Record<string, number> = {
   compare: 3,
 }
 
-const isTest = typeof process !== "undefined" && process.env.NODE_ENV === "test"
+const isTest = env.NODE_ENV === "test"
 
 export function AuditionView() {
   const mode = useEaseStore((s) => s.mode)
