@@ -90,6 +90,26 @@ export function createTrackSlice(
       ? resolveTrackChannelId(initial.focusedTrackId, initial.trackBindings)
       : initial.focusedChannelId
 
+  function applySoloState(nextSolo: boolean): void {
+    const state = ctx.get()
+    if (nextSolo && state.focusedChannelId === "all") return
+    ctx.set({ isSolo: nextSolo })
+    ctx.conductor.setSoloActive(nextSolo)
+
+    const snap = ctx.conductor.getSnapshot()
+    if (nextSolo && snap.interactionMode !== "scrub") {
+      const scrubDuration = ctx.computeDuration("scrub")
+      ctx.conductor.setTotalDurationMs(scrubDuration)
+      if (ctx.get().totalDurationMs !== scrubDuration) {
+        ctx.set({ totalDurationMs: scrubDuration })
+      }
+      ctx.conductor.seek(Math.min(snap.elapsedMs, scrubDuration))
+      return
+    }
+
+    ctx.syncDuration()
+  }
+
   return {
     focusedTrackId: initial.focusedTrackId,
     focusedChannelId: initialChannel,
@@ -133,11 +153,10 @@ export function createTrackSlice(
         isSolo: false,
       })
       ctx.conductor.setSoloActive(false)
-      ctx.conductor.focusTrack(trackId, ctx.computeDuration())
+      ctx.conductor.focusTrack(trackId, ctx.computeDuration("live"))
     },
 
     focusChannel: (channelIdOrAll) => {
-      const state = ctx.get()
       if (channelIdOrAll === "all") {
         ctx.set({
           focusedChannelId: channelIdOrAll,
@@ -147,16 +166,9 @@ export function createTrackSlice(
         ctx.syncDuration()
         return
       }
-      const channels =
-        state.trackBindings[state.focusedTrackId] ??
-        trackRegistry.get(state.focusedTrackId)?.channels ??
-        []
-      const nextSolo = channels.length > 1
       ctx.set({
         focusedChannelId: channelIdOrAll,
-        isSolo: nextSolo,
       })
-      ctx.conductor.setSoloActive(nextSolo)
       ctx.syncDuration()
     },
 
@@ -166,18 +178,11 @@ export function createTrackSlice(
     },
 
     toggleSolo: () => {
-      if (ctx.get().focusedChannelId === "all") return
-      const nextSolo = !ctx.get().isSolo
-      ctx.set({ isSolo: nextSolo })
-      ctx.conductor.setSoloActive(nextSolo)
-      ctx.syncDuration()
+      applySoloState(!ctx.get().isSolo)
     },
 
     setSolo: (solo) => {
-      if (solo && ctx.get().focusedChannelId === "all") return
-      ctx.set({ isSolo: solo })
-      ctx.conductor.setSoloActive(solo)
-      ctx.syncDuration()
+      applySoloState(solo)
     },
 
     selectCurveForFocused: (curveId) => {
@@ -339,10 +344,8 @@ export function createTrackSlice(
           focusedTrackId: trackId,
           focusedChannelId: nextChannelId,
         })
-        ctx.conductor.setSoloActive(state.isSolo)
-        ctx.syncDuration()
       }
-      ctx.conductor.triggerLive(trackId, ctx.computeDuration())
+      ctx.conductor.triggerLive(trackId, ctx.computeDuration("live"))
     },
 
     interruptActive: () => {

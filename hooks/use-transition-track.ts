@@ -110,6 +110,7 @@ export function useTransitionTrack(
   const focusedTrackId = useEaseStore((s) => s.focusedTrackId)
   const focusedChannelId = useEaseStore((s) => s.focusedChannelId)
   const isSolo = useEaseStore((s) => s.isSolo)
+  const interactionMode = useEaseStore((s) => s.interactionMode)
   const isReducedMotion = useEaseStore((s) => s.isReducedMotion)
   const playbackState = useEaseStore((s) => s.playbackState)
   const trackBindings = useEaseStore((s) => s.trackBindings)
@@ -126,9 +127,12 @@ export function useTransitionTrack(
     ? mode === "compare"
     : focusedTrackId === trackId
 
+  const isEffectiveSolo =
+    isSolo && interactionMode === "scrub" && focusedChannelId !== "all"
+
   const shouldForceMount = compareItemId
     ? mode === "compare"
-    : isFocused && (playbackState !== "idle" || isSolo)
+    : isFocused && (playbackState !== "idle" || isEffectiveSolo)
 
   // Resolve effective track and channels
   let effectiveTrackId = trackId
@@ -153,7 +157,11 @@ export function useTransitionTrack(
 
       const conductorSnap = store.conductor.getSnapshot()
       const soloChannel =
-        isSolo && focusedChannelId !== "all" ? focusedChannelId : null
+        isSolo &&
+        conductorSnap.interactionMode === "scrub" &&
+        focusedChannelId !== "all"
+          ? focusedChannelId
+          : null
 
       return evaluateTrackFrame({
         track: {

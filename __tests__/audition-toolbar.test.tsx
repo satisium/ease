@@ -140,7 +140,7 @@ describe("AuditionToolbar (In-Process Headless Core Integration)", () => {
     ).toBeInTheDocument()
   })
 
-  it("auto-activates Solo when picking a channel and triggers Customize curve", () => {
+  it("keeps Solo disabled when picking a channel and triggers Customize curve", () => {
     render(
       <TestWrapper>
         <AuditionToolbar />
@@ -148,7 +148,7 @@ describe("AuditionToolbar (In-Process Headless Core Integration)", () => {
       </TestWrapper>
     )
 
-    // Switch channel via Channel Dropdown -> auto-activates Solo on multi-channel tracks
+    // Switch channel via Channel Dropdown -> targets channel without forcing Solo
     const channelTrigger = screen.getByRole("button", {
       name: /Select kinetic channel/i,
     })
@@ -158,7 +158,7 @@ describe("AuditionToolbar (In-Process Headless Core Integration)", () => {
     })
     fireEvent.click(scaleOption)
     expect(screen.getByTestId("probe-channel").textContent).toBe("scale")
-    expect(screen.getByTestId("probe-solo").textContent).toBe("true")
+    expect(screen.getByTestId("probe-solo").textContent).toBe("false")
 
     // Customize
     const customizeBtn = screen.getByRole("button", {

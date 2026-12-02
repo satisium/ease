@@ -320,6 +320,7 @@ export class TrackConductor {
 
     if (this.playbackState !== "playing") {
       this.playbackState = "idle"
+      this.interactionMode = "live"
       this.stopRafLoop()
     }
 
@@ -451,11 +452,7 @@ export class TrackConductor {
       return false
     }
 
-    return (
-      this.interactionMode === "scrub" ||
-      this.isSoloActive ||
-      this.playbackState !== "idle"
-    )
+    return this.interactionMode === "scrub" || this.playbackState !== "idle"
   }
 
   // ==========================================================================

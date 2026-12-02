@@ -35,6 +35,7 @@ export function usePairedHabitat({
   const store = useEaseStoreApi()
   const focusedTrackId = useEaseStore((s) => s.focusedTrackId)
   const isSolo = useEaseStore((s) => s.isSolo)
+  const interactionMode = useEaseStore((s) => s.interactionMode)
   const playbackState = useEaseStore((s) => s.playbackState)
   const compareQueue = useEaseStore((s) => s.compareQueue)
   const globalCompareTarget = useEaseStore((s) => s.globalCompareTarget)
@@ -76,10 +77,11 @@ export function usePairedHabitat({
     { compareItemId, onFrame }
   )
 
-  // Solo retention: keep mounted whenever solo is active on this component family
+  // Solo retention: only keep mounted when solo is active in scrub mode
+  const isEffectiveSolo = isSolo && interactionMode === "scrub"
   const shouldForceMount = compareItemId
     ? playbackState !== "idle"
-    : baseForceMount || (isFocused && isSolo)
+    : baseForceMount || (isFocused && isEffectiveSolo)
 
   const [isOpen, setIsOpen] = React.useState(() => {
     if (compareItemId) {
@@ -150,7 +152,10 @@ export function usePairedHabitat({
         curr.playbackState === "playing" &&
         prev.playbackState !== "playing"
       ) {
-        if (!curr.isSolo) {
+        const isScrubSolo =
+          curr.isSolo &&
+          store.conductor.getSnapshot().interactionMode === "scrub"
+        if (!isScrubSolo) {
           setIsOpen(false)
         }
       }
@@ -182,8 +187,8 @@ export function usePairedHabitat({
       }
 
       // CRITICAL RETENTION RULE:
-      // When isSolo === true, NEVER drop isVisible to false when scrubbing hits 0% or 100% or stops!
-      if (state.isSolo) {
+      // Only retain visibility when Solo is active in scrub mode; live direct interactions always close normally.
+      if (state.isSolo && snap.interactionMode === "scrub") {
         return
       }
 

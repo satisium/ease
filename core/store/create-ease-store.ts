@@ -21,7 +21,7 @@ import type {
 import { DEFAULT_CUSTOM_CURVES } from "../presets/index"
 import { trackRegistry } from "../registry/tracks"
 import type { ExporterId, ExportFormatScope } from "../registry/exporters"
-import { TrackConductor } from "../clock/track-conductor"
+import { TrackConductor, type InteractionMode } from "../clock/track-conductor"
 import {
   cloneCurve,
   findCurveInCustomTree,
@@ -122,7 +122,7 @@ export function createEaseStore(options?: CreateEaseStoreOptions): EaseStore {
   }
 
   const store = createStore<EaseStoreState>((set, get) => {
-    function computeDuration(): number {
+    function computeDuration(modeOverride?: InteractionMode): number {
       const state = get()
       if (state.mode === "compare") {
         const visible = state.compareQueue.filter((i) => i.visible)
@@ -161,9 +161,13 @@ export function createEaseStore(options?: CreateEaseStoreOptions): EaseStore {
         return Math.max(0, ...durations)
       }
 
+      const effectiveMode =
+        modeOverride ?? conductor.getSnapshot().interactionMode
       const channels = state.trackBindings[state.focusedTrackId] ?? []
       const soloId =
-        state.isSolo && state.focusedChannelId !== "all"
+        state.isSolo &&
+        effectiveMode === "scrub" &&
+        state.focusedChannelId !== "all"
           ? state.focusedChannelId
           : null
       return getTrackTotalDurationMs(
@@ -249,6 +253,7 @@ export function createEaseStore(options?: CreateEaseStoreOptions): EaseStore {
 
       store.setState({
         playbackState: snap.playbackState,
+        interactionMode: snap.interactionMode,
         isPlaying:
           snap.interactionMode === "scrub" &&
           (snap.playbackState === "playing" ||

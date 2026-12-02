@@ -79,13 +79,13 @@ describe("StudioShell Global Shortcuts & StudioStoreProvider Retirement (Step B-
     fireEvent.keyDown(window, { key: "L" })
     expect(screen.getByTestId("probe-looping").textContent).toBe("false")
 
-    // 4. S toggles solo (focusing a channel auto-activates solo)
+    // 4. S toggles solo cleanly for the selected channel
     fireEvent.click(screen.getByTestId("focus-channel-btn"))
-    expect(screen.getByTestId("probe-solo").textContent).toBe("true")
-    fireEvent.keyDown(window, { key: "s" })
     expect(screen.getByTestId("probe-solo").textContent).toBe("false")
-    fireEvent.keyDown(window, { key: "S" })
+    fireEvent.keyDown(window, { key: "s" })
     expect(screen.getByTestId("probe-solo").textContent).toBe("true")
+    fireEvent.keyDown(window, { key: "S" })
+    expect(screen.getByTestId("probe-solo").textContent).toBe("false")
   })
 
   it("stages curve to compare with C and triggers replay with R", () => {

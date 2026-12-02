@@ -178,6 +178,7 @@ export function createPersistenceSlice(
         // Diagnostic lenses calm defaults
         isPlaying: false,
         playbackState: "idle",
+        interactionMode: "live",
         isSolo: false,
         isPinned: false,
         speed: 1,
