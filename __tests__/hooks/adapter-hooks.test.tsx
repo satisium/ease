@@ -244,11 +244,27 @@ describe("React Adapter Hooks (Phase A)", () => {
       })
       expect(screen.getByTestId("force-mount").textContent).toBe("false")
 
-      // Focus channel (auto-activates solo) -> shouldForceMount becomes true
+      // Focus channel without Solo -> shouldForceMount stays false
       act(() => {
         storeInstance?.getState().focusChannel("translateY")
       })
+      expect(screen.getByTestId("force-mount").textContent).toBe("false")
+
+      // Enable Solo in scrubber -> shouldForceMount becomes true
+      act(() => {
+        storeInstance?.getState().setSolo(true)
+      })
       expect(screen.getByTestId("force-mount").textContent).toBe("true")
+
+      // Trigger live interaction -> shouldForceMount stays true only while playing, then releases
+      act(() => {
+        storeInstance?.getState().triggerLive("dialog:open")
+      })
+      expect(screen.getByTestId("force-mount").textContent).toBe("true")
+      act(() => {
+        storeInstance?.conductor.pause()
+      })
+      expect(screen.getByTestId("force-mount").textContent).toBe("false")
     })
 
     it("returns stable bindRef callbacks across idle -> playing transitions without ref churn", () => {

@@ -5,7 +5,7 @@
 
 import * as React from "react"
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest"
-import { render, screen, act } from "@testing-library/react"
+import { render, screen, act, fireEvent } from "@testing-library/react"
 import { EaseStoreProvider, useEaseStoreApi } from "@/hooks/use-ease-store"
 import { DialogHabitat } from "@/components/studio/habitats/overlays/dialog-habitat"
 import { DrawerHabitat } from "@/components/studio/habitats/overlays/drawer-habitat"
@@ -128,10 +128,11 @@ describe("Overlay Habitats Lifecycle & Scrub Retention (Step C-8A)", () => {
       </EaseStoreProvider>
     )
 
-    // Focus dialog:close and single-channel translateY (auto-activates Solo) and scrub to 280ms
+    // Focus dialog:close and single-channel translateY, enable Solo, and scrub to 280ms
     act(() => {
       storeApi!.getState().focusTrack("dialog:close")
       storeApi!.getState().focusChannel("translateY")
+      storeApi!.getState().setSolo(true)
       storeApi!.getState().seekScoped(280)
     })
 
@@ -183,5 +184,72 @@ describe("Overlay Habitats Lifecycle & Scrub Retention (Step C-8A)", () => {
     expect(
       screen.getByRole("button", { name: "Send notification toast" })
     ).toBeDefined()
+  })
+
+  it("5. Issue #55: direct Cancel / Open interaction ignores scrubber Solo, runs all channels, and unmounts cleanly while preserving Solo", () => {
+    let storeApi: ReturnType<typeof useEaseStoreApi> | undefined
+
+    function TestHarness() {
+      storeApi = useEaseStoreApi()
+      return <DialogHabitat />
+    }
+
+    render(
+      <EaseStoreProvider>
+        <TestHarness />
+      </EaseStoreProvider>
+    )
+
+    // Enable Solo on translateY and scrub dialog:open to 150ms -> mounted with solo retention
+    act(() => {
+      storeApi!.getState().focusTrack("dialog:open")
+      storeApi!.getState().focusChannel("translateY")
+      storeApi!.getState().setSolo(true)
+      storeApi!.getState().seekScoped(150)
+    })
+
+    const card = screen.getByRole("dialog", { name: /Edit Profile/i })
+    expect(card.style.opacity).toBe("1")
+    expect(storeApi!.conductor.getSnapshot().interactionMode).toBe("scrub")
+
+    // Direct Cancel click inside the open Dialog -> switches to live, runs full close track, and unmounts
+    const cancelBtn = screen.getByRole("button", {
+      name: "Cancel editing profile",
+    })
+    act(() => {
+      fireEvent.click(cancelBtn)
+    })
+
+    expect(storeApi!.conductor.getSnapshot().interactionMode).toBe("live")
+    expect(storeApi!.getState().focusedTrackId).toBe("dialog:close")
+    expect(storeApi!.conductor.getSnapshot().totalDurationMs).toBe(280)
+    // Scrubber Solo toggle remains preserved
+    expect(storeApi!.getState().isSolo).toBe(true)
+
+    // Advance exit animation to completion -> opacity reaches 0 and dialog unmounts cleanly
+    act(() => {
+      storeApi!.conductor.advanceFrame(300)
+    })
+
+    expect(storeApi!.conductor.getSnapshot().playbackState).toBe("idle")
+    expect(screen.queryByRole("dialog", { name: /Edit Profile/i })).toBeNull()
+
+    // Direct Open Dialog click while Solo is still active in scrubber -> animates all channels normally
+    const openBtn = screen.getByRole("button", { name: "Open modal dialog" })
+    act(() => {
+      fireEvent.click(openBtn)
+    })
+
+    expect(storeApi!.conductor.getSnapshot().interactionMode).toBe("live")
+    expect(storeApi!.getState().focusedTrackId).toBe("dialog:open")
+    expect(storeApi!.conductor.getSnapshot().totalDurationMs).toBe(380)
+    const reopenedCard = screen.getByRole("dialog", { name: /Edit Profile/i })
+    expect(reopenedCard.style.opacity).toBe("0")
+
+    act(() => {
+      storeApi!.conductor.advanceFrame(400)
+    })
+    expect(reopenedCard.style.opacity).toBe("1")
+    expect(storeApi!.getState().isSolo).toBe(true)
   })
 })

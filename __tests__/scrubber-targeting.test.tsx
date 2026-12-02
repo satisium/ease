@@ -52,20 +52,22 @@ describe("Scrubber Block & Channel-Targeting Integration", () => {
       </EaseStoreProvider>
     )
 
-    // Focus dialog:open and select translateY channel -> auto-activates Solo
+    // Focus dialog:open and select translateY channel (isSolo stays false until toggled)
     act(() => {
       storeApi!.getState().focusTrack("dialog:open")
       storeApi!.getState().focusChannel("translateY")
     })
 
     expect(storeApi!.getState().focusedChannelId).toBe("translateY")
-    expect(storeApi!.getState().isSolo).toBe(true)
+    expect(storeApi!.getState().isSolo).toBe(false)
 
-    // With isSolo === true, scrubbing isolates translateY:
+    // Explicitly enable Solo in scrubber -> isolates translateY during scrubbing:
     // backdrop is locked to rest destination (0.28), scale to 1.0
     act(() => {
+      storeApi!.getState().setSolo(true)
       storeApi!.getState().seekScoped(150)
     })
+    expect(storeApi!.getState().isSolo).toBe(true)
     expect(storeApi!.conductor.getSnapshot().playbackState).toBe("scrubbing")
     expect(lastFrameValues.translateY).toBeDefined()
     expect(lastFrameValues.backdrop).toBeCloseTo(0.28, 2)
@@ -124,10 +126,11 @@ describe("Scrubber Block & Channel-Targeting Integration", () => {
       </EaseStoreProvider>
     )
 
-    // Focus backdrop channel on dialog:open (auto-activates Solo)
+    // Focus backdrop channel on dialog:open and enable Solo in scrubber
     act(() => {
       storeApi!.getState().focusTrack("dialog:open")
       storeApi!.getState().focusChannel("backdrop")
+      storeApi!.getState().setSolo(true)
     })
 
     // Scrub to 100% of backdrop duration (320ms)
@@ -255,9 +258,10 @@ describe("Scrubber Block & Channel-Targeting Integration", () => {
       </EaseStoreProvider>
     )
 
-    // Focus a channel (auto-activates solo)
+    // Focus a channel, enable Solo, then reset via focusChannel('all')
     act(() => {
       storeApi!.getState().focusChannel("translateY")
+      storeApi!.getState().setSolo(true)
     })
 
     expect(storeApi!.getState().isSolo).toBe(true)

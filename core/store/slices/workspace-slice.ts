@@ -48,6 +48,7 @@ export function createWorkspaceSlice(
   | "isReducedMotion"
   | "searchQuery"
   | "playbackState"
+  | "interactionMode"
   | "isPlaying"
   | "isLooping"
   | "loopDelayMs"
@@ -90,6 +91,7 @@ export function createWorkspaceSlice(
     searchQuery: "",
 
     playbackState: ctx.conductor.getSnapshot().playbackState,
+    interactionMode: ctx.conductor.getSnapshot().interactionMode,
     isPlaying:
       ctx.conductor.getSnapshot().interactionMode === "scrub" &&
       (ctx.conductor.getSnapshot().playbackState === "playing" ||
@@ -270,9 +272,10 @@ export function createWorkspaceSlice(
 
     setSearchQuery: (searchQuery) => ctx.set({ searchQuery }),
 
-    playScoped: () => ctx.conductor.playScoped(ctx.computeDuration()),
+    playScoped: () => ctx.conductor.playScoped(ctx.computeDuration("scrub")),
     pauseScoped: () => ctx.conductor.pause(),
-    togglePlayback: () => ctx.conductor.togglePlay(ctx.computeDuration()),
+    togglePlayback: () =>
+      ctx.conductor.togglePlay(ctx.computeDuration("scrub")),
 
     seekScoped: (elapsedMs) => {
       const state = ctx.get()

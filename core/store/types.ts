@@ -18,6 +18,7 @@ import type {
 } from "../schema"
 import type { ExporterId, ExportFormatScope } from "../registry/exporters"
 import type {
+  InteractionMode,
   PlaybackSpeed,
   PlaybackState,
   TrackConductor,
@@ -55,6 +56,7 @@ export interface EaseStoreState {
 
   // Low-frequency conductor mirror (Zero 120fps re-render guarantee)
   playbackState: PlaybackState
+  interactionMode: InteractionMode
   isPlaying: boolean
   isLooping: boolean
   loopDelayMs: number
@@ -189,7 +191,7 @@ export interface SliceContext {
   set: StoreApi<EaseStoreState>["setState"]
   get: StoreApi<EaseStoreState>["getState"]
   conductor: TrackConductor
-  computeDuration: () => number
+  computeDuration: (modeOverride?: InteractionMode) => number
   syncDuration: () => void
   storage?: StorageAdapter
   storageKey: string
