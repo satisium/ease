@@ -71,7 +71,7 @@ Satisium Ease enforces the **Zero-Key Rule**: the entire application boots, buil
 git clone https://github.com/satisium/ease.git
 cd ease
 
-# 2. Install dependencies (requires Node >= 20.9, pnpm 10+)
+# 2. Install dependencies (requires Node >= 22, pnpm 10+)
 pnpm install
 
 # 3. Start the Turbopack development server

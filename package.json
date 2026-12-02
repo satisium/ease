@@ -35,6 +35,7 @@
     "analyze": "ANALYZE=true pnpm build",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "knip": "knip",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "doctor": "node scripts/doctor.mjs",
     "doctor:invariants": "node scripts/doctor.mjs --invariants-only",
@@ -110,7 +111,7 @@
     "vitest-axe": "^0.1.0"
   },
   "engines": {
-    "node": ">=20.9"
+    "node": ">=22"
   },
   "packageManager": "pnpm@10.12.4",
   "pnpm": {
