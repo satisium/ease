@@ -27,6 +27,7 @@ import {
 } from "@/core"
 import { PrimitivesXRay, type PrimitiveFilter } from "./primitives-xray"
 import { cn } from "@/lib/utils"
+import { env } from "@/lib/env"
 import {
   SATISIUM_EASE_DECEL,
   SATISIUM_EASE_ACCEL,
@@ -199,7 +200,7 @@ export function CustomizeMicroPreview({
                     variants={downwardPopoverVariants}
                     initial="initial"
                     animate="animate"
-                    exit={process.env.NODE_ENV === "test" ? undefined : "exit"}
+                    exit={env.NODE_ENV === "test" ? undefined : "exit"}
                     className="absolute top-full left-0 z-50 mt-1 no-scrollbar flex max-h-[300px] w-48 origin-top-left flex-col gap-0.5 overflow-y-auto rounded-[12px] bg-background p-1 select-none"
                   >
                     <span className="sr-only">Components</span>
@@ -373,7 +374,7 @@ export function CustomizeMicroPreview({
                     variants={downwardPopoverVariants}
                     initial="initial"
                     animate="animate"
-                    exit={process.env.NODE_ENV === "test" ? undefined : "exit"}
+                    exit={env.NODE_ENV === "test" ? undefined : "exit"}
                     className="absolute top-full left-0 z-50 mt-1 flex w-44 origin-top-left flex-col gap-0.5 rounded-[12px] bg-background p-1 select-none"
                   >
                     <span className="px-2 py-1 font-sans text-[10px] text-muted-foreground uppercase">

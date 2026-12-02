@@ -13,6 +13,7 @@ import { HabitatStage } from "@/components/studio/habitats/habitat-stage"
 import { ArrowDown01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { cn } from "@/lib/utils"
+import { env } from "@/lib/env"
 import {
   SATISIUM_EASE_DECEL,
   SATISIUM_EASE_ACCEL,
@@ -161,7 +162,7 @@ export function CompareTile({ item, isFastest = false }: CompareTileProps) {
                   variants={downwardTilePopoverVariants}
                   initial="initial"
                   animate="animate"
-                  exit={process.env.NODE_ENV === "test" ? undefined : "exit"}
+                  exit={env.NODE_ENV === "test" ? undefined : "exit"}
                   className="absolute top-full right-0 z-50 mt-1 flex w-44 origin-top-right flex-col gap-0.5 rounded-[12px] bg-card p-1 select-none"
                 >
                   <button

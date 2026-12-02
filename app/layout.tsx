@@ -13,6 +13,7 @@ import "./globals.css"
 import { RootProviders } from "@/components/providers/root-providers"
 import { cn } from "@/lib/utils"
 import { SITE_URL, PRODUCT } from "@/lib/config"
+import { env } from "@/lib/env"
 import { ORGANIZATION_SAME_AS, TWITTER_CREATOR } from "@/lib/social-links"
 import PostHogPageView from "@/components/posthog-pageview"
 import WebVitals from "@/components/web-vitals"
@@ -85,8 +86,8 @@ export const metadata: Metadata = {
     "satisium ease",
   ],
   verification: {
-    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
-      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+    other: env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
       : undefined,
   },
   openGraph: {

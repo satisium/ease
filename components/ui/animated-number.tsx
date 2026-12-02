@@ -3,6 +3,7 @@
 import * as React from "react"
 import NumberFlow, { type Format } from "@number-flow/react"
 import { cn } from "@/lib/utils"
+import { env } from "@/lib/env"
 
 export interface AnimatedNumberProps {
   value: number
@@ -30,8 +31,7 @@ export function AnimatedNumber({
   className,
   "aria-label": ariaLabel,
 }: AnimatedNumberProps) {
-  const isTest =
-    typeof process !== "undefined" && process.env.NODE_ENV === "test"
+  const isTest = env.NODE_ENV === "test"
 
   const formattedTestValue = React.useMemo(() => {
     if (!isTest) return ""

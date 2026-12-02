@@ -12,15 +12,7 @@ for (const route of ROUTES) {
     page.on("console", (message) => {
       if (message.type() === "error") {
         const text = message.text()
-        const url = message.location().url
-        // Ignore Vercel insights / analytics in non-production or CI runner
-        if (
-          text.includes("/_vercel/insights") ||
-          text.includes("vercel-scripts.com") ||
-          url.includes("/_vercel/insights") ||
-          url.includes("vercel-scripts.com") ||
-          (text.includes("Failed to load resource") && text.includes("404"))
-        ) {
+        if (text.includes("Failed to load resource") && text.includes("404")) {
           return
         }
         errors.push(text)
@@ -43,10 +35,16 @@ for (const route of ROUTES) {
   })
 }
 
-test("/ redirects cleanly to /app", async ({ page }) => {
+test("/ redirects cleanly to /app", async ({ page, isMobile }) => {
   await page.goto("/")
   await expect(page).toHaveURL(/\/app/)
-  await expect(page.locator("main").first()).toBeVisible()
+  if (isMobile) {
+    await expect(
+      page.getByRole("heading", { name: "Satisium Ease" })
+    ).toBeVisible()
+  } else {
+    await expect(page.locator("main").first()).toBeVisible()
+  }
 })
 
 test("/app renders studio primitives default, preset catalog, and opens export dialog", async ({
