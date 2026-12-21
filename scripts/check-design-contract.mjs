@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /* Universal Design Contract Checker — Zero-Dependency Standalone Script (Do Not Edit) */
 
-// ../The Satisium Umbrella/design-system/packages/checker/dist/cli-entry.js
+// ../design-system/packages/checker/dist/cli-entry.js
 import process2 from "node:process";
 
-// ../The Satisium Umbrella/design-system/packages/checker/dist/contracts.js
+// ../design-system/packages/checker/dist/contracts.js
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 var SUPPORTED_CONTRACT_VERSION = 1;
@@ -152,13 +152,13 @@ function loadWorkspaceContracts(rootDir) {
   };
 }
 
-// ../The Satisium Umbrella/design-system/packages/checker/dist/runner.js
+// ../design-system/packages/checker/dist/runner.js
 import { execFileSync } from "node:child_process";
 import { existsSync as existsSync2, readdirSync, readFileSync as readFileSync2, statSync } from "node:fs";
 import { join as join2, resolve } from "node:path";
 import { performance } from "node:perf_hooks";
 
-// ../The Satisium Umbrella/design-system/packages/checker/dist/lexer.js
+// ../design-system/packages/checker/dist/lexer.js
 var CSS_EXTENSIONS = /* @__PURE__ */ new Set([".css", ".pcss", ".postcss", ".scss"]);
 var SCRIPT_EXTENSIONS = /* @__PURE__ */ new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"]);
 var MARKUP_EXTENSIONS = /* @__PURE__ */ new Set([".vue", ".svelte", ".astro", ".html", ".htm"]);
@@ -745,11 +745,93 @@ function parseHtmlStyleString(raw, baseOffset, lineStarts, out, cssVarRefs) {
     cursor += part.length + 1;
   }
 }
+var JSX_OPEN_TAG_RE = /<([A-Za-z][A-Za-z0-9.]*)(?=[\s>/])/g;
+var MOTION_CONFIG_REDUCED_USER_RE = /\breducedMotion\s*=\s*(?:"user"|'user'|\{\s*(?:"user"|'user')\s*\})/;
+var MOTION_CONFIG_PROP_RE = /\breducedMotion\s*=/;
+var MOTION_CONFIG_NEVER_RE = /\breducedMotion\s*=\s*(?:"never"|'never'|\{\s*(?:"never"|'never')\s*\})/;
+function findJsxTagClose(masked, nameEnd) {
+  let braceDepth = 0;
+  for (let i = nameEnd; i < masked.length; i++) {
+    const ch = masked[i];
+    if (ch === '"' || ch === "'" || ch === "`") {
+      const q = ch;
+      i += 1;
+      while (i < masked.length) {
+        if (masked[i] === "\\" && i + 1 < masked.length) {
+          i += 2;
+          continue;
+        }
+        if (masked[i] === q)
+          break;
+        i += 1;
+      }
+      continue;
+    }
+    if (ch === "{") {
+      braceDepth += 1;
+    } else if (ch === "}") {
+      if (braceDepth > 0)
+        braceDepth -= 1;
+    } else if (ch === ">" && braceDepth === 0) {
+      return i;
+    }
+  }
+  return -1;
+}
+function extractJsxTagMetadata(bareCode, masked, lineStarts) {
+  const tagSpans = [];
+  const rawSelectLines = [];
+  const motionConfigs = [];
+  JSX_OPEN_TAG_RE.lastIndex = 0;
+  let match;
+  while ((match = JSX_OPEN_TAG_RE.exec(bareCode)) !== null) {
+    const start = match.index;
+    const prevCh = start > 0 ? bareCode[start - 1] : "";
+    if (start > 0 && !/[\s({[?:,;=>!&|]/.test(prevCh))
+      continue;
+    const tagName = match[1];
+    const end = findJsxTagClose(masked, start + 1 + tagName.length);
+    if (end === -1)
+      continue;
+    tagSpans.push({ tagName, start, end });
+    const line = offsetToLine(lineStarts, start);
+    if (tagName === "select") {
+      rawSelectLines.push(line);
+    } else if (tagName === "MotionConfig" || tagName.endsWith(".MotionConfig")) {
+      const openSlice = masked.slice(start, end + 1);
+      const hasProp = MOTION_CONFIG_PROP_RE.test(openSlice);
+      const isNever = MOTION_CONFIG_NEVER_RE.test(openSlice);
+      motionConfigs.push({
+        line,
+        hasReducedMotionUser: MOTION_CONFIG_REDUCED_USER_RE.test(openSlice),
+        isExplicitInvalid: !hasProp || isNever
+      });
+    }
+  }
+  return { tagSpans, rawSelectLines, motionConfigs };
+}
+function findEnclosingJsxTag(tagSpans, offset) {
+  let lo = 0;
+  let hi = tagSpans.length - 1;
+  while (lo <= hi) {
+    const mid = lo + hi >>> 1;
+    const span = tagSpans[mid];
+    if (offset < span.start) {
+      hi = mid - 1;
+    } else if (offset > span.end) {
+      lo = mid + 1;
+    } else {
+      return span.tagName;
+    }
+  }
+  return void 0;
+}
 function lexMarkupScript(filePath, source, kind) {
   const lineStarts = buildLineStarts(source);
   const cssLayers = [];
   const cssDeclarations = [];
   const classTokens = [];
+  const classGroups = [];
   const inlineStyles = [];
   const dataAttributes = [];
   const cssVarRefs = [];
@@ -772,6 +854,7 @@ function lexMarkupScript(filePath, source, kind) {
   const { masked: commentFree, bareCode, ignoreDirectives: scriptIgnores } = maskScriptAndMarkup(preMasked);
   ignoreDirectives.push(...scriptIgnores);
   const masked = commentFree.replace(CANVAS_ASSIGN_RE, preserveNewlines).replace(CANVAS_COLOR_STOP_RE, preserveNewlines).replace(SVG_PAINT_ATTR_RE, preserveNewlines);
+  const { tagSpans, rawSelectLines, motionConfigs } = extractJsxTagMetadata(bareCode, masked, lineStarts);
   const extractedRanges = [];
   const overlapsExtracted = (s, e) => extractedRanges.some(([rs, re]) => s >= rs && e <= re);
   CLASS_ATTR_START_RE.lastIndex = 0;
@@ -779,6 +862,9 @@ function lexMarkupScript(filePath, source, kind) {
   while ((match = CLASS_ATTR_START_RE.exec(masked)) !== null) {
     const valIdx = match.index + match[0].length;
     const ch = masked[valIdx];
+    const groupTokens = [];
+    const jsxTag = findEnclosingJsxTag(tagSpans, match.index);
+    const groupLine = offsetToLine(lineStarts, match.index);
     if (ch === '"' || ch === "'") {
       const q = ch;
       let end = valIdx + 1;
@@ -791,14 +877,18 @@ function lexMarkupScript(filePath, source, kind) {
           break;
         end += 1;
       }
-      pushClassTokensFromChunk(masked.slice(valIdx + 1, end), valIdx + 1, lineStarts, classTokens, cssVarRefs);
+      pushClassTokensFromChunk(masked.slice(valIdx + 1, end), valIdx + 1, lineStarts, groupTokens, cssVarRefs);
       extractedRanges.push([valIdx, end + 1]);
     } else if (ch === "{") {
       const closeIdx = findMatchingDelimiter(masked, valIdx, "{", "}");
       if (closeIdx !== -1) {
-        extractStringChunksFromExpr(masked, valIdx + 1, closeIdx, lineStarts, classTokens, cssVarRefs);
+        extractStringChunksFromExpr(masked, valIdx + 1, closeIdx, lineStarts, groupTokens, cssVarRefs);
         extractedRanges.push([valIdx, closeIdx + 1]);
       }
+    }
+    if (groupTokens.length > 0) {
+      classTokens.push(...groupTokens);
+      classGroups.push({ tokens: groupTokens, line: groupLine, jsxTag });
     }
   }
   CLASS_HELPER_CALL_RE.lastIndex = 0;
@@ -806,7 +896,16 @@ function lexMarkupScript(filePath, source, kind) {
     const openParen = match.index + match[0].length - 1;
     const closeParen = findMatchingDelimiter(masked, openParen, "(", ")");
     if (closeParen !== -1 && !overlapsExtracted(openParen, closeParen + 1)) {
-      extractStringChunksFromExpr(masked, openParen + 1, closeParen, lineStarts, classTokens, cssVarRefs);
+      const groupTokens = [];
+      extractStringChunksFromExpr(masked, openParen + 1, closeParen, lineStarts, groupTokens, cssVarRefs);
+      if (groupTokens.length > 0) {
+        classTokens.push(...groupTokens);
+        classGroups.push({
+          tokens: groupTokens,
+          line: offsetToLine(lineStarts, match.index),
+          jsxTag: findEnclosingJsxTag(tagSpans, match.index)
+        });
+      }
       extractedRanges.push([openParen, closeParen + 1]);
     }
   }
@@ -875,6 +974,9 @@ function lexMarkupScript(filePath, source, kind) {
     cssLayers,
     cssDeclarations,
     classTokens,
+    classGroups,
+    rawSelectLines,
+    motionConfigs,
     inlineStyles,
     dataAttributes,
     cssVarRefs,
@@ -893,6 +995,9 @@ function lexFile(filePath, source) {
       cssLayers: css.cssLayers,
       cssDeclarations: css.cssDeclarations,
       classTokens: [],
+      classGroups: [],
+      rawSelectLines: [],
+      motionConfigs: [],
       inlineStyles: [],
       dataAttributes: [],
       cssVarRefs: css.cssVarRefs,
@@ -910,6 +1015,9 @@ function lexFile(filePath, source) {
     cssLayers: [],
     cssDeclarations: [],
     classTokens: [],
+    classGroups: [],
+    rawSelectLines: [],
+    motionConfigs: [],
     inlineStyles: [],
     dataAttributes: [],
     cssVarRefs: [],
@@ -919,7 +1027,7 @@ function lexFile(filePath, source) {
   };
 }
 
-// ../The Satisium Umbrella/design-system/packages/checker/dist/rules/helpers.js
+// ../design-system/packages/checker/dist/rules/helpers.js
 function parseTailwindToken(raw) {
   const parts = [];
   let bracketDepth = 0;
@@ -945,6 +1053,15 @@ function parseTailwindToken(raw) {
   const unsignedBase = base.startsWith("-") ? base.slice(1) : base;
   return { raw, variants, base, unsignedBase };
 }
+function isPrimitiveUiPath(relPath) {
+  return /(?:^|\/)components\/ui\//.test(relPath);
+}
+function isModulesShowcasePath(relPath) {
+  return /^modules\//.test(relPath);
+}
+function isBrandMarkPath(relPath) {
+  return /(?:logo|brand[-_]?mark|brand[-_]?slab|attribution)/i.test(relPath);
+}
 function findIdentifierLines(bareCode, identifier) {
   if (!bareCode || !identifier)
     return [];
@@ -961,12 +1078,14 @@ function findIdentifierLines(bareCode, identifier) {
   return lines;
 }
 
-// ../The Satisium Umbrella/design-system/packages/checker/dist/rules/color.js
+// ../design-system/packages/checker/dist/rules/color.js
 var RAW_COLOR_LITERAL_RE = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch)\s*\(/i;
 var TW_DEFAULT_PALETTE_RE = /^(?:bg|text|border|ring|outline|fill|stroke|from|via|to|decoration|divide|placeholder|accent|caret|shadow)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}(?:\/\d+)?$/;
 var TW_ARBITRARY_COLOR_RE = /^(?:bg|text|border|ring|outline|fill|stroke|from|via|to|decoration|divide|placeholder|accent|caret)-\[(?:#|rgba?\(|hsla?\(|oklch\(|lab\(|lch\(|color\().*\]$/i;
 var TW_BARE_BW_OPAQUE_RE = /^(?:bg|text|border|ring|fill|stroke)-(?:white|black)$/;
 var TW_BARE_BW_SCRIM_RE = /^(?:bg|text|border|ring|fill|stroke)-(?:white|black)\/\d+$/;
+var TW_BRAND_COLOR_RE = /^(?:text|bg|border|ring|fill|stroke)-brand(?:\/.+)?$/;
+var INTERACTIVE_VARIANT_RE = /^(?:hover|focus|focus-visible|focus-within|active|group-hover|group-focus|data-.+|aria-.+)$/;
 var CSS_COLOR_PROPERTIES = /* @__PURE__ */ new Set([
   "color",
   "background",
@@ -1102,6 +1221,9 @@ function checkColorRules(lexed, relPath, options) {
     }
   }
   if (tailwindActive) {
+    const isPrimitiveUi = isPrimitiveUiPath(relPath);
+    const isModulesShowcase = isModulesShowcasePath(relPath);
+    const isBrandMark = isBrandMarkPath(relPath);
     for (const cls of lexed.classTokens) {
       const parsed = parseTailwindToken(cls.token);
       if (TW_DEFAULT_PALETTE_RE.test(parsed.base)) {
@@ -1120,8 +1242,52 @@ function checkColorRules(lexed, relPath, options) {
         push(cls.line, "color/bare-black-white", `Black/white scrim "${cls.token}" is disabled (allowBlackWhiteScrims: false).`);
         continue;
       }
+      if (!isPrimitiveUi && !isModulesShowcase && !isBrandMark && TW_BRAND_COLOR_RE.test(parsed.base)) {
+        push(cls.line, "color/no-brand-on-generic-ui", `Avoid "${cls.token}" on generic UI controls; reserve "brand" tokens for logos/brand marks and use "primary" or "foreground" \u2014 see .agents/skills/color/SKILL.md \xA75.`);
+        continue;
+      }
       if (parsed.variants.includes("dark") && isTailwindColorUtility(parsed.base)) {
         push(cls.line, "color/manual-dark-override", `Manual dark:* color override "${cls.token}". Semantic tokens adapt automatically across modes; use data-color-mode="invert" for local inversion.`);
+      }
+    }
+    for (const group of lexed.classGroups) {
+      if (!isPrimitiveUi && !isModulesShowcase) {
+        const fgByVariant = /* @__PURE__ */ new Map();
+        const bgByVariant = /* @__PURE__ */ new Map();
+        for (const tok of group.tokens) {
+          const parsed = parseTailwindToken(tok.token);
+          const vKey = parsed.variants.join(":");
+          if (parsed.base === "bg-foreground" && !fgByVariant.has(vKey)) {
+            fgByVariant.set(vKey, tok.line);
+          } else if (parsed.base === "text-background" && !bgByVariant.has(vKey)) {
+            bgByVariant.set(vKey, tok.line);
+          }
+        }
+        for (const [vKey, fgLine] of fgByVariant.entries()) {
+          if (bgByVariant.has(vKey)) {
+            push(fgLine, "color/no-foreground-cta-swap", 'Do not pair "bg-foreground text-background" on interactive controls/CTAs; use "bg-primary text-primary-foreground" or "data-color-mode=\\"invert\\"" \u2014 see .agents/rules/design.md \xA73.');
+            break;
+          }
+        }
+      }
+      const bgSurfaceTokens = [];
+      for (const tok of group.tokens) {
+        const parsed = parseTailwindToken(tok.token);
+        if (parsed.base === "bg-background" || parsed.base === "bg-card") {
+          bgSurfaceTokens.push({
+            base: parsed.base,
+            line: tok.line,
+            raw: tok.token,
+            interactive: parsed.variants.some((v) => INTERACTIVE_VARIANT_RE.test(v))
+          });
+        }
+      }
+      const bgBase = bgSurfaceTokens.find((t) => t.base === "bg-background");
+      const cardBase = bgSurfaceTokens.find((t) => t.base === "bg-card");
+      if (bgBase && cardBase && (bgBase.interactive || cardBase.interactive)) {
+        const flagged = cardBase.interactive ? cardBase : bgBase;
+        const resting = flagged === cardBase ? bgBase : cardBase;
+        push(flagged.line, "color/no-equal-luminance-nest", `Equal-luminance surface shift "${flagged.raw}" over "${resting.raw}" lacks visual step contrast; use "bg-muted" or "bg-secondary" \u2014 see .agents/skills/color/SKILL.md \xA72.`);
       }
     }
   }
@@ -1158,7 +1324,7 @@ function checkColorRules(lexed, relPath, options) {
   return violations;
 }
 
-// ../The Satisium Umbrella/design-system/packages/checker/dist/rules/motion.js
+// ../design-system/packages/checker/dist/rules/motion.js
 var LAYOUT_PROPERTIES = /* @__PURE__ */ new Set([
   "width",
   "height",
@@ -1243,6 +1409,11 @@ function checkMotionRules(lexed, relPath, options) {
   for (const sp of lexed.inlineSprings) {
     push(sp.line, "motion/inline-magic-spring", `Inline magic spring object "${sp.snippet}". Import registered physics from styles/motion/motion.generated.ts.`);
   }
+  for (const mc of lexed.motionConfigs) {
+    if (mc.isExplicitInvalid) {
+      push(mc.line, "motion/require-motion-config", '<MotionConfig> must specify reducedMotion="user" \u2014 see .agents/skills/motion/SKILL.md \xA74.');
+    }
+  }
   if (tailwindActive) {
     for (const cls of lexed.classTokens) {
       const parsed = parseTailwindToken(cls.token);
@@ -1301,13 +1472,17 @@ function checkMotionRules(lexed, relPath, options) {
   return violations;
 }
 
-// ../The Satisium Umbrella/design-system/packages/checker/dist/rules/surface-spacing.js
+// ../design-system/packages/checker/dist/rules/surface-spacing.js
 var TW_ARBITRARY_SURFACE_RE = /^(?:rounded(?:-(?:t|r|b|l|tl|tr|br|bl|s|e|ss|se|es|ee))?|shadow)-\[.+\]$/;
 var TW_DEAD_BOX_SHADOW_RE = /^shadow-(?:2xs|xs|sm|md|lg|xl|2xl|inner)$/;
 var TW_RAW_DROP_SHADOW_RE = /^drop-shadow-(?:xs|sm|md|lg|xl|2xl)$/;
 var TW_ARBITRARY_Z_RE = /^z-\[.+\]$/;
+var TW_RAW_Z_INDEX_RE = /^z-(?:10|20|30|40|50)$/;
+var TW_ARBITRARY_LAYOUT_BRACKET_RE = /^(?:h|w|min-h|max-h|min-w|max-w|size)-\[.+\]$/;
 var TW_RAW_BACKDROP_BLUR_RE = /^backdrop-blur-(?:xs|sm|md|lg|xl|2xl|3xl)$/;
 var TW_BORDER_CLASS_RE = /^border(?:-(?:t|r|b|l|x|y|s|e|2|4))?$/;
+var PILL_BLOCKED_COMPONENTS = /* @__PURE__ */ new Set(["Button", "Badge", "Card"]);
+var LINK_BUTTON_STYLE_RE = /^(?:h-\d+|px-[3-9]|px-1\d|py-[1-9]|bg-|motion-press$|inline-flex$)/;
 function checkSurfaceRules(lexed, relPath, options = {}) {
   const violations = [];
   const contract = options.contract;
@@ -1331,14 +1506,42 @@ function checkSurfaceRules(lexed, relPath, options = {}) {
   const isDropDarkNone = isDropMode && contract?.elevation?.darkMode === "none";
   const borderDefaultNone = contract?.borders?.default === "none";
   const borderSeverity = contract?.borders?.severity ?? "warning";
+  const isPrimitiveUi = isPrimitiveUiPath(relPath);
+  const isModulesShowcase = isModulesShowcasePath(relPath);
+  if (!isPrimitiveUi) {
+    for (const line of lexed.rawSelectLines) {
+      push(line, "surface/no-raw-select", 'Raw <select> element is forbidden in app UI. Use "@/components/ui/select" (@base-ui/react) \u2014 see .agents/rules/design.md \xA73.');
+    }
+    for (const group of lexed.classGroups) {
+      if (!group.jsxTag)
+        continue;
+      const isDirectBlocked = PILL_BLOCKED_COMPONENTS.has(group.jsxTag);
+      const isButtonLink = group.jsxTag === "Link" && group.tokens.some((tok) => LINK_BUTTON_STYLE_RE.test(parseTailwindToken(tok.token).base));
+      if (!isDirectBlocked && !isButtonLink)
+        continue;
+      for (const tok of group.tokens) {
+        if (parseTailwindToken(tok.token).base === "rounded-full") {
+          push(tok.line, "surface/no-pill-on-ui-primitives", `Avoid "rounded-full" pill shape on <${group.jsxTag}> UI primitives; use derived rounded-lg/rounded-xl radius tokens \u2014 see .agents/skills/surface/SKILL.md \xA74.`);
+        }
+      }
+    }
+  }
   for (const cls of lexed.classTokens) {
     const parsed = parseTailwindToken(cls.token);
     if (TW_ARBITRARY_SURFACE_RE.test(parsed.base)) {
       push(cls.line, "surface/arbitrary-bracket", `Arbitrary surface bracket "${cls.token}". Use derived surface radius/shadow tokens instead.`);
       continue;
     }
+    if (!isPrimitiveUi && !isModulesShowcase && TW_ARBITRARY_LAYOUT_BRACKET_RE.test(parsed.base)) {
+      push(cls.line, "surface/no-arbitrary-layout-brackets", `Arbitrary layout/sizing bracket "${cls.token}". Use derived scale utilities or document "// surface-engine-ignore: <reason>" \u2014 see .agents/skills/surface/SKILL.md \xA75.`);
+      continue;
+    }
     if (!contract)
       continue;
+    if (hasLayers && !isPrimitiveUi && !isModulesShowcase && TW_RAW_Z_INDEX_RE.test(parsed.base)) {
+      push(cls.line, "surface/no-raw-z-index", `Raw Tailwind z-index "${cls.token}". Use registered surface layers (.surface-z-base, .surface-z-raised, .surface-z-sticky, .surface-z-overlay, .surface-z-popover, .surface-z-modal, .surface-z-toast, .surface-z-tooltip, .surface-z-skip) \u2014 see .agents/skills/surface/SKILL.md \xA75.`);
+      continue;
+    }
     if (deadBoxShadows && TW_DEAD_BOX_SHADOW_RE.test(parsed.base)) {
       push(cls.line, "surface/dead-box-shadow", `Box-shadow "${cls.token}" is disabled by surface.config.ts (zeroDefaultShadows/mode).`);
       continue;
@@ -1366,7 +1569,7 @@ function checkSurfaceRules(lexed, relPath, options = {}) {
   return violations;
 }
 
-// ../The Satisium Umbrella/design-system/packages/checker/dist/rules/typography.js
+// ../design-system/packages/checker/dist/rules/typography.js
 var CSS_TYPE_PROPERTIES = /* @__PURE__ */ new Set(["font-size", "line-height", "letter-spacing", "font-family"]);
 var INLINE_TYPE_PROPERTIES = /* @__PURE__ */ new Set([
   "fontSize",
@@ -1471,7 +1674,7 @@ function checkTypographyRules(lexed, relPath, options) {
   return violations;
 }
 
-// ../The Satisium Umbrella/design-system/packages/checker/dist/rules/shadcn-guard.js
+// ../design-system/packages/checker/dist/rules/shadcn-guard.js
 function checkShadcnGuardRules(lexed, relPath) {
   const violations = [];
   const pushColor = (line, rule, message) => {
@@ -1560,7 +1763,7 @@ function checkShadcnGuardRules(lexed, relPath) {
   return violations;
 }
 
-// ../The Satisium Umbrella/design-system/packages/checker/dist/evaluate.js
+// ../design-system/packages/checker/dist/evaluate.js
 function shouldIgnoreFile(relPath, contracts) {
   return matchesAnyGlob(normalizePosixPath(relPath), contracts.ignorePaths);
 }
@@ -1603,7 +1806,7 @@ function evaluateLexedFile(lexed, relPath, contracts, options = {}) {
   return raw;
 }
 
-// ../The Satisium Umbrella/design-system/packages/checker/dist/runner.js
+// ../design-system/packages/checker/dist/runner.js
 var PRUNED_DIRS = /* @__PURE__ */ new Set([
   "node_modules",
   ".git",
@@ -1708,6 +1911,26 @@ function walkWorkspaceFiles(rootDir, ignoreRegexes) {
   files.sort();
   return files;
 }
+function workspaceUsesMotionJs(rootDir) {
+  const pkgPath = join2(rootDir, "package.json");
+  if (!existsSync2(pkgPath))
+    return false;
+  try {
+    const pkg = JSON.parse(readFileSync2(pkgPath, "utf8"));
+    return Boolean(pkg.dependencies?.motion || pkg.dependencies?.["framer-motion"] || pkg.devDependencies?.motion || pkg.devDependencies?.["framer-motion"]);
+  } catch {
+    return false;
+  }
+}
+function findRootLayoutPath(rootDir) {
+  const candidates = [
+    "src/app/layout.tsx",
+    "src/app/layout.jsx",
+    "app/layout.tsx",
+    "app/layout.jsx"
+  ];
+  return candidates.find((rel) => existsSync2(join2(rootDir, rel)));
+}
 function runChecker(options = {}) {
   const startMs = performance.now();
   const rootDir = resolve(options.cwd ?? process.cwd());
@@ -1721,15 +1944,51 @@ function runChecker(options = {}) {
   }
   const fastContracts = { ...contracts, ignorePaths: [] };
   const violations = [];
+  let foundReducedMotionProvider = false;
+  const touchesRootLayoutOrProvider = targetFiles.some((rel) => /(?:layout|provider)s?\.(?:tsx|jsx)$/i.test(rel));
   for (let i = 0; i < targetFiles.length; i++) {
     const relPath = targetFiles[i];
     const source = readFileSync2(join2(rootDir, relPath), "utf8");
     const lexed = lexFile(relPath, source);
+    if (lexed.motionConfigs.some((mc) => mc.hasReducedMotionUser)) {
+      foundReducedMotionProvider = true;
+    }
     const fileViolations = evaluateLexedFile(lexed, relPath, fastContracts, {
       warn: options.warn
     });
     if (fileViolations.length > 0) {
       violations.push(...fileViolations);
+    }
+  }
+  if (contracts.mode === "sidecar" && contracts.motion && !foundReducedMotionProvider && (!options.changed && !options.staged || touchesRootLayoutOrProvider) && workspaceUsesMotionJs(rootDir)) {
+    const rootLayoutRel = findRootLayoutPath(rootDir);
+    if (rootLayoutRel && !matchesPrecompiled(rootLayoutRel, ignoreRegexes)) {
+      let providerFoundOnDisk = false;
+      if (options.changed || options.staged) {
+        const allFiles = walkWorkspaceFiles(rootDir, ignoreRegexes);
+        for (const rel of allFiles) {
+          if (!/(?:layout|provider)s?\.(?:tsx|jsx)$/i.test(rel))
+            continue;
+          const lexed = lexFile(rel, readFileSync2(join2(rootDir, rel), "utf8"));
+          if (lexed.motionConfigs.some((mc) => mc.hasReducedMotionUser)) {
+            providerFoundOnDisk = true;
+            break;
+          }
+        }
+      }
+      if (!providerFoundOnDisk) {
+        const layoutLexed = lexFile(rootLayoutRel, readFileSync2(join2(rootDir, rootLayoutRel), "utf8"));
+        if (!isIgnoredLine(layoutLexed.ignoreDirectives, "motion", 1)) {
+          violations.push({
+            filePath: rootLayoutRel,
+            line: 1,
+            socket: "motion",
+            rule: "motion/require-motion-config",
+            severity: options.warn ? "warning" : "error",
+            message: 'Workspace uses "motion" without <MotionConfig reducedMotion="user">. Wrap root app layout/providers in <MotionConfig reducedMotion="user"> \u2014 see .agents/skills/motion/SKILL.md \xA74.'
+          });
+        }
+      }
     }
   }
   const elapsedMs = Math.round((performance.now() - startMs) * 100) / 100;
@@ -1743,7 +2002,7 @@ function runChecker(options = {}) {
   };
 }
 
-// ../The Satisium Umbrella/design-system/packages/checker/dist/cli-entry.js
+// ../design-system/packages/checker/dist/cli-entry.js
 function parseArgs(argv) {
   let cwd = process2.cwd();
   let changed = false;
