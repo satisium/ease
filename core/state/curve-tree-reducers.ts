@@ -11,7 +11,7 @@
  */
 
 import { DEFAULT_FALLBACK_CURVE } from "../presets/index"
-import { DraftCurveState, EaseCurve } from "../schema"
+import { type DraftCurveState, type EaseCurve } from "../schema"
 
 /** Navigation stack state for library views. */
 export type NavStackState = { level: 0 } | { level: 1; curveId: string }

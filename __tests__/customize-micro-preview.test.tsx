@@ -75,9 +75,7 @@ describe("CustomizeMicroPreview & Working Tree Lifecycle (Step C-5B)", () => {
     })
 
     // Contained card-in-card stage parity with Primitives
-    const stageCard = container.querySelector(
-      ".contain-paint.rounded-\\[12px\\]"
-    )
+    const stageCard = container.querySelector(".contain-paint.rounded-xl")
     expect(stageCard).not.toBeNull()
 
     // Switch to Primitives

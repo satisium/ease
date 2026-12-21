@@ -194,20 +194,22 @@ export function MorphButtonHabitat({
   }, [playbackState, compareItemId, cancelAutoSettle, applyMorphVisuals, store])
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[11px] bg-background p-4">
+    <div className="relative flex h-full min-h-full w-full flex-1 overflow-hidden rounded-2xl bg-background select-none">
+      <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl bg-background p-4">
         <button
           ref={btnRef}
           type="button"
           onClick={handleClick}
           aria-label="Deploy changes status button"
-          className="relative inline-flex h-10 cursor-pointer items-center justify-center overflow-hidden rounded-[12px] bg-foreground font-heading text-xs font-medium text-background will-change-transform select-none active:scale-98"
+          data-type-role="panel-title"
+          className="tactile-sheen relative inline-flex h-10 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-foreground font-medium text-background will-change-transform select-none active:scale-98"
           style={{ width: "138px" }}
         >
           {/* Stage 1: Deploy Changes */}
           <span
             ref={idleRef}
-            className="absolute inset-0 flex items-center justify-center font-heading text-xs font-semibold tracking-tight text-background will-change-transform"
+            data-type-role="panel-title"
+            className="absolute inset-0 flex items-center justify-center font-semibold text-background will-change-transform"
           >
             Deploy Changes
           </span>
@@ -215,7 +217,8 @@ export function MorphButtonHabitat({
           {/* Stage 2: Deploying */}
           <span
             ref={loadingRef}
-            className="absolute inset-0 flex items-center justify-center gap-2 font-heading text-xs font-semibold tracking-tight text-background will-change-transform"
+            data-type-role="panel-title"
+            className="absolute inset-0 flex items-center justify-center gap-2 font-semibold text-background will-change-transform"
             style={{ opacity: 0, pointerEvents: "none" }}
           >
             <svg
@@ -242,7 +245,8 @@ export function MorphButtonHabitat({
           {/* Stage 3: Deployed */}
           <span
             ref={doneRef}
-            className="absolute inset-0 flex items-center justify-center gap-1.5 font-heading text-xs font-semibold tracking-tight text-background will-change-transform"
+            data-type-role="panel-title"
+            className="absolute inset-0 flex items-center justify-center gap-1.5 font-semibold text-background will-change-transform"
             style={{ opacity: 0, pointerEvents: "none" }}
           >
             <svg

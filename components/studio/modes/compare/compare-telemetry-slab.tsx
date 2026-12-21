@@ -26,7 +26,7 @@ export function CompareTelemetrySlab({ className }: CompareTelemetrySlabProps) {
 
     const tilesForDuel = visibleItems.map((item) => {
       const trackId = item.overrideTrackId ?? globalCompareTarget.trackId
-      const track = trackRegistry.get(trackId) ?? trackRegistry.list()[0]
+      const track = (trackRegistry.get(trackId) ?? trackRegistry.list()[0])!
       const channels = trackBindings[track.id] ?? track.channels
       const targetChannelId =
         item.overrideChannelId ?? globalCompareTarget.channelId
@@ -65,17 +65,23 @@ export function CompareTelemetrySlab({ className }: CompareTelemetrySlabProps) {
     <section
       aria-label="Duel Telemetry"
       className={cn(
-        "no-scrollbar flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto rounded-[20px] bg-background p-4 select-none",
+        "no-scrollbar flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto rounded-2xl bg-background p-4 select-none",
         className
       )}
     >
       {/* 1. Header: Title + Spread Delta Badge */}
       <div className="flex shrink-0 items-center justify-between">
-        <span className="font-heading text-xs font-semibold text-foreground">
+        <span
+          data-type-role="panel-title"
+          className="font-semibold text-foreground"
+        >
           Duel Telemetry
         </span>
         {evaluation && (
-          <span className="rounded-[6px] bg-secondary px-2 py-0.5 font-sans text-[10px] font-medium text-muted-foreground tabular-nums">
+          <span
+            data-type-role="control"
+            className="rounded-md bg-secondary px-2.5 py-1 font-medium text-muted-foreground tabular-nums"
+          >
             <AnimatedNumber
               value={evaluation.settleDeltaMs}
               prefix="Δ "
@@ -88,7 +94,7 @@ export function CompareTelemetrySlab({ className }: CompareTelemetrySlabProps) {
       {/* 2. Ranked Contender Cards OR Empty State */}
       {!evaluation || sortedTiles.length < 2 ? (
         <div className="flex flex-1 flex-col items-center justify-center p-4 text-center">
-          <p className="font-sans text-xs leading-relaxed text-muted-foreground">
+          <p data-type-role="body-xs" className="text-muted-foreground">
             Toggle 2+ staged curves below to compare arrival telemetry.
           </p>
         </div>
@@ -101,23 +107,32 @@ export function CompareTelemetrySlab({ className }: CompareTelemetrySlabProps) {
               <div
                 key={tile.tileId}
                 className={cn(
-                  "flex flex-col gap-2 rounded-[12px] p-3 transition-colors",
+                  "flex flex-col gap-3 rounded-xl p-3.5 motion-instant",
                   isWinner ? "bg-secondary" : "bg-muted"
                 )}
               >
                 {/* Top Row: Rank + Curve Name + Winner/Use Button */}
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-1.5">
-                    <span className="font-sans text-xs font-bold text-muted-foreground tabular-nums">
+                    <span
+                      data-type-role="control"
+                      className="font-bold text-muted-foreground tabular-nums"
+                    >
                       #{tile.rank}
                     </span>
-                    <span className="truncate font-heading text-xs font-semibold text-foreground">
+                    <span
+                      data-type-role="panel-title"
+                      className="truncate font-semibold text-foreground"
+                    >
                       {tile.curve.name}
                     </span>
                   </div>
 
                   {isWinner ? (
-                    <span className="rounded-[6px] bg-foreground px-1.5 py-0.5 font-sans text-[10px] font-medium text-background">
+                    <span
+                      data-type-role="control"
+                      className="rounded-md bg-foreground px-2 py-1 font-medium text-background"
+                    >
                       Fastest
                     </span>
                   ) : (
@@ -125,20 +140,30 @@ export function CompareTelemetrySlab({ className }: CompareTelemetrySlabProps) {
                       type="button"
                       onClick={() => applyCompareWinner(tile.tileId)}
                       aria-label={`Use ${tile.curve.name} as active winner`}
-                      className="cursor-pointer rounded-[6px] bg-background px-2 py-0.5 font-sans text-[10px] font-medium text-foreground transition-colors hover:bg-foreground hover:text-background active:scale-95"
+                      data-type-role="control"
+                      className="cursor-pointer rounded-md bg-background px-2.5 py-1 font-medium text-foreground motion-instant hover:bg-foreground hover:text-background active:scale-95"
                     >
                       Use
                     </button>
                   )}
                 </div>
 
-                {/* 4-Stat Horizontal Row */}
-                <div className="grid grid-cols-4 gap-1 text-[11px]">
-                  <div className="flex flex-col">
-                    <span className="font-sans text-[9px] text-muted-foreground uppercase">
+                {/* 4-Stat Horizontal Row (Title Case aligned with Customize) */}
+                <div
+                  data-type-role="body-xs"
+                  className="grid grid-cols-4 gap-2"
+                >
+                  <div className="flex flex-col gap-1">
+                    <span
+                      data-type-role="body-xs"
+                      className="text-muted-foreground"
+                    >
                       t95
                     </span>
-                    <span className="font-sans text-xs font-medium text-foreground tabular-nums">
+                    <span
+                      data-type-role="control"
+                      className="font-medium text-foreground tabular-nums"
+                    >
                       <AnimatedNumber
                         value={Math.round(tile.telemetry.timeTo95Ms)}
                         suffix="ms"
@@ -146,11 +171,17 @@ export function CompareTelemetrySlab({ className }: CompareTelemetrySlabProps) {
                     </span>
                   </div>
 
-                  <div className="flex flex-col">
-                    <span className="font-sans text-[9px] text-muted-foreground uppercase">
+                  <div className="flex flex-col gap-1">
+                    <span
+                      data-type-role="body-xs"
+                      className="text-muted-foreground"
+                    >
                       Settle
                     </span>
-                    <span className="font-sans text-xs font-medium text-foreground tabular-nums">
+                    <span
+                      data-type-role="control"
+                      className="font-medium text-foreground tabular-nums"
+                    >
                       <AnimatedNumber
                         value={Math.round(tile.telemetry.settlingTimeMs)}
                         suffix="ms"
@@ -158,11 +189,17 @@ export function CompareTelemetrySlab({ className }: CompareTelemetrySlabProps) {
                     </span>
                   </div>
 
-                  <div className="flex flex-col">
-                    <span className="font-sans text-[9px] text-muted-foreground uppercase">
+                  <div className="flex flex-col gap-1">
+                    <span
+                      data-type-role="body-xs"
+                      className="text-muted-foreground"
+                    >
                       Peak
                     </span>
-                    <span className="font-sans text-xs font-medium text-foreground tabular-nums">
+                    <span
+                      data-type-role="control"
+                      className="font-medium text-foreground tabular-nums"
+                    >
                       <AnimatedNumber
                         value={Number(tile.telemetry.peakVelocity.toFixed(1))}
                         format={{
@@ -174,11 +211,17 @@ export function CompareTelemetrySlab({ className }: CompareTelemetrySlabProps) {
                     </span>
                   </div>
 
-                  <div className="flex flex-col">
-                    <span className="font-sans text-[9px] text-muted-foreground uppercase">
-                      Over
+                  <div className="flex flex-col gap-1">
+                    <span
+                      data-type-role="body-xs"
+                      className="text-muted-foreground"
+                    >
+                      Overshoot
                     </span>
-                    <span className="font-sans text-xs font-medium text-foreground tabular-nums">
+                    <span
+                      data-type-role="control"
+                      className="font-medium text-foreground tabular-nums"
+                    >
                       <AnimatedNumber
                         value={Number(
                           tile.telemetry.overshootPercent.toFixed(1)

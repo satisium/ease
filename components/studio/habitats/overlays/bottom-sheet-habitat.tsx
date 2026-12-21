@@ -48,7 +48,7 @@ export function BottomSheetHabitat({
   const handleFrame = React.useCallback((frame: TrackFrameResult) => {
     const clipPct = Math.max(0, frame.values.containerClip ?? 0)
     if (internalRef.current) {
-      internalRef.current.style.clipPath = `inset(0px 0px ${clipPct.toFixed(2)}% 0px round 11px)`
+      internalRef.current.style.clipPath = `inset(0px 0px ${clipPct.toFixed(2)}% 0px round 16px)`
     }
     if (sheetRef.current) {
       sheetRef.current.style.pointerEvents = clipPct <= 0.5 ? "none" : "auto"
@@ -83,14 +83,14 @@ export function BottomSheetHabitat({
   }, [isOpen, close])
 
   return (
-    <div className="relative h-full min-h-full w-full flex-1 overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      {/* 1. Bottom Sheet Layer (z-10, sits inside p-1.5, height 40% leaving a 2% gap below 42% clipped edge) */}
+    <div className="relative h-full min-h-full w-full flex-1 overflow-hidden rounded-2xl bg-secondary select-none">
+      {/* 1. Bottom Sheet Layer (z-10, height 40% leaving a 2% gap below 42% clipped edge) */}
       <div
         ref={sheetRef}
         role="dialog"
         aria-modal="true"
         aria-label="Sheet actions"
-        className="absolute right-1.5 bottom-1.5 left-1.5 z-10 flex h-[40%] flex-col justify-center px-4 pb-2"
+        className="absolute inset-x-0 bottom-0 z-10 flex h-[40%] flex-col justify-center px-4 pb-2"
       >
         <div className="mx-auto flex w-full max-w-[400px] flex-col gap-0.5">
           {SHEET_ACTIONS.map((row) => (
@@ -100,20 +100,29 @@ export function BottomSheetHabitat({
               tabIndex={isOpen ? 0 : -1}
               aria-label={row.label}
               onClick={close}
-              className="flex w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 py-1.5 text-left transition-colors hover:bg-background"
+              className="flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-left transition-colors hover:bg-background"
             >
               <div className="flex items-center gap-2.5">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-[6px] bg-background text-foreground">
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-background text-foreground">
                   <HugeiconsIcon icon={row.icon} className="size-3.5" />
                 </span>
-                <span className="font-sans text-xs font-medium text-foreground">
+                <span
+                  data-type-role="control"
+                  className="font-medium text-foreground"
+                >
                   {row.label}
                 </span>
-                <span className="hidden font-sans text-[11px] text-muted-foreground sm:inline">
+                <span
+                  data-type-role="body-xs"
+                  className="hidden text-muted-foreground sm:inline"
+                >
                   {row.meta}
                 </span>
               </div>
-              <span className="font-sans text-[11px] font-medium text-muted-foreground">
+              <span
+                data-type-role="control"
+                className="font-medium text-muted-foreground"
+              >
                 {row.action}
               </span>
             </button>
@@ -121,11 +130,11 @@ export function BottomSheetHabitat({
         </div>
       </div>
 
-      {/* 2. Internal Container (z-20, covers 100% of padded area at rest) */}
+      {/* 2. Internal Container (z-20, covers 100% flush at rest) */}
       <div
         ref={internalRef}
         onClick={isOpen ? close : undefined}
-        className="relative z-20 flex h-full w-full items-center justify-center rounded-[11px] bg-background"
+        className="relative z-20 flex h-full w-full items-center justify-center rounded-2xl bg-background"
       >
         <div ref={bindRef("triggerShift")} className="will-change-transform">
           <button
@@ -135,7 +144,8 @@ export function BottomSheetHabitat({
               toggle()
             }}
             aria-label={isOpen ? "Close bottom sheet" : "Open bottom sheet"}
-            className="inline-flex h-8.5 cursor-pointer items-center justify-center rounded-[10px] bg-secondary px-4 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
+            data-type-role="panel-title"
+            className="inline-flex h-8.5 cursor-pointer items-center justify-center rounded-lg bg-secondary px-4 font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
           >
             {isOpen ? "Close Sheet" : "Open Sheet"}
           </button>

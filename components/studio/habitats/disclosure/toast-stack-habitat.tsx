@@ -158,8 +158,8 @@ export function ToastStackHabitat({
   }, [isHovered, store])
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      <div className="relative flex h-full w-full items-center justify-center rounded-[11px] bg-background p-6">
+    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-background select-none">
+      <div className="relative flex h-full w-full items-center justify-center rounded-2xl bg-background p-6">
         <div className="flex flex-col items-center gap-6">
           {/* 3-Card Stack Container - sits cleanly above button */}
           <div
@@ -195,20 +195,27 @@ export function ToastStackHabitat({
                           : "translate3d(0px, -20px, 0px) scale(0.88)",
                     opacity: slot === 0 ? 1 : slot === 1 ? 0.84 : 0.6,
                   }}
-                  className="absolute bottom-0 left-0 flex w-full origin-bottom items-center justify-between rounded-[12px] bg-secondary px-3.5 py-2.5 will-change-transform"
+                  className="absolute bottom-0 left-0 flex w-full origin-bottom items-center justify-between rounded-xl bg-secondary px-3.5 py-2.5 will-change-transform"
                 >
                   <div className="flex flex-col gap-0.5">
-                    <span className="font-heading text-xs font-semibold text-foreground">
-                      {item.title}
+                    <span
+                      data-type-role="panel-title"
+                      className="font-semibold text-foreground"
+                    >
+                      {item?.title}
                     </span>
-                    <span className="font-sans text-[11px] text-muted-foreground">
-                      {item.subtitle}
+                    <span
+                      data-type-role="body-xs"
+                      className="text-muted-foreground"
+                    >
+                      {item?.subtitle}
                     </span>
                   </div>
                   <button
                     type="button"
-                    aria-label={`Undo ${item.title}`}
-                    className="rounded-[6px] bg-background px-2 py-1 font-heading text-[10px] font-medium text-foreground transition-opacity hover:opacity-90 active:scale-95"
+                    aria-label={`Undo ${item?.title ?? ""}`}
+                    data-type-role="panel-title"
+                    className="rounded-md bg-background px-2 py-1 font-medium text-foreground transition-opacity hover:opacity-90 active:scale-95"
                   >
                     Undo
                   </button>
@@ -222,7 +229,8 @@ export function ToastStackHabitat({
             type="button"
             onClick={handleFire}
             aria-label="Send notification toast"
-            className="inline-flex h-8.5 cursor-pointer items-center justify-center rounded-[10px] bg-foreground px-3.5 font-heading text-xs font-medium text-background transition-opacity hover:opacity-90 active:scale-95"
+            data-type-role="panel-title"
+            className="inline-flex h-8.5 cursor-pointer items-center justify-center rounded-lg bg-foreground px-3.5 font-medium text-background transition-opacity hover:opacity-90 active:scale-95"
           >
             Send Toast
           </button>

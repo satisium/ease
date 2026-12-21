@@ -3,7 +3,7 @@
 import * as React from "react"
 import { motion, useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
-import { EASE } from "@/lib/motion"
+import { motionCurves } from "@/lib/motion"
 import type { HandDrawnArrowProps } from "./types"
 
 /**
@@ -89,7 +89,7 @@ export function ArrowLoopDownRight({
         transition={{
           pathLength: {
             duration: stemDuration,
-            ease: EASE.outExpo,
+            ease: motionCurves.out,
             delay,
           },
           opacity: {
@@ -108,7 +108,7 @@ export function ArrowLoopDownRight({
         transition={{
           pathLength: {
             duration: headDuration,
-            ease: EASE.outExpo,
+            ease: motionCurves.out,
             delay: headDelay,
           },
           opacity: {

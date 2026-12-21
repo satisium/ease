@@ -1,0 +1,247 @@
+/* ============================================================================
+ * TYPESET PROSE CONTRACT MANIFEST (Typeset Compiler v1.0 — Do Not Edit)
+ * Source:    design-system/type.config.ts -> typeset
+ * Selector:  .typeset (quarantined in @layer type.base before type.generated.css)
+ * Scale:     body 0.875rem/1.65 | h1 1.5rem -> h6 0.75rem
+ * Policy:    blockquote italic: false | code radii: surface tokens | motion tokens
+ * Restore:   Wrap interactive UI islands inside MDX with data-type-resume=""
+ * ============================================================================ */
+
+.typeset {
+  font-family: var(
+    --type-font-sans,
+    var(--font-body),
+    ui-sans-serif,
+    system-ui
+  );
+  font-size: 0.875rem;
+  line-height: 1.65;
+  text-box-trim: none;
+  text-box-edge: auto;
+}
+
+.typeset
+  :where(h1, h2, h3, h4, h5, h6):not([data-type-resume], [data-type-resume] *) {
+  font-family: var(
+    --type-font-heading,
+    var(--font-heading),
+    ui-sans-serif,
+    system-ui
+  );
+  color: var(--foreground);
+  scroll-margin-top: 5rem;
+  text-box-trim: none;
+  text-box-edge: auto;
+}
+
+.typeset :where(h1):not([data-type-resume], [data-type-resume] *) {
+  font-size: 1.5rem;
+  line-height: 1.16;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  margin-top: 0.25rem;
+}
+
+.typeset :where(h2):not([data-type-resume], [data-type-resume] *) {
+  font-size: 1.25rem;
+  line-height: 1.22;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin-top: 2.25rem;
+  margin-bottom: 0.875rem;
+  padding-bottom: 0.375rem;
+}
+
+.typeset :where(h3):not([data-type-resume], [data-type-resume] *) {
+  font-size: 1rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 1.75rem;
+  margin-bottom: 0.625rem;
+}
+
+.typeset :where(h4):not([data-type-resume], [data-type-resume] *) {
+  font-size: 0.875rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.typeset :where(h5):not([data-type-resume], [data-type-resume] *) {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-weight: 500;
+  margin-top: 1.25rem;
+  margin-bottom: 0.375rem;
+}
+
+.typeset :where(h6):not([data-type-resume], [data-type-resume] *) {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  margin-top: 1.25rem;
+  margin-bottom: 0.375rem;
+}
+
+.typeset :where(p):not([data-type-resume], [data-type-resume] *) {
+  font-family: var(
+    --type-font-sans,
+    var(--font-body),
+    ui-sans-serif,
+    system-ui
+  );
+  font-size: 0.875rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+  color: var(--muted-foreground);
+}
+
+.typeset
+  :where(p:not(:first-child)):not([data-type-resume], [data-type-resume] *) {
+  margin-top: 1rem;
+}
+
+.typeset :where(ul):not([data-type-resume], [data-type-resume] *) {
+  margin-block: 1rem;
+  margin-left: 1.25rem;
+  list-style-type: disc;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.typeset :where(ul li):not([data-type-resume], [data-type-resume] *)::marker {
+  color: var(--primary);
+}
+
+.typeset :where(ol):not([data-type-resume], [data-type-resume] *) {
+  margin-block: 1rem;
+  margin-left: 1.25rem;
+  list-style-type: decimal;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.typeset :where(li):not([data-type-resume], [data-type-resume] *) {
+  margin-top: 0.375rem;
+  line-height: 1.65;
+}
+
+.typeset :where(blockquote):not([data-type-resume], [data-type-resume] *) {
+  margin-top: 1.25rem;
+  border-left: 2px solid var(--primary);
+  padding-left: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+
+.typeset :where(a):not([data-type-resume], [data-type-resume] *) {
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color var(--motion-instant-enter) var(--motion-curve-out);
+}
+
+.typeset :where(strong):not([data-type-resume], [data-type-resume] *) {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.typeset :where(hr):not([data-type-resume], [data-type-resume] *) {
+  margin-block: 1.75rem;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.typeset
+  :where(code):not(pre code):not([data-type-resume], [data-type-resume] *) {
+  position: relative;
+  border-radius: var(--surface-radius-sm);
+  background-color: var(--muted);
+  padding: 0.1rem 0.375rem;
+  font-family: var(--type-font-mono, var(--font-code), ui-monospace, monospace);
+  font-size: 0.875em;
+  font-weight: 500;
+  color: var(--primary);
+}
+
+.typeset :where(pre):not([data-type-resume], [data-type-resume] *) {
+  margin-top: 1.25rem;
+  margin-bottom: 0.875rem;
+  overflow-x: auto;
+  border-radius: var(--surface-radius-xl);
+  background-color: var(--muted);
+  padding: 0.875rem 1rem;
+  font-family: var(--type-font-mono, var(--font-code), ui-monospace, monospace);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.typeset :where(pre code):not([data-type-resume], [data-type-resume] *) {
+  font-family: inherit;
+  font-size: inherit;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-weight: 400;
+  color: inherit;
+}
+
+.typeset :where(.typeset-table-wrap) {
+  margin-block: 1.25rem;
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--surface-radius-2xl);
+  background-color: var(--muted);
+  padding: 0.25rem;
+}
+
+.typeset :where(table):not([data-type-resume], [data-type-resume] *) {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.typeset :where(tbody td):not([data-type-resume], [data-type-resume] *) {
+  background-color: var(--background);
+  transition: background-color var(--motion-micro-enter) var(--motion-curve-out);
+}
+
+.typeset :where(tbody tr:first-child td:first-child) {
+  border-top-left-radius: var(--surface-radius-xl);
+}
+.typeset :where(tbody tr:first-child td:last-child) {
+  border-top-right-radius: var(--surface-radius-xl);
+}
+.typeset :where(tbody tr:last-child td:first-child) {
+  border-bottom-left-radius: var(--surface-radius-xl);
+}
+.typeset :where(tbody tr:last-child td:last-child) {
+  border-bottom-right-radius: var(--surface-radius-xl);
+}
+.typeset :where(tbody tr:hover td) {
+  background-color: var(--muted);
+}
+
+.typeset :where(th):not([data-type-resume], [data-type-resume] *) {
+  padding: 0.25rem 0.875rem 0.625rem;
+  vertical-align: bottom;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.typeset :where(td):not([data-type-resume], [data-type-resume] *) {
+  padding: 0.75rem 0.875rem;
+  vertical-align: middle;
+  line-height: 1.55;
+}

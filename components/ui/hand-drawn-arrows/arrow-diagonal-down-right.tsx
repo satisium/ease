@@ -3,7 +3,7 @@
 import * as React from "react"
 import { motion, useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
-import { EASE } from "@/lib/motion"
+import { motionCurves } from "@/lib/motion"
 import type { HandDrawnArrowProps } from "./types"
 
 /**
@@ -14,7 +14,7 @@ import type { HandDrawnArrowProps } from "./types"
  *   and points toward the bottom-right (81, 91) with organic hand-drawn barbs.
  * - Non-looping direct pointer style.
  * - Theme: Uses stroke="currentColor" to inherit token color across modes.
- * - Animation: Kinetic deceleration with EASE.outExpo.
+ * - Animation: Kinetic deceleration with motionCurves.out.
  * ============================================================================
  */
 export function ArrowDiagonalDownRight({
@@ -69,7 +69,7 @@ export function ArrowDiagonalDownRight({
         transition={{
           pathLength: {
             duration,
-            ease: EASE.outExpo,
+            ease: motionCurves.out,
             delay,
           },
           opacity: {

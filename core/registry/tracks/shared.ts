@@ -10,10 +10,10 @@
  */
 
 import {
-  AnimatableProperty,
-  ChannelBinding,
-  ChannelUnit,
-  TransitionTrackPlugin,
+  type AnimatableProperty,
+  type ChannelBinding,
+  type ChannelUnit,
+  type TransitionTrackPlugin,
 } from "../../schema"
 import {
   DEFAULT_FALLBACK_CURVE,

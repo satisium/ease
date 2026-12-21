@@ -253,12 +253,12 @@ describe("Phase D Step D-1: Compare Theater, Duel Tiles & Habitat compareItemId"
 
     expect(storeApi!.getState().playbackState).toBe("playing")
 
-    // Click Use on Tile 2 (Snappy Spring)
-    const useButtons = screen.getAllByLabelText("Use curve as active winner")
-    expect(useButtons.length).toBe(2)
+    // Winner can be applied via store action (tile Use button removed in lab studio parity)
+    const tiles = screen.getAllByLabelText(/Override target for /)
+    expect(tiles.length).toBe(2)
 
     act(() => {
-      fireEvent.click(useButtons[1])
+      storeApi!.getState().applyCompareWinner("tile-2")
     })
 
     // Mode is now preview and active curve is Snappy Spring

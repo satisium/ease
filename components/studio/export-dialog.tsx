@@ -21,11 +21,7 @@ import { type ExporterId, computeSpringSettleTimeMs } from "@/core"
 import { useEaseStore } from "@/hooks/use-ease-store"
 import { trackEvent } from "@/lib/analytics"
 import { env } from "@/lib/env"
-import {
-  SATISIUM_SPRING_PILL,
-  SATISIUM_PRESS_CLASS,
-  SATISIUM_IOS_SHEET_EASE,
-} from "@/lib/motion"
+import { SATISIUM_SPRING_PILL, SATISIUM_IOS_SHEET_EASE } from "@/lib/motion"
 
 const EXPORTERS: { id: ExporterId; label: string }[] = [
   { id: "css", label: "CSS" },
@@ -184,7 +180,9 @@ export function ExportDialog() {
   const handleScopeChange = React.useCallback(
     (target: "ease" | "snippet") => {
       if (target === exportScope) return
-      setCodeSlideDir(SCOPE_ORDER[target] >= SCOPE_ORDER[exportScope] ? 1 : -1)
+      setCodeSlideDir(
+        (SCOPE_ORDER[target] ?? 0) >= (SCOPE_ORDER[exportScope] ?? 0) ? 1 : -1
+      )
       setExportScope(target)
     },
     [exportScope, setExportScope]
@@ -269,22 +267,34 @@ export function ExportDialog() {
     <Dialog open={isExportOpen} onOpenChange={setExportOpen}>
       <DialogContent
         showCloseButton
-        className="w-full gap-4 rounded-[20px] border-none bg-background p-5 shadow-none sm:max-w-[640px]"
+        className="w-full gap-4 rounded-2xl border-none bg-popover p-5 surface-drop-2xl sm:max-w-[640px]"
       >
         <DialogHeader className="gap-1 text-left">
-          <DialogTitle className="font-heading text-sm font-semibold text-foreground">
+          <DialogTitle
+            data-type-role="title-sm"
+            className="font-semibold text-foreground"
+          >
             Export Motion Kinetics
           </DialogTitle>
           <div className="flex flex-wrap items-center gap-2 pt-0.5">
-            <span className="font-heading text-sm font-semibold text-foreground">
+            <span
+              data-type-role="title-sm"
+              className="font-semibold text-foreground"
+            >
               {activeCurve.name}
             </span>
-            <span className="rounded-[6px] bg-secondary px-2 py-0.5 font-sans text-[11px] font-medium text-muted-foreground tabular-nums">
+            <span
+              data-type-role="control"
+              className="rounded-md bg-secondary px-2.5 py-1 font-medium text-muted-foreground tabular-nums"
+            >
               {activeCurve.engine === "spring" ? "Spring" : "Cubic Bézier"} ·{" "}
               {Math.round(effectiveDurationMs)}ms
             </span>
             {isUnsavedDraft && (
-              <span className="rounded-[6px] bg-foreground px-2 py-0.5 font-sans text-[10px] font-medium text-background">
+              <span
+                data-type-role="control"
+                className="rounded-md bg-foreground px-2.5 py-1 font-medium text-background"
+              >
                 Unsaved Draft *
               </span>
             )}
@@ -294,14 +304,17 @@ export function ExportDialog() {
         {/* Compare Mode Contender Selector */}
         {mode === "compare" && visibleCompareItems.length > 0 && (
           <div className="flex flex-col gap-1.5 pb-1">
-            <span className="font-sans text-[11px] font-medium text-muted-foreground">
+            <span
+              data-type-role="control"
+              className="font-medium text-muted-foreground"
+            >
               Select Contender to Export
             </span>
             <LayoutGroup id="export-compare-group">
               <div
                 role="tablist"
                 aria-label="Compare contender selection"
-                className="flex flex-wrap items-center gap-1 rounded-[10px] bg-muted p-0.5"
+                className="flex flex-wrap items-center gap-1 rounded-lg bg-muted p-0.5"
               >
                 {visibleCompareItems.map((item) => {
                   const isSelected = item.id === selectedCompareItem?.id
@@ -313,9 +326,9 @@ export function ExportDialog() {
                       aria-selected={isSelected}
                       aria-label={`Export contender ${item.curve.name}`}
                       onClick={() => handleCompareSelect(item.id)}
+                      data-type-role="control"
                       className={cn(
-                        "relative z-10 flex h-7 cursor-pointer items-center rounded-[8px] px-2.5 font-sans text-xs transition-colors outline-none",
-                        SATISIUM_PRESS_CLASS,
+                        "relative z-10 flex h-7 cursor-pointer items-center rounded-lg px-2.5 motion-instant outline-none",
                         isSelected
                           ? "font-semibold text-foreground"
                           : "text-muted-foreground hover:text-foreground"
@@ -325,7 +338,7 @@ export function ExportDialog() {
                         <motion.div
                           layoutId="export-compare-pill"
                           transition={SATISIUM_SPRING_PILL}
-                          className="absolute inset-0 rounded-[8px] bg-background"
+                          className="absolute inset-0 rounded-lg bg-background"
                         />
                       )}
                       <span className="relative z-20">{item.curve.name}</span>
@@ -344,7 +357,7 @@ export function ExportDialog() {
             <div
               role="tablist"
               aria-label="Export framework selection"
-              className="flex items-center rounded-[10px] bg-muted p-0.5"
+              className="flex items-center rounded-lg bg-muted p-0.5"
             >
               {EXPORTERS.map((exp) => {
                 const isSelected = preferredExporter === exp.id
@@ -356,9 +369,9 @@ export function ExportDialog() {
                     aria-selected={isSelected}
                     aria-label={`${exp.label} export`}
                     onClick={() => handleFrameworkChange(exp.id)}
+                    data-type-role="control"
                     className={cn(
-                      "relative z-10 flex h-7 cursor-pointer items-center rounded-[8px] px-2.5 font-sans text-xs transition-colors outline-none",
-                      SATISIUM_PRESS_CLASS,
+                      "relative z-10 flex h-7 cursor-pointer items-center rounded-lg px-2.5 motion-instant outline-none",
                       isSelected
                         ? "font-semibold text-foreground"
                         : "text-muted-foreground hover:text-foreground"
@@ -368,7 +381,7 @@ export function ExportDialog() {
                       <motion.div
                         layoutId="export-framework-pill"
                         transition={SATISIUM_SPRING_PILL}
-                        className="absolute inset-0 rounded-[8px] bg-background"
+                        className="absolute inset-0 rounded-lg bg-background"
                       />
                     )}
                     <span className="relative z-20">{exp.label}</span>
@@ -383,7 +396,7 @@ export function ExportDialog() {
             <div
               role="tablist"
               aria-label="Export scope selection"
-              className="flex items-center rounded-[10px] bg-muted p-0.5"
+              className="flex items-center rounded-lg bg-muted p-0.5"
             >
               <button
                 type="button"
@@ -391,9 +404,9 @@ export function ExportDialog() {
                 aria-selected={exportScope === "ease"}
                 aria-label="Export ease timing curve only"
                 onClick={() => handleScopeChange("ease")}
+                data-type-role="control"
                 className={cn(
-                  "relative z-10 flex h-7 cursor-pointer items-center rounded-[8px] px-2.5 font-sans text-xs transition-colors outline-none",
-                  SATISIUM_PRESS_CLASS,
+                  "relative z-10 flex h-7 cursor-pointer items-center rounded-lg px-2.5 motion-instant outline-none",
                   exportScope === "ease"
                     ? "font-semibold text-foreground"
                     : "text-muted-foreground hover:text-foreground"
@@ -403,7 +416,7 @@ export function ExportDialog() {
                   <motion.div
                     layoutId="export-scope-pill"
                     transition={SATISIUM_SPRING_PILL}
-                    className="absolute inset-0 rounded-[8px] bg-background"
+                    className="absolute inset-0 rounded-lg bg-background"
                   />
                 )}
                 <span className="relative z-20">Ease Only</span>
@@ -414,9 +427,9 @@ export function ExportDialog() {
                 aria-selected={exportScope === "snippet"}
                 aria-label="Export full component snippet"
                 onClick={() => handleScopeChange("snippet")}
+                data-type-role="control"
                 className={cn(
-                  "relative z-10 flex h-7 cursor-pointer items-center rounded-[8px] px-2.5 font-sans text-xs transition-colors outline-none",
-                  SATISIUM_PRESS_CLASS,
+                  "relative z-10 flex h-7 cursor-pointer items-center rounded-lg px-2.5 motion-instant outline-none",
                   exportScope === "snippet"
                     ? "font-semibold text-foreground"
                     : "text-muted-foreground hover:text-foreground"
@@ -426,7 +439,7 @@ export function ExportDialog() {
                   <motion.div
                     layoutId="export-scope-pill"
                     transition={SATISIUM_SPRING_PILL}
-                    className="absolute inset-0 rounded-[8px] bg-background"
+                    className="absolute inset-0 rounded-lg bg-background"
                   />
                 )}
                 <span className="relative z-20">Snippet</span>
@@ -436,7 +449,7 @@ export function ExportDialog() {
         </div>
 
         {/* Generated Code Area (Borderless Squircle Viewport) */}
-        <div className="relative max-h-[360px] min-h-[160px] overflow-hidden rounded-[14px] bg-muted p-4">
+        <div className="relative max-h-[360px] min-h-[160px] overflow-hidden rounded-xl bg-muted p-4">
           {/* Active Edge Progressive Blur Vignettes during Code Slide */}
           {isCodeSliding && (
             <>
@@ -455,11 +468,15 @@ export function ExportDialog() {
             <div className="max-h-[328px] w-full overflow-auto">
               {highlightedHtml ? (
                 <div
-                  className="font-mono text-[13px] leading-relaxed select-text [&_code]:!bg-transparent [&_code]:break-all [&_code]:whitespace-pre-wrap [&_pre]:!m-0 [&_pre]:!bg-transparent [&_pre]:!p-0 [&_pre]:break-all [&_pre]:whitespace-pre-wrap"
+                  data-type-role="mono-sm"
+                  className="select-text [&_code]:!bg-transparent [&_code]:break-all [&_code]:whitespace-pre-wrap [&_pre]:!m-0 [&_pre]:!bg-transparent [&_pre]:!p-0 [&_pre]:break-all [&_pre]:whitespace-pre-wrap"
                   dangerouslySetInnerHTML={{ __html: highlightedHtml }}
                 />
               ) : (
-                <pre className="font-mono text-[13px] leading-relaxed break-all whitespace-pre-wrap text-foreground select-text">
+                <pre
+                  data-type-role="mono-sm"
+                  className="break-all whitespace-pre-wrap text-foreground select-text"
+                >
                   <code className="break-all whitespace-pre-wrap">{code}</code>
                 </pre>
               )}
@@ -484,11 +501,15 @@ export function ExportDialog() {
               >
                 {highlightedHtml ? (
                   <div
-                    className="font-mono text-[13px] leading-relaxed select-text [&_code]:!bg-transparent [&_code]:break-all [&_code]:whitespace-pre-wrap [&_pre]:!m-0 [&_pre]:!bg-transparent [&_pre]:!p-0 [&_pre]:break-all [&_pre]:whitespace-pre-wrap"
+                    data-type-role="mono-sm"
+                    className="select-text [&_code]:!bg-transparent [&_code]:break-all [&_code]:whitespace-pre-wrap [&_pre]:!m-0 [&_pre]:!bg-transparent [&_pre]:!p-0 [&_pre]:break-all [&_pre]:whitespace-pre-wrap"
                     dangerouslySetInnerHTML={{ __html: highlightedHtml }}
                   />
                 ) : (
-                  <pre className="font-mono text-[13px] leading-relaxed break-all whitespace-pre-wrap text-foreground select-text">
+                  <pre
+                    data-type-role="mono-sm"
+                    className="break-all whitespace-pre-wrap text-foreground select-text"
+                  >
                     <code className="break-all whitespace-pre-wrap">
                       {code}
                     </code>
@@ -506,9 +527,10 @@ export function ExportDialog() {
             type="button"
             onClick={handleCopyUrl}
             aria-label="Copy shareable URL to clipboard"
+            data-type-role="control"
             className={cn(
-              "relative inline-flex h-8 cursor-pointer items-center justify-center overflow-hidden rounded-[8px] bg-secondary px-3.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-muted",
-              SATISIUM_PRESS_CLASS
+              "relative inline-flex h-8 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-secondary px-3.5 font-medium text-foreground motion-instant hover:bg-muted",
+              "motion-press motion-micro"
             )}
           >
             <AnimatePresence mode="popLayout" initial={false}>
@@ -548,9 +570,10 @@ export function ExportDialog() {
             type="button"
             onClick={handleCopyCode}
             aria-label="Copy generated code to clipboard"
+            data-type-role="control"
             className={cn(
-              "relative inline-flex h-8 cursor-pointer items-center justify-center overflow-hidden rounded-[8px] bg-foreground px-4 font-sans text-xs font-medium text-background transition-colors hover:opacity-90",
-              SATISIUM_PRESS_CLASS
+              "relative inline-flex h-8 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-foreground px-4 font-medium text-background motion-instant hover:opacity-90",
+              "motion-press motion-micro"
             )}
           >
             <AnimatePresence mode="popLayout" initial={false}>

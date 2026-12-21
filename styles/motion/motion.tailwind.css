@@ -1,0 +1,40 @@
+/* Optional Tailwind v4 Adapter — Motion Engine v1.6 */
+/* Emits @utility motion-* in @layer utilities, cleanly overriding @layer motion.base by cascade layer order */
+
+@utility motion-instant {
+  transition-property: color, background-color, border-color, opacity;
+  transition-duration: var(--motion-instant-enter);
+  transition-timing-function: var(--motion-curve-out);
+}
+
+@utility motion-micro {
+  transition-property:
+    color, background-color, border-color, opacity, transform, scale, translate;
+  transition-duration: var(--motion-micro-enter);
+  transition-timing-function: var(--motion-curve-out);
+}
+
+/* Strictly a scale modifier — composes cleanly with motion-micro or motion-spring-* */
+@utility motion-press {
+  &:active:not(:disabled, [aria-disabled="true"], [data-disabled]) {
+    scale: var(--motion-press-scale);
+  }
+}
+
+@utility motion-spring-snappy {
+  transition-property: transform, scale, translate, opacity, clip-path;
+  transition-duration: var(--motion-spring-snappy-duration);
+  transition-timing-function: var(--motion-spring-snappy-ease);
+}
+
+@utility motion-spring-smooth {
+  transition-property: transform, scale, translate, opacity, clip-path;
+  transition-duration: var(--motion-spring-smooth-duration);
+  transition-timing-function: var(--motion-spring-smooth-ease);
+}
+
+@utility motion-spring-drawer {
+  transition-property: transform, scale, translate, opacity;
+  transition-duration: var(--motion-spring-drawer-duration);
+  transition-timing-function: var(--motion-spring-drawer-ease);
+}

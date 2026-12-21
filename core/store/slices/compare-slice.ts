@@ -5,7 +5,7 @@
 
 import type { CompareItem } from "../../schema"
 import {
-  CompareGlobalTarget,
+  type CompareGlobalTarget,
   reorderCompareQueue as reorderCompareQueueReducer,
   removeFromCompare as removeFromCompareReducer,
   setTileOverride as setTileOverrideReducer,
@@ -16,7 +16,7 @@ import {
 import { getVariantsForDuel } from "../../state/curve-tree-reducers"
 import { trackRegistry } from "../../registry/tracks"
 import {
-  ChannelInterruptSnapshot,
+  type ChannelInterruptSnapshot,
   evaluateCompareTileFrame,
 } from "../../math/evaluator"
 import type { EaseStoreState, SliceContext } from "../types"
@@ -133,7 +133,7 @@ export function createCompareSlice(
           ? elapsedMs
           : ctx.conductor.getSnapshot().elapsedMs
       const trackId = item.overrideTrackId ?? state.globalCompareTarget.trackId
-      const track = trackRegistry.get(trackId) ?? trackRegistry.list()[0]
+      const track = (trackRegistry.get(trackId) ?? trackRegistry.list()[0])!
       const channels = state.trackBindings[track.id] ?? track.channels
       const targetChannelId =
         item.overrideChannelId ?? state.globalCompareTarget.channelId

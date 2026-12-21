@@ -13,7 +13,7 @@ import { trackRegistry } from "../../registry/tracks"
 import {
   cloneCurve,
   findCurveInCustomTree,
-  NavStackState,
+  type NavStackState,
   startDraft as startDraftReducer,
 } from "../../state/curve-tree-reducers"
 import { getTrackTotalDurationMs } from "../../math/evaluator"

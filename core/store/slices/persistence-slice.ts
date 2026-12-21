@@ -24,7 +24,11 @@ import {
   deserializeEaseStorage,
   serializeEaseStorage,
 } from "../../codec/storage"
-import { DEFAULT_STORAGE_KEY, EaseStoreState, SliceContext } from "../types"
+import {
+  DEFAULT_STORAGE_KEY,
+  type EaseStoreState,
+  type SliceContext,
+} from "../types"
 
 export function createPersistenceSlice(
   ctx: SliceContext
@@ -107,6 +111,7 @@ export function createPersistenceSlice(
             p1: { x: 0.16, y: 1 },
             p2: { x: 0.3, y: 1 },
           },
+          // motion-engine-ignore: ease preset preview subject
           spring: payload.spring ?? {
             mass: 1,
             stiffness: 400,

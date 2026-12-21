@@ -10,23 +10,23 @@
 
 import { DEFAULT_CUSTOM_CURVES } from "../presets/default-customs"
 import {
-  BezierParams,
-  CompareItem,
-  DraftCurveState,
-  EaseCurve,
-  MotionEngine,
-  SpringParams,
-  StudioMode,
-  ViewportPreset,
+  type BezierParams,
+  type CompareItem,
+  type DraftCurveState,
+  type EaseCurve,
+  type MotionEngine,
+  type SpringParams,
+  type StudioMode,
+  type ViewportPreset,
 } from "../schema"
-import { cloneCurve, NavStackState } from "../state/curve-tree-reducers"
+import { cloneCurve, type NavStackState } from "../state/curve-tree-reducers"
 import { parseCurveString } from "../math/parser"
 import {
-  TrackChannelMap,
+  type TrackChannelMap,
   createInitialTrackBindings,
 } from "../state/track-reducers"
-import { CompareGlobalTarget } from "../state/compare-reducers"
-import { ExporterId, ExportFormatScope } from "../registry/exporters"
+import { type CompareGlobalTarget } from "../state/compare-reducers"
+import { type ExporterId, type ExportFormatScope } from "../registry/exporters"
 import { trackRegistry } from "../registry/tracks"
 
 /** Active schema version for persisted local storage. */
@@ -197,6 +197,7 @@ function parseSingleCurveNode(
     p1: { x: 0.16, y: 1.0 },
     p2: { x: 0.3, y: 1.0 },
   }
+  // motion-engine-ignore: ease preset preview subject
   const defaultSpring: SpringParams = {
     mass: 1,
     stiffness: 400,

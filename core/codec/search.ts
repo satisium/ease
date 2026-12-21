@@ -8,7 +8,7 @@
  * - Unified catalog across canonical presets, custom roots, variants, and component tracks.
  */
 
-import { EaseCurve, TransitionTrackPlugin } from "../schema"
+import { type EaseCurve, type TransitionTrackPlugin } from "../schema"
 
 /** Classification category of search catalog item. */
 export type SearchResultKind =

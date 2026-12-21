@@ -1,7 +1,12 @@
 "use client"
 
 import * as React from "react"
-import { AnimatePresence, motion, LayoutGroup } from "motion/react"
+import {
+  AnimatePresence,
+  motion,
+  LayoutGroup,
+  useReducedMotion,
+} from "motion/react"
 import {
   ArrowUpRight01Icon,
   Search01Icon,
@@ -15,17 +20,67 @@ import {
   CANONICAL_SPRING_PRESETS,
   isPopularPreset,
 } from "@/core/presets/index"
-import { EaseCurve } from "@/core/schema"
+import { type EaseCurve } from "@/core/schema"
 import { useEaseStore } from "@/hooks/use-ease-store"
 import { trackEvent } from "@/lib/analytics"
 import {
   SATISIUM_CARD_POP_VARIANTS,
   SATISIUM_IOS_SHEET_EASE,
-  SATISIUM_PRESS_CLASS,
   SATISIUM_SPRING_PILL,
+  withReducedBlur,
 } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 import { env } from "@/lib/env"
+
+const TILE_SHORT_NAMES: Record<string, string> = {
+  ease: "Default",
+  "ease-in-out": "Ease IO",
+  "ease-out-quart": "Quart Out",
+  "ios-fluid": "Fluid iOS",
+  "material-standard": "Material",
+  "material-decelerate": "Mat. Decel",
+  "material-accelerate": "Mat. Accel",
+  "material-emphasized": "Emphasized",
+  "power1-in": "Power1 In",
+  "power1-out": "Power1 Out",
+  "power1-in-out": "Power1 IO",
+  "power2-in": "Power2 In",
+  "power2-out": "Power2 Out",
+  "power2-in-out": "Power2 IO",
+  "power3-in": "Power3 In",
+  "power3-out": "Power3 Out",
+  "power3-in-out": "Power3 IO",
+  "power4-in": "Power4 In",
+  "power4-out": "Power4 Out",
+  "power4-in-out": "Power4 IO",
+  "back-in-out": "Back IO",
+  "circ-in-out": "Circ IO",
+  "expo-in-out": "Expo IO",
+  "react-default": "React",
+  "snappy-spring": "Snappy",
+  "super-bouncy": "Bouncy",
+  "rubber-band": "Rubber",
+  "soap-bubble": "Bubble",
+  "drawer-physics": "Drawer",
+  drawer: "Drawer",
+  "modal-sheet": "Modal",
+  "modal-sheet-exit-swift": "Swift Exit",
+  button: "Button",
+  toast: "Toast",
+  heavy: "Heavy",
+  slow: "Slow",
+  glitch: "Glitch",
+  helium: "Helium",
+  "elastic-out": "Elastic",
+  "elastic-soft": "El. Soft",
+  "elastic-hard": "El. Hard",
+  trampoline: "Trampoline",
+  underwater: "Underwater",
+}
+
+function getTileLabel(id: string, name: string): string {
+  return TILE_SHORT_NAMES[id] ?? name
+}
 
 const librarySlideVariants = {
   enter: (dir: number) => ({
@@ -48,6 +103,7 @@ const librarySlideTransition = {
 } as const
 
 export function CatalogLevel0() {
+  const shouldReduceMotion = useReducedMotion()
   const customCurves = useEaseStore((s) => s.customCurves)
   const activeLibraryTab = useEaseStore((s) => s.activeLibraryTab)
   const setActiveLibraryTab = useEaseStore((s) => s.setActiveLibraryTab)
@@ -165,13 +221,16 @@ export function CatalogLevel0() {
     if (groupedSystemPresets.totalCount === 0) {
       return (
         <div className="flex flex-col items-center justify-center py-10 text-center">
-          <div className="mb-2 flex size-9 items-center justify-center rounded-[10px] bg-muted text-muted-foreground">
+          <div className="mb-2 flex size-9 items-center justify-center rounded-lg bg-muted text-muted-foreground">
             <HugeiconsIcon icon={Search01Icon} className="size-4" />
           </div>
-          <span className="font-heading text-xs font-semibold text-foreground">
+          <span
+            data-type-role="panel-title"
+            className="font-semibold text-foreground"
+          >
             No curves found
           </span>
-          <p className="mt-0.5 font-sans text-[11px] text-muted-foreground">
+          <p data-type-role="body-xs" className="mt-0.5 text-muted-foreground">
             {searchQuery
               ? `No matches for "${searchQuery}"`
               : "No curves in this view"}
@@ -180,7 +239,8 @@ export function CatalogLevel0() {
             <button
               type="button"
               onClick={() => setSearchQuery("")}
-              className="mt-2.5 cursor-pointer rounded-[6px] bg-secondary px-2.5 py-1 font-sans text-[11px] font-medium text-foreground transition-colors hover:bg-muted"
+              data-type-role="control"
+              className="mt-2.5 cursor-pointer rounded-md bg-secondary px-2.5 py-1 font-medium text-foreground motion-instant hover:bg-muted"
             >
               Clear search
             </button>
@@ -194,12 +254,12 @@ export function CatalogLevel0() {
         {groupedSystemPresets.groups.map((group) => (
           <div key={group.id} className="flex flex-col gap-1.5">
             {/* Family Section Subhead */}
-            <div className="flex items-center justify-between px-0.5 pt-0.5">
-              <span className="font-heading text-[11px] font-semibold text-muted-foreground">
+            <div className="flex items-center px-0.5 pt-1">
+              <span
+                data-type-role="panel-title"
+                className="font-semibold text-muted-foreground"
+              >
                 {group.label}
-              </span>
-              <span className="font-sans text-[10px] text-muted-foreground">
-                {group.presets.length}
               </span>
             </div>
 
@@ -224,15 +284,14 @@ export function CatalogLevel0() {
                       onDoubleClick={() => drillIntoCurve(item.id)}
                       title={`${item.name} · Click to select · Double-click to open slide`}
                       className={cn(
-                        "relative flex w-full cursor-pointer flex-col items-center rounded-[10px] p-0.5 transition-all",
-                        SATISIUM_PRESS_CLASS,
+                        "relative flex w-full cursor-pointer flex-col items-center rounded-xl p-0.5 motion-micro",
                         isActive
-                          ? "bg-foreground text-background"
+                          ? "tactile-sheen-subtle bg-secondary text-foreground"
                           : "bg-muted text-muted-foreground hover:bg-secondary hover:text-foreground"
                       )}
                     >
                       {/* Inner Mini Graph Box */}
-                      <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[8px] bg-background p-1">
+                      <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg bg-background p-1">
                         <MiniGraph
                           mode={activeLibraryTab}
                           bezier={
@@ -246,7 +305,7 @@ export function CatalogLevel0() {
                               : undefined
                           }
                           className={cn(
-                            "h-full w-full stroke-2 transition-colors",
+                            "h-full w-full stroke-2 motion-instant",
                             isActive
                               ? "stroke-foreground"
                               : "stroke-muted-foreground group-hover:stroke-foreground"
@@ -254,10 +313,13 @@ export function CatalogLevel0() {
                         />
                       </div>
 
-                      {/* Grounded Name Strip in Outer Box */}
-                      <div className="flex h-4.5 w-full items-center justify-center px-0.5">
-                        <span className="truncate font-sans text-[10px] leading-none font-medium tracking-tight">
-                          {item.name}
+                      {/* Grounded Name Strip */}
+                      <div className="flex h-5 w-full items-center justify-center px-1">
+                        <span
+                          data-type-role="nano"
+                          className="truncate font-medium"
+                        >
+                          {getTileLabel(item.id, item.name)}
                         </span>
                       </div>
                     </button>
@@ -271,7 +333,7 @@ export function CatalogLevel0() {
                       }}
                       aria-label={`Open ${item.name} slide`}
                       title={`Open ${item.name} slide`}
-                      className="absolute top-1.5 right-1.5 z-10 flex size-4 cursor-pointer items-center justify-center rounded-[4px] bg-background text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground"
+                      className="absolute top-1.5 right-1.5 z-10 flex size-4 cursor-pointer items-center justify-center rounded-sm bg-background text-muted-foreground opacity-0 motion-instant group-hover:opacity-100 hover:text-foreground"
                     >
                       <HugeiconsIcon
                         icon={ArrowUpRight01Icon}
@@ -294,7 +356,10 @@ export function CatalogLevel0() {
       {customCurves.length > 0 && (
         <div className="mb-1 flex shrink-0 flex-col gap-1.5 pb-3.5">
           <div className="flex items-center justify-between px-0.5">
-            <span className="font-heading text-xs font-semibold text-foreground">
+            <span
+              data-type-role="panel-title"
+              className="font-semibold text-foreground"
+            >
               Custom curves
             </span>
           </div>
@@ -311,7 +376,10 @@ export function CatalogLevel0() {
                   <motion.div
                     key={curve.id}
                     layout
-                    variants={SATISIUM_CARD_POP_VARIANTS}
+                    variants={withReducedBlur(
+                      SATISIUM_CARD_POP_VARIANTS,
+                      shouldReduceMotion
+                    )}
                     initial="initial"
                     animate="animate"
                     exit="exit"
@@ -327,17 +395,19 @@ export function CatalogLevel0() {
                           : `${curve.name} · Click to select · Double-click to inspect`
                       }
                       className={cn(
-                        "relative flex w-full cursor-pointer flex-col items-center rounded-[10px] p-0.5 transition-all",
-                        SATISIUM_PRESS_CLASS,
+                        "relative flex w-full cursor-pointer flex-col items-center rounded-xl p-0.5 motion-micro",
                         isSelected
-                          ? "bg-foreground text-background"
+                          ? "tactile-sheen-subtle bg-secondary text-foreground"
                           : "bg-muted text-muted-foreground hover:bg-secondary hover:text-foreground"
                       )}
                     >
                       {/* Inner Mini Graph Box */}
-                      <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[8px] bg-background p-1">
+                      <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg bg-background p-1">
                         {variantCount > 0 && (
-                          <span className="pointer-events-none absolute top-1 left-1.5 font-sans text-[9px] font-semibold tracking-tight text-muted-foreground">
+                          <span
+                            data-type-role="nano"
+                            className="pointer-events-none absolute top-1 left-1.5 font-semibold text-muted-foreground"
+                          >
                             +{variantCount}
                           </span>
                         )}
@@ -347,7 +417,7 @@ export function CatalogLevel0() {
                           bezier={curve.bezier}
                           spring={curve.spring}
                           className={cn(
-                            "h-full w-full stroke-2 transition-colors",
+                            "h-full w-full stroke-2 motion-instant",
                             isSelected
                               ? "stroke-foreground"
                               : "stroke-muted-foreground group-hover:stroke-foreground"
@@ -355,10 +425,13 @@ export function CatalogLevel0() {
                         />
                       </div>
 
-                      {/* Grounded Name Strip in Outer Box */}
-                      <div className="flex h-4.5 w-full items-center justify-center px-0.5">
-                        <span className="truncate font-sans text-[10px] leading-none font-medium tracking-tight">
-                          {curve.name}
+                      {/* Grounded Name Strip */}
+                      <div className="flex h-5 w-full items-center justify-center px-1">
+                        <span
+                          data-type-role="nano"
+                          className="truncate font-medium"
+                        >
+                          {getTileLabel(curve.id, curve.name)}
                         </span>
                       </div>
                     </button>
@@ -372,7 +445,7 @@ export function CatalogLevel0() {
                       }}
                       aria-label={`Delete ${curve.name}`}
                       title={`Delete ${curve.name}`}
-                      className="absolute top-1.5 left-1.5 z-10 flex size-4 cursor-pointer items-center justify-center rounded-[4px] bg-background text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground"
+                      className="absolute top-1.5 left-1.5 z-10 flex size-4 cursor-pointer items-center justify-center rounded-sm bg-background text-muted-foreground opacity-0 motion-instant group-hover:opacity-100 hover:text-foreground"
                     >
                       <HugeiconsIcon icon={Delete02Icon} className="size-2.5" />
                     </button>
@@ -386,7 +459,7 @@ export function CatalogLevel0() {
                       }}
                       aria-label={`Open ${curve.name} studio`}
                       title="Open Ease Studio"
-                      className="absolute top-1.5 right-1.5 z-10 flex size-4 cursor-pointer items-center justify-center rounded-[4px] bg-background text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground"
+                      className="absolute top-1.5 right-1.5 z-10 flex size-4 cursor-pointer items-center justify-center rounded-sm bg-background text-muted-foreground opacity-0 motion-instant group-hover:opacity-100 hover:text-foreground"
                     >
                       <HugeiconsIcon
                         icon={ArrowUpRight01Icon}
@@ -405,13 +478,13 @@ export function CatalogLevel0() {
       <div className="flex shrink-0 flex-col gap-1.5 pt-0.5">
         {/* Engine Switcher */}
         <LayoutGroup id="catalog-engine-group">
-          <div className="flex h-7 w-full shrink-0 items-center rounded-[10px] bg-muted p-0.5">
+          <div className="flex h-7 w-full shrink-0 items-center rounded-lg bg-muted p-0.5">
             <button
               type="button"
               onClick={() => handleEngineChange("bezier")}
+              data-type-role="panel-title"
               className={cn(
-                "relative z-10 h-full flex-1 cursor-pointer rounded-[8px] text-center font-heading text-[11px] font-medium transition-colors outline-none",
-                SATISIUM_PRESS_CLASS,
+                "relative z-10 h-full flex-1 cursor-pointer rounded-md text-center font-medium motion-instant outline-none",
                 activeLibraryTab === "bezier"
                   ? "font-semibold text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -421,19 +494,17 @@ export function CatalogLevel0() {
                 <motion.div
                   layoutId="catalog-engine-pill"
                   transition={SATISIUM_SPRING_PILL}
-                  className="absolute inset-0 rounded-[8px] bg-background"
+                  className="absolute inset-0 rounded-md bg-background"
                 />
               )}
-              <span className="relative z-20">
-                Bezier ({CANONICAL_BEZIER_PRESETS.length})
-              </span>
+              <span className="relative z-20">Bezier</span>
             </button>
             <button
               type="button"
               onClick={() => handleEngineChange("spring")}
+              data-type-role="panel-title"
               className={cn(
-                "relative z-10 h-full flex-1 cursor-pointer rounded-[8px] text-center font-heading text-[11px] font-medium transition-colors outline-none",
-                SATISIUM_PRESS_CLASS,
+                "relative z-10 h-full flex-1 cursor-pointer rounded-md text-center font-medium motion-instant outline-none",
                 activeLibraryTab === "spring"
                   ? "font-semibold text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -443,12 +514,10 @@ export function CatalogLevel0() {
                 <motion.div
                   layoutId="catalog-engine-pill"
                   transition={SATISIUM_SPRING_PILL}
-                  className="absolute inset-0 rounded-[8px] bg-background"
+                  className="absolute inset-0 rounded-md bg-background"
                 />
               )}
-              <span className="relative z-20">
-                Spring ({CANONICAL_SPRING_PRESETS.length})
-              </span>
+              <span className="relative z-20">Spring</span>
             </button>
           </div>
         </LayoutGroup>
@@ -464,7 +533,8 @@ export function CatalogLevel0() {
             placeholder="Search curves..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="h-7 w-full rounded-[8px] bg-muted pr-7 pl-7 font-sans text-xs text-foreground placeholder:text-muted-foreground focus:outline-none"
+            data-type-role="body-xs"
+            className="h-7 w-full rounded-lg bg-muted pr-7 pl-7 text-foreground placeholder:text-muted-foreground focus:outline-none"
           />
           {searchQuery && (
             <button
@@ -480,25 +550,25 @@ export function CatalogLevel0() {
       </div>
 
       {/* 3. LIBRARY HEADER + FILTER DOCK */}
-      <div className="mt-2.5 flex h-5 shrink-0 items-center justify-between px-0.5">
-        <div className="flex items-center gap-1.5">
-          <span className="font-heading text-xs font-semibold text-foreground">
-            Library
-          </span>
-          <span className="font-sans text-[11px] font-normal text-muted-foreground">
-            ({groupedSystemPresets.totalCount})
-          </span>
-        </div>
+      <div className="mt-3 flex h-6 shrink-0 items-center justify-between px-0.5">
+        <span
+          data-type-role="panel-title"
+          className="font-semibold text-foreground"
+        >
+          Library
+        </span>
 
         {/* All vs Popular Filter Pill */}
         <LayoutGroup id="catalog-filter-group">
-          <div className="flex h-5 items-center rounded-[6px] bg-muted p-0.5 font-sans text-[10px]">
+          <div
+            data-type-role="body-xs"
+            className="flex h-5 items-center rounded-md bg-muted p-0.5"
+          >
             <button
               type="button"
               onClick={() => handleFilterChange("all")}
               className={cn(
-                "relative z-10 cursor-pointer rounded-[4px] px-1.5 py-0.5 transition-colors outline-none",
-                SATISIUM_PRESS_CLASS,
+                "relative z-10 cursor-pointer rounded-sm px-1.5 py-0.5 motion-instant outline-none",
                 catalogFilter === "all"
                   ? "font-semibold text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -508,7 +578,7 @@ export function CatalogLevel0() {
                 <motion.div
                   layoutId="catalog-filter-pill"
                   transition={SATISIUM_SPRING_PILL}
-                  className="absolute inset-0 rounded-[5px] bg-background"
+                  className="absolute inset-0 rounded-sm bg-background"
                 />
               )}
               <span className="relative z-20">All</span>
@@ -517,8 +587,7 @@ export function CatalogLevel0() {
               type="button"
               onClick={() => handleFilterChange("popular")}
               className={cn(
-                "relative z-10 cursor-pointer rounded-[4px] px-1.5 py-0.5 transition-colors outline-none",
-                SATISIUM_PRESS_CLASS,
+                "relative z-10 cursor-pointer rounded-sm px-1.5 py-0.5 motion-instant outline-none",
                 catalogFilter === "popular"
                   ? "font-semibold text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -528,7 +597,7 @@ export function CatalogLevel0() {
                 <motion.div
                   layoutId="catalog-filter-pill"
                   transition={SATISIUM_SPRING_PILL}
-                  className="absolute inset-0 rounded-[5px] bg-background"
+                  className="absolute inset-0 rounded-sm bg-background"
                 />
               )}
               <span className="relative z-20">★ Popular</span>
@@ -543,7 +612,7 @@ export function CatalogLevel0() {
         <div
           aria-hidden="true"
           className={cn(
-            "progressive-blur-top pointer-events-none absolute top-0 right-0 left-0 z-20 h-6 transition-opacity duration-300 select-none",
+            "progressive-blur-top pointer-events-none absolute top-0 right-0 left-0 z-20 h-8 motion-instant motion-micro select-none",
             isScrolledTop ? "opacity-100" : "opacity-0"
           )}
         />
@@ -552,7 +621,7 @@ export function CatalogLevel0() {
         <div
           ref={scrollRef}
           onScroll={checkScroll}
-          className="no-scrollbar min-h-0 flex-1 overflow-y-auto pt-0.5 pb-2"
+          className="no-scrollbar min-h-0 flex-1 overflow-y-auto pt-2 pb-4"
         >
           {env.NODE_ENV === "test" ? (
             <div
@@ -603,7 +672,7 @@ export function CatalogLevel0() {
         <div
           aria-hidden="true"
           className={cn(
-            "progressive-blur-bottom pointer-events-none absolute right-0 bottom-0 left-0 z-20 h-8 transition-opacity duration-300 select-none",
+            "progressive-blur-bottom pointer-events-none absolute right-0 bottom-0 left-0 z-20 h-8 motion-instant motion-micro select-none",
             isScrolledBottom ? "opacity-100" : "opacity-0"
           )}
         />

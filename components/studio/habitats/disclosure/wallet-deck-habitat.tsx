@@ -101,13 +101,13 @@ export function WalletDeckHabitat({
   }, [compareItemId, store, triggerLive])
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      <div className="relative flex h-full w-full items-center justify-center rounded-[11px] bg-background p-6">
+    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-background select-none">
+      <div className="relative flex h-full w-full items-center justify-center rounded-2xl bg-background p-6">
         <div className="flex flex-col items-center gap-5">
           {/* Deck Container */}
           <div ref={deckContainerRef} className="relative h-[168px] w-[252px]">
             {[0, 1, 2].map((slot) => {
-              const card = CARDS[(activeIndex + slot) % 3]
+              const card = CARDS[(activeIndex + slot) % 3]!
               return (
                 <div
                   key={card.id}
@@ -122,27 +122,36 @@ export function WalletDeckHabitat({
                           ? "translate3d(0px, 10px, 0px) scale(0.94)"
                           : "translate3d(0px, 20px, 0px) scale(0.88)",
                   }}
-                  className={`absolute top-0 left-0 flex h-[146px] w-[252px] cursor-pointer flex-col justify-between rounded-[14px] p-4 will-change-transform ${card.bgClass}`}
+                  className={`absolute top-0 left-0 flex h-[146px] w-[252px] cursor-pointer flex-col justify-between rounded-xl p-4 will-change-transform ${card.bgClass}`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-heading text-xs font-semibold tracking-wider uppercase opacity-80">
+                    <span
+                      data-type-role="nano"
+                      className="font-semibold opacity-80"
+                    >
                       {card.tag}
                     </span>
-                    <span className="font-heading text-xs font-semibold tabular-nums">
+                    <span
+                      data-type-role="panel-title"
+                      className="font-semibold tabular-nums"
+                    >
                       {card.label}
                     </span>
                   </div>
 
                   <div className="flex items-end justify-between">
                     <div>
-                      <h4 className="font-heading text-sm font-semibold">
+                      <h4 data-type-role="title-sm" className="font-semibold">
                         {card.name}
                       </h4>
-                      <p className="font-sans text-[11px] opacity-75">
+                      <p data-type-role="body-xs" className="opacity-75">
                         {card.code}
                       </p>
                     </div>
-                    <span className="font-heading text-[10px] font-semibold tracking-wider uppercase opacity-60">
+                    <span
+                      data-type-role="nano"
+                      className="font-semibold opacity-60"
+                    >
                       Pass
                     </span>
                   </div>
@@ -157,6 +166,7 @@ export function WalletDeckHabitat({
               {[0, 1, 2].map((idx) => (
                 <span
                   key={idx}
+                  // motion-engine-ignore: habitat indicator dot
                   className={`h-1.5 rounded-full transition-all ${
                     idx === activeIndex
                       ? "w-4 bg-foreground"
@@ -170,7 +180,8 @@ export function WalletDeckHabitat({
               type="button"
               onClick={handleNext}
               aria-label="Next card slide"
-              className="inline-flex h-8 cursor-pointer items-center justify-center rounded-[9px] bg-secondary px-3 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
+              data-type-role="panel-title"
+              className="inline-flex h-8 cursor-pointer items-center justify-center rounded-lg bg-secondary px-3 font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
             >
               Next Card
             </button>

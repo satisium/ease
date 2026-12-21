@@ -105,7 +105,7 @@ export function AuditionView() {
   }
 
   return (
-    <div className="flex h-full w-full gap-2 overflow-hidden bg-muted font-sans select-none">
+    <div className="flex h-full w-full gap-2 overflow-hidden bg-muted select-none">
       {/* LEFT FLANK: 280px Hug-Fill-Hug (Slides out smoothly to 0px in Compare Mode) */}
       <motion.aside
         aria-hidden={isCompare}

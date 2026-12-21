@@ -7,7 +7,7 @@
  * - Single source of truth for all built-in Bézier, Spring, and Starter Custom curves.
  */
 
-import { EaseCurve } from "../schema"
+import { type EaseCurve } from "../schema"
 import { CANONICAL_BEZIER_PRESETS } from "./bezier-presets"
 import { DEFAULT_CUSTOM_CURVES } from "./default-customs"
 import { CANONICAL_SPRING_PRESETS } from "./spring-presets"
@@ -46,7 +46,7 @@ export function getCanonicalPresetById(id: string): EaseCurve | undefined {
  * Uses "expo-out" if present, otherwise defaults to the first Bézier preset.
  */
 export const DEFAULT_FALLBACK_CURVE: EaseCurve =
-  getCanonicalPresetById("expo-out") ?? CANONICAL_BEZIER_PRESETS[0]
+  getCanonicalPresetById("expo-out") ?? CANONICAL_BEZIER_PRESETS[0]!
 
 /**
  * Curated list of popular and frequently audited Bézier & Spring preset IDs.

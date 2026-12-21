@@ -68,7 +68,7 @@ export function ArchetypeAdvisorSlab({ className }: { className?: string }) {
 
   // 1. Resolve active track and channel
   const focusedTrack = React.useMemo(() => {
-    return getTrackPlugin(focusedTrackId) ?? trackRegistry.list()[0]
+    return (getTrackPlugin(focusedTrackId) ?? trackRegistry.list()[0])!
   }, [focusedTrackId])
 
   const currentChannels = React.useMemo(() => {
@@ -123,34 +123,43 @@ export function ArchetypeAdvisorSlab({ className }: { className?: string }) {
   ).slice(0, 3)
 
   return (
-    <TooltipProvider delayDuration={150}>
+    <TooltipProvider delay={150}>
       <section
         aria-label="Motion Guide"
         className={cn(
-          "no-scrollbar flex min-h-0 flex-1 flex-col gap-3 rounded-[20px] bg-background p-4 transition-colors select-none",
+          "no-scrollbar flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto rounded-2xl bg-background p-4 motion-instant select-none",
           className
         )}
       >
         {/* Header: Title + Semantic Role Badge */}
-        <div className="flex shrink-0 items-center justify-between">
-          <span className="font-heading text-xs font-semibold text-foreground">
+        <div className="flex shrink-0 items-center justify-between gap-2">
+          <span
+            data-type-role="panel-title"
+            className="min-w-0 truncate font-semibold text-foreground"
+          >
             Motion Guide · {channel.label}
           </span>
           {channel.semanticContext?.roleTitle && (
-            <span className="rounded-[6px] bg-secondary px-2 py-0.5 font-sans text-[10px] font-medium text-muted-foreground">
+            <span
+              data-type-role="nano"
+              className="inline-flex h-6 shrink-0 items-center rounded-md bg-secondary px-2.5 font-medium whitespace-nowrap text-muted-foreground"
+            >
               {channel.semanticContext.roleTitle}
             </span>
           )}
         </div>
 
         {/* Semantic Role Guidance Text */}
-        <p className="font-sans text-xs leading-relaxed text-muted-foreground">
+        <p data-type-role="body-xs" className="text-muted-foreground">
           {channel.semanticContext?.guidance ??
             "Calibrate arrival timing and deceleration to communicate spatial physical continuity."}
         </p>
 
         {/* Quiet, Borderless Active Curve & Duration Line */}
-        <div className="flex items-center gap-1 font-sans text-[10px] text-muted-foreground tabular-nums">
+        <div
+          data-type-role="body-xs"
+          className="flex items-center gap-1 text-muted-foreground tabular-nums"
+        >
           <span>{channel.curve.name}</span>
           <span>·</span>
           <span>{channel.durationMs}ms</span>
@@ -161,11 +170,17 @@ export function ArchetypeAdvisorSlab({ className }: { className?: string }) {
           {/* Active Phase Recommendations */}
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between">
-              <span className="font-heading text-xs font-medium text-foreground">
+              <span
+                data-type-role="panel-title"
+                className="font-medium text-foreground"
+              >
                 Recommended
               </span>
               {channel.semanticContext?.recommendedRangeMs && (
-                <span className="font-sans text-[10px] text-muted-foreground tabular-nums">
+                <span
+                  data-type-role="body-xs"
+                  className="text-muted-foreground tabular-nums"
+                >
                   {channel.semanticContext.recommendedRangeMs[0]}–
                   {channel.semanticContext.recommendedRangeMs[1]}ms
                 </span>
@@ -181,22 +196,29 @@ export function ArchetypeAdvisorSlab({ className }: { className?: string }) {
 
                 return (
                   <Tooltip key={preset.id}>
-                    <TooltipTrigger asChild>
-                      <button
-                        type="button"
-                        onClick={() => handleSelectPreset(preset.id)}
-                        aria-label={`Apply ${preset.name} preset`}
-                        className={cn(
-                          "flex h-8 cursor-pointer items-center justify-center rounded-[8px] px-1 font-sans text-xs transition-colors active:scale-95",
-                          isSelected
-                            ? "bg-background font-medium text-foreground"
-                            : "bg-muted font-normal text-muted-foreground hover:bg-secondary hover:text-foreground"
-                        )}
-                      >
-                        <span className="truncate">{shortLabel}</span>
-                      </button>
+                    <TooltipTrigger
+                      render={
+                        <button
+                          type="button"
+                          onClick={() => handleSelectPreset(preset.id)}
+                          aria-label={`Apply ${preset.name} preset`}
+                          data-type-role="control"
+                          className={cn(
+                            "flex h-8 cursor-pointer items-center justify-center rounded-lg px-1 motion-instant active:scale-95",
+                            isSelected
+                              ? "bg-foreground font-medium text-background"
+                              : "bg-secondary font-normal text-muted-foreground hover:bg-accent hover:text-foreground"
+                          )}
+                        />
+                      }
+                    >
+                      <span className="truncate">{shortLabel}</span>
                     </TooltipTrigger>
-                    <TooltipContent side="top" className="text-xs">
+                    <TooltipContent
+                      side="top"
+                      data-type-role="body-xs"
+                      className=""
+                    >
                       <span>
                         {preset.name} · {preset.description || preset.engine}
                       </span>
@@ -211,11 +233,17 @@ export function ArchetypeAdvisorSlab({ className }: { className?: string }) {
           {pairedTrack && pairedChannel && (
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
-                <span className="font-heading text-xs font-medium text-foreground">
+                <span
+                  data-type-role="panel-title"
+                  className="font-medium text-foreground"
+                >
                   {pairedTrack.phaseLabel ?? "Exit"} Recommended
                 </span>
                 {pairedChannel.semanticContext?.recommendedRangeMs && (
-                  <span className="font-sans text-[10px] text-muted-foreground tabular-nums">
+                  <span
+                    data-type-role="body-xs"
+                    className="text-muted-foreground tabular-nums"
+                  >
                     {pairedChannel.semanticContext.recommendedRangeMs[0]}–
                     {pairedChannel.semanticContext.recommendedRangeMs[1]}ms
                   </span>
@@ -231,22 +259,29 @@ export function ArchetypeAdvisorSlab({ className }: { className?: string }) {
 
                   return (
                     <Tooltip key={preset.id}>
-                      <TooltipTrigger asChild>
-                        <button
-                          type="button"
-                          onClick={() => handleSelectPreset(preset.id)}
-                          aria-label={`Apply ${pairedTrack.phaseLabel ?? "Exit"} preset: ${preset.name}`}
-                          className={cn(
-                            "flex h-8 cursor-pointer items-center justify-center rounded-[8px] px-1 font-sans text-xs transition-colors active:scale-95",
-                            isSelected
-                              ? "bg-background font-medium text-foreground"
-                              : "bg-muted font-normal text-muted-foreground hover:bg-secondary hover:text-foreground"
-                          )}
-                        >
-                          <span className="truncate">{shortLabel}</span>
-                        </button>
+                      <TooltipTrigger
+                        render={
+                          <button
+                            type="button"
+                            onClick={() => handleSelectPreset(preset.id)}
+                            aria-label={`Apply ${pairedTrack.phaseLabel ?? "Exit"} preset: ${preset.name}`}
+                            data-type-role="control"
+                            className={cn(
+                              "flex h-8 cursor-pointer items-center justify-center rounded-lg px-1 motion-instant active:scale-95",
+                              isSelected
+                                ? "bg-foreground font-medium text-background"
+                                : "bg-secondary font-normal text-muted-foreground hover:bg-accent hover:text-foreground"
+                            )}
+                          />
+                        }
+                      >
+                        <span className="truncate">{shortLabel}</span>
                       </TooltipTrigger>
-                      <TooltipContent side="top" className="text-xs">
+                      <TooltipContent
+                        side="top"
+                        data-type-role="body-xs"
+                        className=""
+                      >
                         <span>
                           {preset.name} · {preset.description || preset.engine}
                         </span>

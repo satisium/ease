@@ -9,7 +9,7 @@
  * - Zero React/DOM imports.
  */
 
-import { EaseCurve } from "../schema"
+import { type EaseCurve } from "../schema"
 
 export const DEFAULT_CUSTOM_CURVES: readonly EaseCurve[] = [
   {

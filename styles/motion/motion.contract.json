@@ -1,0 +1,38 @@
+{
+  "contractVersion": 1,
+  "ignorePaths": [
+    "**/emails/**",
+    "**/opengraph-image.*",
+    "**/*.test.*",
+    "design-system/**",
+    "styles/motion/motion.generated.*",
+    "src/styles/motion/motion.generated.*",
+    "styles/app-chrome.css",
+    "src/styles/app-chrome.css",
+    "core/presets/**"
+  ],
+  "scopes": {
+    "app": {
+      "exclusiveAttributes": [],
+      "exclusiveExports": [],
+      "paths": ["app/app/**", "components/studio/**", "components/app/**"]
+    },
+    "docs": {
+      "exclusiveAttributes": [],
+      "exclusiveExports": [],
+      "paths": [
+        "app/(legal)/**",
+        "components/docs/**",
+        "components/mdx-components.tsx"
+      ]
+    },
+    "landing": {
+      "exclusiveAttributes": ["data-motion-hero"],
+      "exclusiveExports": ["motionLandingPresets"],
+      "paths": ["app/page.tsx", "components/home/**"]
+    }
+  },
+  "socket": "motion",
+  "specVersion": "1.7",
+  "tailwindV4Enabled": true
+}

@@ -14,10 +14,10 @@
  */
 
 import {
-  ChannelBinding,
-  EaseCurve,
-  TrackFrameResult,
-  TransitionTrackPlugin,
+  type ChannelBinding,
+  type EaseCurve,
+  type TrackFrameResult,
+  type TransitionTrackPlugin,
 } from "../schema"
 
 export type { TrackFrameResult }

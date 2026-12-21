@@ -133,14 +133,14 @@ export function DynamicPillHabitat({
   }
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[11px] bg-background p-4">
+    <div className="relative flex h-full min-h-full w-full flex-1 overflow-hidden rounded-2xl bg-background select-none">
+      <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl bg-background p-4">
         {/* Fixed-Size Anchor Container */}
         <div className="relative h-[132px] w-[304px]">
           {/* Dynamic Capsule Container with Fixed Dimensions & GPU clip-path */}
           <div
             ref={pillRef}
-            className="relative h-[132px] w-[304px] origin-top overflow-hidden bg-foreground text-background will-change-[clip-path,transform] select-none"
+            className="tactile-sheen-subtle relative h-[132px] w-[304px] origin-top overflow-hidden bg-foreground text-background will-change-[clip-path,transform] select-none"
             style={{
               clipPath: "inset(0px 68.00px 96.00px 68.00px round 18.00px)",
               transform: "scale3d(1.0000, 1.0000, 1)",
@@ -159,10 +159,13 @@ export function DynamicPillHabitat({
                 className="flex h-full w-full cursor-pointer items-center justify-between px-3.5"
               >
                 <div className="flex min-w-0 items-center gap-2">
-                  <span className="flex size-5 shrink-0 items-center justify-center rounded-[6px] bg-brand text-brand-foreground">
+                  <span className="tactile-sheen flex size-5 shrink-0 items-center justify-center rounded-md bg-brand text-brand-foreground">
                     <HugeiconsIcon icon={MusicNote01Icon} className="size-3" />
                   </span>
-                  <span className="truncate font-heading text-[11px] font-medium text-background">
+                  <span
+                    data-type-role="panel-title"
+                    className="truncate font-medium text-background"
+                  >
                     {currentTrack.title}
                   </span>
                 </div>
@@ -196,14 +199,20 @@ export function DynamicPillHabitat({
             >
               {/* Top row: Artwork + Title/Artist + Dismiss */}
               <div className="flex items-center justify-between gap-2.5">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-brand text-brand-foreground">
+                <div className="tactile-sheen flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand text-brand-foreground">
                   <HugeiconsIcon icon={MusicNote01Icon} className="size-5" />
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate font-heading text-xs font-semibold text-background">
+                  <span
+                    data-type-role="panel-title"
+                    className="truncate font-semibold text-background"
+                  >
                     {currentTrack.title}
                   </span>
-                  <span className="truncate font-sans text-[11px] text-muted-foreground">
+                  <span
+                    data-type-role="body-xs"
+                    className="truncate text-muted-foreground"
+                  >
                     {currentTrack.artist}
                   </span>
                 </div>
@@ -211,14 +220,17 @@ export function DynamicPillHabitat({
                   type="button"
                   onClick={close}
                   aria-label="Collapse dynamic action pill"
-                  className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[9px] bg-background text-foreground transition-opacity hover:opacity-90 active:scale-95"
+                  className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-background text-foreground transition-opacity hover:opacity-90 active:scale-95"
                 >
                   <HugeiconsIcon icon={Cancel01Icon} className="size-4" />
                 </button>
               </div>
 
               {/* Middle row: Progress Bar */}
-              <div className="flex items-center gap-2 font-sans text-[10px] text-muted-foreground tabular-nums select-none">
+              <div
+                data-type-role="body-xs"
+                className="flex items-center gap-2 text-muted-foreground tabular-nums select-none"
+              >
                 <span>{currentTrack.elapsed}</span>
                 <div className="relative h-1 flex-1 overflow-hidden rounded-full bg-muted">
                   <div
@@ -235,7 +247,7 @@ export function DynamicPillHabitat({
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous track"
-                  className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[8px] text-background transition-opacity hover:opacity-80 active:scale-95"
+                  className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-background transition-opacity hover:opacity-80 active:scale-95"
                 >
                   <HugeiconsIcon icon={PreviousIcon} className="size-4" />
                 </button>
@@ -244,7 +256,7 @@ export function DynamicPillHabitat({
                   type="button"
                   onClick={handlePlayToggle}
                   aria-label={isTrackPlaying ? "Pause track" : "Play track"}
-                  className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[9px] bg-background text-foreground transition-opacity hover:opacity-90 active:scale-95"
+                  className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-background text-foreground transition-opacity hover:opacity-90 active:scale-95"
                 >
                   <HugeiconsIcon
                     icon={isTrackPlaying ? PauseIcon : PlayIcon}
@@ -256,7 +268,7 @@ export function DynamicPillHabitat({
                   type="button"
                   onClick={handleNext}
                   aria-label="Next track"
-                  className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[8px] text-background transition-opacity hover:opacity-80 active:scale-95"
+                  className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-background transition-opacity hover:opacity-80 active:scale-95"
                 >
                   <HugeiconsIcon icon={NextIcon} className="size-4" />
                 </button>

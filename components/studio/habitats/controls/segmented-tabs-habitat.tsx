@@ -109,20 +109,20 @@ export function SegmentedTabsHabitat({
   }
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[11px] bg-background p-4">
+    <div className="relative flex h-full min-h-full w-full flex-1 overflow-hidden rounded-2xl bg-background select-none">
+      <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl bg-background p-4">
         {/* Max 300px wrapper fits CompareTile 320px cleanly */}
         <div className="flex w-full max-w-[300px] flex-col gap-2">
           {/* Segmented Bar */}
           <div
             role="tablist"
             aria-label="Segmented control bar"
-            className="relative grid grid-cols-3 rounded-[11px] bg-secondary p-1"
+            className="relative grid grid-cols-3 rounded-xl bg-secondary p-1"
           >
             {/* Sliding Indicator Pill (1/3 of bar) */}
             <div
               ref={pillRef}
-              className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc((100%-8px)/3)] rounded-[8px] bg-background will-change-transform"
+              className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc((100%-8px)/3)] rounded-lg bg-background will-change-transform"
               style={{
                 transform: `translate3d(${(activeTab * 100).toFixed(2)}%, 0px, 0px) scale3d(1.0000, 1.0000, 1)`,
               }}
@@ -139,7 +139,8 @@ export function SegmentedTabsHabitat({
                   aria-selected={isSelected}
                   aria-label={`${tab.label} tab`}
                   onClick={() => handleSelectTab(idx)}
-                  className={`relative z-10 flex h-7 cursor-pointer items-center justify-center rounded-[8px] font-sans text-xs font-medium transition-colors select-none ${
+                  data-type-role="control"
+                  className={`relative z-10 flex h-7 cursor-pointer items-center justify-center rounded-lg font-medium transition-colors select-none ${
                     isSelected
                       ? "font-semibold text-foreground"
                       : "text-muted-foreground hover:text-foreground"
@@ -152,12 +153,13 @@ export function SegmentedTabsHabitat({
           </div>
 
           {/* Calm Status Card */}
-          <div className="rounded-[11px] bg-secondary px-3.5 py-2.5">
+          <div className="rounded-xl bg-secondary px-3.5 py-2.5">
             <p
               ref={panelTextRef}
-              className="will-change-opacity font-sans text-xs text-muted-foreground"
+              data-type-role="body-xs"
+              className="will-change-opacity text-muted-foreground"
             >
-              {TABS[activeTab].summary}
+              {TABS[activeTab]?.summary}
             </p>
           </div>
         </div>

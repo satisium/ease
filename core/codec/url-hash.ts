@@ -9,10 +9,10 @@
  */
 
 import {
-  BezierParams,
-  MotionEngine,
-  SpringDurationMode,
-  SpringParams,
+  type BezierParams,
+  type MotionEngine,
+  type SpringDurationMode,
+  type SpringParams,
 } from "../schema"
 
 /** Shareable animation configuration payload encoded into URL hashes. */
@@ -127,6 +127,7 @@ export function decodeEaseHash(hashOrUrl: string): UrlHashPayload | null {
       p1: { x: 0.16, y: 1.0 },
       p2: { x: 0.3, y: 1.0 },
     }
+    // motion-engine-ignore: ease preset preview subject
     let spring: SpringParams = {
       mass: 1,
       stiffness: 400,

@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
 import packageJson from "@/package.json"
 import { SatisiumLogo } from "@/components/satisium-logo"
 import { env } from "@/lib/env"
@@ -9,36 +10,71 @@ const APP_VERSION = (
   env.NEXT_PUBLIC_APP_VERSION || packageJson.version
 ).replace(/^v/, "")
 
-export function BrandSlab() {
+export interface BrandSlabProps {
+  title?: string
+  meta?: string
+  href?: string
+  ariaLabel?: string
+}
+
+export function BrandSlab({
+  title = "Ease",
+  meta = `v${APP_VERSION}`,
+  href,
+  ariaLabel = "Studio Brand Lockup",
+}: BrandSlabProps) {
+  const lockup = (
+    <>
+      <div className="flex items-center gap-2.5">
+        <SatisiumLogo
+          size={28}
+          largeFill="var(--brand-group)"
+          midFill="var(--brand-product)"
+          smallFill="var(--brand-product)"
+          className="shrink-0"
+        />
+        <span
+          data-type-role="title-md"
+          className="font-semibold text-foreground"
+        >
+          {title}
+        </span>
+      </div>
+      <span
+        data-type-role="body-xs"
+        className="font-normal text-muted-foreground"
+      >
+        {meta}
+      </span>
+    </>
+  )
+
   return (
     <header
-      aria-label="Studio Brand Lockup"
+      aria-label={ariaLabel}
       className="flex shrink-0 flex-col select-none"
     >
       {/* BRAND CHASSIS: DUAL-BOX (BOX-IN-BOX) WITH CONCAVE INVERSE FILLETS */}
       <div className="flex flex-col items-end">
         {/* The Outer Box Chassis: Ultra-thin subtle brand razor bezel */}
-        <div className="flex w-full flex-col rounded-[14px] bg-brand p-0.5 transition-colors">
+        <div className="tactile-sheen flex w-full flex-col rounded-2xl bg-brand p-0.5 motion-instant">
           {/* The Inner Box Slab: Elevated height with prominent brand lockup */}
-          <div className="flex h-12 w-full items-center justify-between rounded-[12px] bg-background px-3.5 transition-colors">
-            <div className="flex items-center gap-2.5">
-              <SatisiumLogo
-                size={28}
-                primaryColor="#f8f8f8"
-                className="shrink-0"
-              />
-              <span className="font-heading text-base font-semibold tracking-tight text-foreground">
-                Ease
-              </span>
+          {href ? (
+            <Link
+              href={href}
+              className="flex h-12 w-full items-center justify-between rounded-xl bg-background px-3.5 motion-instant hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            >
+              {lockup}
+            </Link>
+          ) : (
+            <div className="flex h-12 w-full items-center justify-between rounded-xl bg-background px-3.5 motion-instant">
+              {lockup}
             </div>
-            <span className="font-sans text-[11px] font-normal text-muted-foreground">
-              {`v${APP_VERSION}`}
-            </span>
-          </div>
+          )}
         </div>
 
         {/* Satisium Folded Architectural Index Tab with Continuous Inverse Fillets */}
-        <div className="relative -mt-px mr-3.5 inline-flex h-6 items-center justify-center rounded-b-[7px] bg-brand px-3 text-brand-foreground select-none">
+        <div className="tactile-sheen-tab relative -mt-px mr-3.5 inline-flex h-6 items-center justify-center rounded-b-md bg-brand px-3 text-brand-foreground select-none">
           {/* Left Concave Inverse Fillet */}
           <svg
             className="pointer-events-none absolute top-0 right-full h-2 w-2"
@@ -61,9 +97,9 @@ export function BrandSlab() {
             <path d="M0 8 A 8 8 0 0 1 8 0 L 0 0 Z" />
           </svg>
 
-          <span className="font-sans text-[10px] leading-none tracking-tight">
+          <span data-type-role="body-xs" className="">
             <span className="font-normal opacity-90">A tool by </span>
-            <span className="font-bold tracking-normal">Satisium</span>
+            <span className="font-bold">Satisium</span>
           </span>
         </div>
       </div>

@@ -3,7 +3,7 @@
 import * as React from "react"
 import { motion, useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
-import { EASE } from "@/lib/motion"
+import { motionCurves } from "@/lib/motion"
 import type { HandDrawnArrowProps } from "./types"
 
 /**
@@ -15,7 +15,7 @@ import type { HandDrawnArrowProps } from "./types"
  *   directly into the handle pill.
  * - Non-looping, ultra-slim precision affordance for handles and subtle cues.
  * - Theme: Uses stroke="currentColor" to inherit token color across modes.
- * - Animation: Crisp single-stroke kinetic draw with EASE.outExpo.
+ * - Animation: Crisp single-stroke kinetic draw with motionCurves.out.
  * ============================================================================
  */
 export function ArrowSlimArc({
@@ -81,7 +81,7 @@ export function ArrowSlimArc({
         transition={{
           pathLength: {
             duration: stemDuration,
-            ease: EASE.outExpo,
+            ease: motionCurves.out,
             delay,
           },
           opacity: {
@@ -101,7 +101,7 @@ export function ArrowSlimArc({
         transition={{
           pathLength: {
             duration: headDuration,
-            ease: EASE.outExpo,
+            ease: motionCurves.out,
             delay: headDelay,
           },
           opacity: {

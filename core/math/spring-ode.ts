@@ -11,7 +11,7 @@
  * - Stable settling time scanner with zero risk of infinite loops.
  */
 
-import { SpringParams } from "../schema"
+import { type SpringParams } from "../schema"
 
 /** Physical regime classification for a second-order spring system. */
 export type SpringRegime = "underdamped" | "critically-damped" | "overdamped"

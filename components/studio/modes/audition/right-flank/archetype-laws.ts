@@ -82,7 +82,9 @@ export const BEST_PRACTICES: Record<string, BestPracticeSpec> = {
 }
 
 // Aliases for backward compatibility
-BEST_PRACTICES.modal = BEST_PRACTICES.dialog
+if (BEST_PRACTICES.dialog) {
+  BEST_PRACTICES.modal = BEST_PRACTICES.dialog
+}
 
 export const KINETIC_ROLE_LAWS: Record<string, KineticRoleSpec> = {
   "Atmospheric Scrim": {

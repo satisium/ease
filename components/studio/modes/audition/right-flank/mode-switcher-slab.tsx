@@ -61,118 +61,135 @@ export function ModeSwitcherSlab({ className }: ModeSwitcherSlabProps) {
   }
 
   return (
-    <TooltipProvider delayDuration={150}>
+    <TooltipProvider delay={150}>
       <div
         role="tablist"
         aria-label="Studio Modes"
         className={cn(
-          "flex shrink-0 items-center rounded-[16px] bg-background p-1 select-none",
+          "flex shrink-0 items-center rounded-2xl bg-background p-1 select-none",
           className
         )}
       >
         <LayoutGroup id="studio-mode-switcher">
           {/* 1. Preview Mode */}
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === "preview"}
-            aria-label="Switch to Preview mode"
-            onClick={() => handleSelectMode("preview")}
-            className={cn(
-              "relative flex h-8 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[12px] px-2 font-heading text-xs transition-colors",
-              mode === "preview"
-                ? "font-medium text-foreground"
-                : "text-muted-foreground hover:text-foreground"
-            )}
-          >
-            {mode === "preview" && (
-              <motion.div
-                layoutId="studio-mode-pill"
-                transition={SATISIUM_SPRING_PILL}
-                className="absolute inset-0 rounded-[12px] bg-secondary"
-              />
-            )}
-            <span className="relative z-10">Preview</span>
-            <kbd className="relative z-10 rounded-[6px] bg-muted px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground">
-              1
-            </kbd>
-          </button>
-
-          {/* 2. Customize Mode */}
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === "customize"}
-            aria-label="Switch to Customize mode"
-            onClick={() => handleSelectMode("customize")}
-            className={cn(
-              "relative flex h-8 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[12px] px-2 font-heading text-xs transition-colors",
-              mode === "customize"
-                ? "font-medium text-foreground"
-                : "text-muted-foreground hover:text-foreground"
-            )}
-          >
-            {mode === "customize" && (
-              <motion.div
-                layoutId="studio-mode-pill"
-                transition={SATISIUM_SPRING_PILL}
-                className="absolute inset-0 rounded-[12px] bg-secondary"
-              />
-            )}
-            <span className="relative z-10">Customize</span>
-            <kbd className="relative z-10 rounded-[6px] bg-muted px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground">
-              2
-            </kbd>
-          </button>
-
-          {/* 3. Compare Mode */}
-          {canCompare ? (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === "compare"}
-              aria-label="Switch to Compare mode"
-              onClick={() => handleSelectMode("compare")}
-              className={cn(
-                "relative flex h-8 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[12px] px-2 font-heading text-xs transition-colors",
-                mode === "compare"
-                  ? "font-medium text-foreground"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === "preview"}
+                  aria-label="Switch to Preview mode"
+                  onClick={() => handleSelectMode("preview")}
+                  data-type-role="panel-title"
+                  className={cn(
+                    "relative flex h-8 flex-1 cursor-pointer items-center justify-center rounded-xl px-2.5 motion-instant",
+                    mode === "preview"
+                      ? "font-medium text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                />
+              }
             >
-              {mode === "compare" && (
+              {mode === "preview" && (
                 <motion.div
                   layoutId="studio-mode-pill"
                   transition={SATISIUM_SPRING_PILL}
-                  className="absolute inset-0 rounded-[12px] bg-secondary"
+                  className="absolute inset-0 rounded-xl bg-secondary"
                 />
               )}
-              <span className="relative z-10">Compare</span>
-              <kbd className="relative z-10 rounded-[6px] bg-muted px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground">
-                3
-              </kbd>
-            </button>
-          ) : (
+              <span className="relative z-10">Preview</span>
+            </TooltipTrigger>
+            <TooltipContent side="top" data-type-role="body-xs">
+              <span>Preview (1)</span>
+            </TooltipContent>
+          </Tooltip>
+
+          {/* 2. Customize Mode */}
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === "customize"}
+                  aria-label="Switch to Customize mode"
+                  onClick={() => handleSelectMode("customize")}
+                  data-type-role="panel-title"
+                  className={cn(
+                    "relative flex h-8 flex-1 cursor-pointer items-center justify-center rounded-xl px-2.5 motion-instant",
+                    mode === "customize"
+                      ? "font-medium text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                />
+              }
+            >
+              {mode === "customize" && (
+                <motion.div
+                  layoutId="studio-mode-pill"
+                  transition={SATISIUM_SPRING_PILL}
+                  className="absolute inset-0 rounded-xl bg-secondary"
+                />
+              )}
+              <span className="relative z-10">Customize</span>
+            </TooltipTrigger>
+            <TooltipContent side="top" data-type-role="body-xs">
+              <span>Customize (2)</span>
+            </TooltipContent>
+          </Tooltip>
+
+          {/* 3. Compare Mode */}
+          {canCompare ? (
             <Tooltip>
-              <TooltipTrigger asChild>
-                <span className="flex-1">
+              <TooltipTrigger
+                render={
                   <button
                     type="button"
                     role="tab"
-                    disabled
-                    aria-selected={false}
-                    aria-label="Switch to Compare mode (disabled)"
-                    className="relative flex h-8 w-full cursor-not-allowed items-center justify-center gap-1.5 rounded-[12px] px-2 font-heading text-xs text-muted-foreground select-none"
-                  >
-                    <span>Compare</span>
-                    <kbd className="rounded-[6px] bg-muted px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground">
-                      3
-                    </kbd>
-                  </button>
-                </span>
+                    aria-selected={mode === "compare"}
+                    aria-label="Switch to Compare mode"
+                    onClick={() => handleSelectMode("compare")}
+                    data-type-role="panel-title"
+                    className={cn(
+                      "relative flex h-8 flex-1 cursor-pointer items-center justify-center rounded-xl px-2.5 motion-instant",
+                      mode === "compare"
+                        ? "font-medium text-foreground"
+                        : "text-muted-foreground hover:text-foreground"
+                    )}
+                  />
+                }
+              >
+                {mode === "compare" && (
+                  <motion.div
+                    layoutId="studio-mode-pill"
+                    transition={SATISIUM_SPRING_PILL}
+                    className="absolute inset-0 rounded-xl bg-secondary"
+                  />
+                )}
+                <span className="relative z-10">Compare</span>
               </TooltipTrigger>
-              <TooltipContent side="top" className="text-xs">
-                <span>Stage 2+ curves in Compare Queue to duel</span>
+              <TooltipContent side="top" data-type-role="body-xs">
+                <span>Compare (3)</span>
+              </TooltipContent>
+            </Tooltip>
+          ) : (
+            <Tooltip>
+              <TooltipTrigger render={<span className="flex-1" />}>
+                <button
+                  type="button"
+                  role="tab"
+                  disabled
+                  aria-selected={false}
+                  aria-label="Switch to Compare mode (disabled)"
+                  data-type-role="panel-title"
+                  className="relative flex h-8 w-full cursor-not-allowed items-center justify-center rounded-xl px-2.5 text-muted-foreground select-none"
+                >
+                  <span>Compare</span>
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="top" data-type-role="body-xs" className="">
+                <span>Stage 2+ curves in Compare Queue to duel (3)</span>
               </TooltipContent>
             </Tooltip>
           )}

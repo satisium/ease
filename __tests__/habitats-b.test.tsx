@@ -411,9 +411,7 @@ describe("In-Process Habitats & Preview Theater (Step B-3B)", () => {
         storeApi!.getState().seekScoped(260)
       })
 
-      const thumb = container.querySelector(
-        ".size-5.rounded-\\[6px\\]"
-      ) as HTMLElement
+      const thumb = container.querySelector(".size-5.rounded-md") as HTMLElement
       expect(thumb.style.transform).toMatch(/translate3d\(16(\.\d+)?px/)
     })
 
