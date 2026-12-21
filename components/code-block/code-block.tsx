@@ -1,5 +1,6 @@
 "use client"
 
+import { motionSprings } from "@/lib/motion"
 import { AnimatePresence, motion } from "motion/react"
 import { useTheme } from "next-themes"
 import React, { useEffect, useId, useMemo, useRef, useState } from "react"
@@ -233,7 +234,7 @@ export function CodeBlock({
     <div
       style={height ? { height } : undefined}
       className={cn(
-        "relative flex w-full flex-col overflow-hidden rounded-3xl bg-muted p-2 transition-all duration-300",
+        "relative flex w-full flex-col overflow-hidden rounded-3xl bg-muted p-2 motion-micro",
         !height && "h-full",
         className
       )}
@@ -259,7 +260,10 @@ export function CodeBlock({
 
           <div className="flex items-center gap-2">
             {!isMultiFile && getIconForFile(activeFile, true)}
-            <div className="flex items-center gap-1 text-sm font-medium text-muted-foreground">
+            <div
+              data-type-role="body-sm"
+              className="flex items-center gap-1 font-medium text-muted-foreground"
+            >
               {!isDesktopSidebarOpen && isMultiFile ? (
                 activeFile.split("/").map((part, idx, arr) => (
                   <React.Fragment key={idx}>
@@ -293,7 +297,7 @@ export function CodeBlock({
         <button
           onClick={handleCopy}
           title="Copy code"
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-background text-foreground drop-shadow-2xl transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:drop-shadow-none"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-background text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           {/* ✨ FIXED: initial={false} to stop scale animation on load */}
           <AnimatePresence mode="wait" initial={false}>
@@ -306,7 +310,7 @@ export function CodeBlock({
               >
                 <HugeiconsIcon
                   icon={CheckmarkBadge03Icon}
-                  className="h-3.5 w-3.5 text-green-500"
+                  className="h-3.5 w-3.5 text-primary"
                 />
               </motion.div>
             ) : (
@@ -356,15 +360,15 @@ export function CodeBlock({
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
                 onClick={() => setIsMobileSidebarOpen(false)}
-                className="absolute inset-0 z-30 rounded-2xl bg-overlay backdrop-blur-sm md:hidden"
+                className="absolute inset-0 z-30 rounded-2xl bg-overlay surface-glass-sm md:hidden"
               />
               <motion.div
                 initial={{ x: "-100%" }}
                 animate={{ x: 0 }}
                 exit={{ x: "-100%" }}
-                transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                transition={motionSprings.snappy}
                 className={cn(
-                  "absolute inset-y-0 left-0 z-40 w-full overflow-auto rounded-2xl border-r border-border bg-muted py-2 backdrop-blur-3xl md:hidden",
+                  "absolute inset-y-0 left-0 z-40 w-full overflow-auto rounded-2xl border-r border-border bg-muted py-2 surface-glass-xl md:hidden",
                   scrollbarClasses
                 )}
               >
@@ -396,7 +400,8 @@ export function CodeBlock({
             <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-10 flex h-32 flex-col items-center justify-end bg-linear-to-t from-background to-transparent pb-4">
               <button
                 onClick={() => setIsExpanded(true)}
-                className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-muted px-4 py-1.5 text-xs font-medium text-muted-foreground drop-shadow-2xl backdrop-blur-md transition-colors hover:bg-accent hover:text-foreground dark:drop-shadow-none"
+                data-type-role="body-xs"
+                className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-muted px-4 py-1.5 font-medium text-muted-foreground surface-glass-md transition-colors hover:bg-accent hover:text-foreground"
               >
                 <span>Show more</span>
                 <HugeiconsIcon icon={ArrowDown01Icon} className="h-3.5 w-3.5" />
@@ -415,7 +420,8 @@ export function CodeBlock({
                 <button
                   onClick={handleCollapse}
                   aria-label="Collapse code block"
-                  className="flex items-center gap-1.5 rounded-full bg-muted px-4 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur-md transition-colors hover:bg-accent hover:text-foreground"
+                  data-type-role="body-xs"
+                  className="flex items-center gap-1.5 rounded-full bg-muted px-4 py-1.5 font-medium text-muted-foreground surface-glass-md transition-colors hover:bg-accent hover:text-foreground"
                 >
                   <HugeiconsIcon icon={ArrowUp01Icon} className="h-3.5 w-3.5" />
                   <span>Collapse</span>

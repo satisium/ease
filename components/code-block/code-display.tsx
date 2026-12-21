@@ -37,17 +37,17 @@ export function CodeDisplay({
             : expandable
               ? "85vh"
               : undefined,
-        transition: "max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
       }}
     >
       <div
+        data-type-role="mono-sm"
         className={cn(
-          "w-fit min-w-full py-4 font-mono text-[13px] leading-6",
+          "w-fit min-w-full py-4",
           "[&_pre]:m-0[&_pre]:p-0 [&_pre]:!bg-transparent",
           "[&_code]:grid [&_code]:min-w-full",
           "[&_span.line]:px-4[&_span.line]:min-h-[1.5rem] [&_span.line]:block [&_span.line]:w-full",
           "[&_span.line]:border-l-[3px] [&_span.line]:border-l-transparent",
-          "transition-colors",
+          "motion-instant",
           showLineNumbers &&
             !isTerminalMode && [
               "[&_code]:[counter-reset:line]",
@@ -77,7 +77,7 @@ export function CodeDisplay({
           "[&_span.is-removed::before]:!text-destructive",
           "[&_span.is-removed::before]:[content:'--_'counter(line)]",
           "[&_span.is-blurred]:opacity-30 [&_span.is-blurred]:blur-[1px]",
-          "transition-all duration-300 hover:[&_span.is-blurred]:opacity-100 hover:[&_span.is-blurred]:blur-none"
+          "motion-micro hover:[&_span.is-blurred]:opacity-100 hover:[&_span.is-blurred]:blur-none"
         )}
       >
         {highlightedHtml ? (

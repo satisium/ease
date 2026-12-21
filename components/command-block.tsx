@@ -1,5 +1,6 @@
 "use client"
 
+import { motionSprings } from "@/lib/motion"
 import { AnimatePresence, motion } from "motion/react"
 import { useEffect, useRef, useState } from "react"
 
@@ -204,7 +205,10 @@ export function CommandBlock({
   return (
     <div className={cn("w-full max-w-3xl rounded-3xl bg-muted p-2", className)}>
       <div className="flex items-center justify-between px-3 pt-1 pb-2">
-        <span className="text-sm font-medium text-muted-foreground">
+        <span
+          data-type-role="body-sm"
+          className="font-medium text-muted-foreground"
+        >
           {title}
         </span>
 
@@ -216,7 +220,8 @@ export function CommandBlock({
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                 aria-label="Select package manager"
                 aria-expanded={isDropdownOpen}
-                className="flex items-center gap-1.5 rounded-lg bg-background px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                data-type-role="body-xs"
+                className="flex items-center gap-1.5 rounded-lg bg-background px-2.5 py-1.5 font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               >
                 <SelectedIcon className="h-3.5 w-3.5" />
                 <span className="hidden capitalize sm:inline-block">
@@ -225,7 +230,7 @@ export function CommandBlock({
                 <HugeiconsIcon
                   icon={ArrowDown01Icon}
                   className={cn(
-                    "h-3.5 w-3.5 text-muted-foreground transition-transform duration-200",
+                    "h-3.5 w-3.5 text-muted-foreground motion-micro",
                     isDropdownOpen && "rotate-180"
                   )}
                   aria-hidden="true"
@@ -238,8 +243,8 @@ export function CommandBlock({
                     initial={{ opacity: 0, y: 4, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 4, scale: 0.95 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    className="absolute top-full right-0 z-50 mt-1.5 w-32 overflow-hidden rounded-md bg-popover p-2 backdrop-blur-md"
+                    transition={motionSprings.snappy}
+                    className="absolute top-full right-0 z-50 mt-1.5 w-32 overflow-hidden rounded-md bg-popover p-2 surface-glass-md"
                   >
                     {(Object.keys(PM_CONFIG) as PackageManager[]).map((pm) => {
                       const Icon = PM_CONFIG[pm].icon
@@ -250,8 +255,9 @@ export function CommandBlock({
                             setManager(pm)
                             setIsDropdownOpen(false)
                           }}
+                          data-type-role="body-sm"
                           className={cn(
-                            "flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                            "flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
                             manager === pm
                               ? "bg-accent font-medium text-accent-foreground"
                               : "text-popover-foreground hover:bg-muted"
@@ -275,7 +281,10 @@ export function CommandBlock({
             </div>
           ) : (
             /* ✨ FALLBACK UI for non-PM commands (e.g., git clone) */
-            <div className="flex items-center gap-1.5 rounded-lg bg-background px-2.5 py-1.5 text-xs font-medium text-muted-foreground">
+            <div
+              data-type-role="body-xs"
+              className="flex items-center gap-1.5 rounded-lg bg-background px-2.5 py-1.5 font-medium text-muted-foreground"
+            >
               <HugeiconsIcon
                 icon={ComputerTerminal01Icon}
                 className="h-3.5 w-3.5"
@@ -329,7 +338,10 @@ export function CommandBlock({
           scrollbarClasses
         )}
       >
-        <span className="mr-3 shrink-0 font-mono text-[13px] leading-6 text-muted-foreground select-none">
+        <span
+          data-type-role="mono-sm"
+          className="mr-3 shrink-0 text-muted-foreground select-none"
+        >
           $
         </span>
 
@@ -339,8 +351,9 @@ export function CommandBlock({
             initial={{ y: 8, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -8, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 400, damping: 30 }}
-            className="w-max flex-1 font-mono text-[13px] leading-6 whitespace-nowrap"
+            transition={motionSprings.snappy}
+            data-type-role="mono-sm"
+            className="w-max flex-1 whitespace-nowrap"
           >
             {renderHighlightedCommand(commandString)}
           </motion.code>

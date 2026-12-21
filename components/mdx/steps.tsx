@@ -38,7 +38,10 @@ export function Step({
       )}
     >
       <div className="flex flex-col items-center">
-        <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border bg-muted font-mono text-[11px] font-bold text-foreground before:content-[counter(step)]" />
+        <span
+          data-type-role="mono-sm"
+          className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border bg-muted font-bold text-foreground before:content-[counter(step)]"
+        />
         <span
           aria-hidden="true"
           className="connector mt-2 w-px flex-1 bg-border"

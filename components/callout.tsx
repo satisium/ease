@@ -4,10 +4,10 @@ import { cn } from "@/lib/utils"
 type CalloutType = "info" | "warn" | "success" | "idea"
 
 const STYLES: Record<CalloutType, string> = {
-  info: "border-border bg-muted [&_[data-callout-icon]]:text-foreground",
-  warn: "border-border bg-muted [&_[data-callout-icon]]:text-foreground",
-  success: "border-border bg-muted [&_[data-callout-icon]]:text-foreground",
-  idea: "border-border bg-muted [&_[data-callout-icon]]:text-primary",
+  info: "bg-muted [&_[data-callout-icon]]:text-foreground",
+  warn: "bg-muted [&_[data-callout-icon]]:text-foreground",
+  success: "bg-muted [&_[data-callout-icon]]:text-foreground",
+  idea: "bg-muted [&_[data-callout-icon]]:text-primary",
 }
 
 export function Callout({
@@ -23,8 +23,9 @@ export function Callout({
 }) {
   return (
     <div
+      data-type-role="body-sm"
       className={cn(
-        "my-6 flex gap-3 rounded-3xl border p-5 text-sm leading-relaxed text-muted-foreground",
+        "my-6 flex gap-3 rounded-3xl p-5 text-muted-foreground",
         STYLES[type],
         className
       )}

@@ -1,5 +1,6 @@
 "use client"
 
+import { motionSprings } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 import { ArrowRight01Icon, Folder01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
@@ -19,7 +20,7 @@ export interface SidebarProps {
 
 export const getIconForFile = (filename: string, isActive: boolean) => {
   const ext = filename.split(".").pop()?.toLowerCase()
-  const baseClasses = "h-4 w-4 shrink-0 transition-colors duration-200"
+  const baseClasses = "h-4 w-4 shrink-0 motion-micro"
   switch (ext) {
     case "tsx":
     case "jsx":
@@ -27,6 +28,7 @@ export const getIconForFile = (filename: string, isActive: boolean) => {
         <ReactIcon
           className={cn(
             baseClasses,
+            // color-engine-ignore: third-party brand mark color
             isActive ? "text-[#61DAFB]" : "text-muted-foreground"
           )}
         />
@@ -36,6 +38,7 @@ export const getIconForFile = (filename: string, isActive: boolean) => {
         <TSIcon
           className={cn(
             baseClasses,
+            // color-engine-ignore: third-party brand mark color
             isActive ? "text-[#3178C6]" : "text-muted-foreground"
           )}
         />
@@ -79,8 +82,9 @@ export const SidebarTree = ({
         <button
           key={node.path}
           onClick={() => onSelectFile(node.path)}
+          data-type-role="body-sm"
           className={cn(
-            "group relative flex w-full items-center gap-2 py-0.5 text-left text-sm transition-colors",
+            "group relative flex w-full items-center gap-2 py-0.5 text-left transition-colors",
             isActive
               ? "font-medium text-foreground"
               : "text-muted-foreground hover:text-foreground"
@@ -91,8 +95,8 @@ export const SidebarTree = ({
             {isActive && (
               <motion.div
                 layoutId={`${layoutIdPrefix}-active-file`}
-                className="absolute inset-0 -inset-x-2 z-0 ml-5 rounded-[8px] bg-foreground drop-shadow-2xl dark:drop-shadow-none"
-                transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                className="absolute inset-0 -inset-x-2 z-0 ml-5 rounded-lg bg-foreground"
+                transition={motionSprings.snappy}
               />
             )}
             <div className="relative z-10 flex items-center gap-2">
@@ -134,8 +138,9 @@ const SidebarFolder = ({
     <div className="relative flex w-full min-w-max flex-col">
       <button
         onClick={() => setIsOpen(!isOpen)}
+        data-type-role="body-sm"
         className={cn(
-          "group relative flex w-full items-center gap-2 py-0.5 text-left text-sm text-muted-foreground transition-colors hover:text-foreground"
+          "group relative flex w-full items-center gap-2 py-0.5 text-left text-muted-foreground transition-colors hover:text-foreground"
         )}
         style={{ paddingLeft: `${BASE_PADDING + depth * DEPTH_OFFSET}px` }}
       >
@@ -145,7 +150,7 @@ const SidebarFolder = ({
             <HugeiconsIcon
               icon={ArrowRight01Icon}
               className={cn(
-                "h-3.5 w-3.5 shrink-0 transition-transform duration-200",
+                "h-3.5 w-3.5 shrink-0 motion-micro",
                 isOpen && "rotate-90"
               )}
             />
@@ -161,7 +166,7 @@ const SidebarFolder = ({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 400, damping: 30 }}
+            transition={motionSprings.snappy}
             className="relative flex w-full min-w-max flex-col overflow-hidden"
           >
             <div
