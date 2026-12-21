@@ -8,7 +8,7 @@
  * - Pre-registered with canonical "bezier" and "spring" solvers.
  */
 
-import { EaseCurve, MotionEngine } from "../schema"
+import { type EaseCurve, type MotionEngine } from "../schema"
 import { computeBezierExtremes, solveBezierAtTime } from "../math/bezier"
 import { computeSpringExtremes, solveSpringAtTime } from "../math/spring-ode"
 import { PluginRegistry } from "./plugin-registry"

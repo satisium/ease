@@ -1,5 +1,6 @@
 "use client"
 
+import { motionSprings } from "@/lib/motion"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { type VariantProps } from "class-variance-authority"
@@ -57,7 +58,7 @@ export const ActionButton = React.forwardRef<
         {/* Ghost layer for default sizing (keeps width perfectly stable) */}
         <div className="invisible col-start-1 row-start-1 flex items-center gap-1.5">
           {icon && <span className="inline-flex shrink-0">{icon}</span>}
-          <span className="sr-only truncate tracking-wide sm:not-sr-only sm:inline-block">
+          <span className="sr-only truncate sm:not-sr-only sm:inline-block">
             {label}
           </span>
         </div>
@@ -68,7 +69,7 @@ export const ActionButton = React.forwardRef<
             {successIcon && (
               <span className="inline-flex shrink-0">{successIcon}</span>
             )}
-            <span className="sr-only truncate tracking-wide sm:not-sr-only sm:inline-block">
+            <span className="sr-only truncate sm:not-sr-only sm:inline-block">
               {successLabel}
             </span>
           </div>
@@ -82,13 +83,13 @@ export const ActionButton = React.forwardRef<
               initial={{ scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 500, damping: 30 }}
-              className="col-start-1 row-start-1 flex items-center gap-1.5 text-emerald-500 dark:text-emerald-400"
+              transition={motionSprings.snappy}
+              className="col-start-1 row-start-1 flex items-center gap-1.5 text-status-success"
             >
               {successIcon && (
                 <span className="inline-flex shrink-0">{successIcon}</span>
               )}
-              <span className="sr-only truncate tracking-wide sm:not-sr-only sm:inline-block">
+              <span className="sr-only truncate sm:not-sr-only sm:inline-block">
                 {successLabel}
               </span>
             </motion.div>
@@ -98,15 +99,15 @@ export const ActionButton = React.forwardRef<
               initial={{ scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 500, damping: 30 }}
+              transition={motionSprings.snappy}
               className="col-start-1 row-start-1 flex items-center gap-1.5"
             >
               {icon && (
-                <span className="inline-flex shrink-0 transition-transform duration-300 ease-out">
+                <span className="inline-flex shrink-0 motion-micro">
                   {icon}
                 </span>
               )}
-              <span className="sr-only truncate tracking-wide sm:not-sr-only sm:inline-block">
+              <span className="sr-only truncate sm:not-sr-only sm:inline-block">
                 {label}
               </span>
             </motion.div>
@@ -116,7 +117,7 @@ export const ActionButton = React.forwardRef<
     )
 
     const baseClasses = cn(
-      "group cursor-pointer overflow-hidden rounded-[12px] border border-border bg-muted text-xs drop-shadow-2xl ease-out hover:bg-background dark:drop-shadow-none",
+      "group cursor-pointer overflow-hidden rounded-xl bg-secondary motion-micro hover:bg-accent",
       className
     )
 
@@ -135,21 +136,23 @@ export const ActionButton = React.forwardRef<
     if (href) {
       return (
         <Button
-          asChild
+          nativeButton={false}
+          data-type-role="body-xs"
           variant={variant}
           size={size}
           className={baseClasses}
           {...props}
+          render={
+            <Link
+              href={href}
+              target={isExternal ? "_blank" : undefined}
+              rel={isExternal ? "noopener noreferrer" : undefined}
+              onClick={handleAnchorClick}
+              title={label}
+            />
+          }
         >
-          <Link
-            href={href}
-            target={isExternal ? "_blank" : undefined}
-            rel={isExternal ? "noopener noreferrer" : undefined}
-            onClick={handleAnchorClick}
-            title={label}
-          >
-            <InnerContent />
-          </Link>
+          <InnerContent />
         </Button>
       )
     }

@@ -13,7 +13,7 @@
  */
 
 import * as React from "react"
-import { motion, AnimatePresence } from "motion/react"
+import { motion, AnimatePresence, useReducedMotion } from "motion/react"
 import { useEaseStore } from "@/hooks/use-ease-store"
 import { computeCurveTelemetry, computeCurveDiff, type EaseCurve } from "@/core"
 import { cn } from "@/lib/utils"
@@ -27,6 +27,7 @@ export interface CustomizeTelemetrySlabProps {
 export function CustomizeTelemetrySlab({
   className,
 }: CustomizeTelemetrySlabProps) {
+  const shouldReduceMotion = useReducedMotion()
   const draftCurve = useEaseStore((s) => s.draftCurve)
   const getActiveCurve = useEaseStore((s) => s.getActiveCurve)
   const getFocusedChannel = useEaseStore((s) => s.getFocusedChannel)
@@ -96,55 +97,65 @@ export function CustomizeTelemetrySlab({
     <section
       aria-label="Curve Telemetry"
       className={cn(
-        "no-scrollbar flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto rounded-[20px] bg-background p-4 select-none",
+        "no-scrollbar flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto rounded-2xl bg-background p-4 select-none",
         className
       )}
     >
       {/* 1. Header: Title + Classification Badge */}
       <div className="flex shrink-0 items-center justify-between">
-        <span className="font-heading text-xs font-semibold text-foreground">
+        <span
+          data-type-role="panel-title"
+          className="font-semibold text-foreground"
+        >
           Curve Telemetry
         </span>
-        <span className="rounded-[6px] bg-secondary px-2 py-0.5 font-sans text-[10px] font-medium text-muted-foreground">
+        <span
+          data-type-role="control"
+          className="rounded-md bg-secondary px-2.5 py-1 font-medium text-muted-foreground"
+        >
           {telemetry.classification}
         </span>
       </div>
 
-      {/* 2. Physics Metrics: 2 Hero Stats + Crisp Horizontal Key-Value Rows */}
-      <div className="flex flex-col gap-3">
-        {/* 2 Hero Stats */}
-        <div className="grid grid-cols-2 divide-x divide-muted rounded-[12px] bg-secondary p-3">
-          <div className="flex flex-col pr-3">
-            <span className="font-sans text-[10px] text-muted-foreground">
+      {/* 2. Physics Metrics: Unified Borderless 2x2 Grid + Spring Extras */}
+      <div className="flex flex-col gap-4">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-3">
+          <div className="flex flex-col gap-0.5">
+            <span data-type-role="body-xs" className="text-muted-foreground">
               t95 Arrival
             </span>
-            <span className="font-sans text-base font-semibold text-foreground tabular-nums">
+            <span
+              data-type-role="title-md"
+              className="font-semibold text-foreground tabular-nums"
+            >
               <AnimatedNumber
                 value={Math.round(telemetry.timeTo95Ms)}
                 suffix="ms"
               />
             </span>
           </div>
-          <div className="flex flex-col pl-3">
-            <span className="font-sans text-[10px] text-muted-foreground">
+          <div className="flex flex-col gap-0.5">
+            <span data-type-role="body-xs" className="text-muted-foreground">
               Settle (ts)
             </span>
-            <span className="font-sans text-base font-semibold text-foreground tabular-nums">
+            <span
+              data-type-role="title-md"
+              className="font-semibold text-foreground tabular-nums"
+            >
               <AnimatedNumber
                 value={Math.round(telemetry.settlingTimeMs)}
                 suffix="ms"
               />
             </span>
           </div>
-        </div>
-
-        {/* Crisp Horizontal Key-Value Rows */}
-        <div className="flex flex-col gap-2 px-1">
-          <div className="flex items-center justify-between">
-            <span className="font-sans text-xs text-muted-foreground">
+          <div className="flex flex-col gap-0.5">
+            <span data-type-role="body-xs" className="text-muted-foreground">
               Peak Velocity
             </span>
-            <span className="font-sans text-xs font-medium text-foreground tabular-nums">
+            <span
+              data-type-role="control"
+              className="font-medium text-foreground tabular-nums"
+            >
               <AnimatedNumber
                 value={Number(telemetry.peakVelocity.toFixed(1))}
                 format={{ minimumFractionDigits: 1, maximumFractionDigits: 1 }}
@@ -152,12 +163,14 @@ export function CustomizeTelemetrySlab({
               />
             </span>
           </div>
-
-          <div className="flex items-center justify-between">
-            <span className="font-sans text-xs text-muted-foreground">
+          <div className="flex flex-col gap-0.5">
+            <span data-type-role="body-xs" className="text-muted-foreground">
               Overshoot
             </span>
-            <span className="font-sans text-xs font-medium text-foreground tabular-nums">
+            <span
+              data-type-role="control"
+              className="font-medium text-foreground tabular-nums"
+            >
               <AnimatedNumber
                 value={Number(telemetry.overshootPercent.toFixed(1))}
                 format={{ minimumFractionDigits: 1, maximumFractionDigits: 1 }}
@@ -165,53 +178,63 @@ export function CustomizeTelemetrySlab({
               />
             </span>
           </div>
-
-          {workingCurve.engine === "spring" && (
-            <>
-              <div className="flex items-center justify-between">
-                <span className="font-sans text-xs text-muted-foreground">
-                  Damping (ζ)
-                </span>
-                <span className="font-sans text-xs font-medium text-foreground tabular-nums">
-                  {telemetry.dampingRatio !== null ? (
-                    <AnimatedNumber
-                      value={Number(telemetry.dampingRatio.toFixed(2))}
-                      format={{
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2,
-                      }}
-                    />
-                  ) : (
-                    "—"
-                  )}
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <span className="font-sans text-xs text-muted-foreground">
-                  Frequency (ωn)
-                </span>
-                <span className="font-sans text-xs font-medium text-foreground tabular-nums">
-                  {telemetry.naturalFrequency !== null ? (
-                    <AnimatedNumber
-                      value={Math.round(telemetry.naturalFrequency)}
-                      suffix=" rad/s"
-                    />
-                  ) : (
-                    "—"
-                  )}
-                </span>
-              </div>
-            </>
-          )}
         </div>
+
+        {workingCurve.engine === "spring" && (
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between">
+              <span data-type-role="body-xs" className="text-muted-foreground">
+                Damping (ζ)
+              </span>
+              <span
+                data-type-role="control"
+                className="font-medium text-foreground tabular-nums"
+              >
+                {telemetry.dampingRatio !== null ? (
+                  <AnimatedNumber
+                    value={Number(telemetry.dampingRatio.toFixed(2))}
+                    format={{
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                    }}
+                  />
+                ) : (
+                  "—"
+                )}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <span data-type-role="body-xs" className="text-muted-foreground">
+                Frequency (ωn)
+              </span>
+              <span
+                data-type-role="control"
+                className="font-medium text-foreground tabular-nums"
+              >
+                {telemetry.naturalFrequency !== null ? (
+                  <AnimatedNumber
+                    value={Math.round(telemetry.naturalFrequency)}
+                    suffix=" rad/s"
+                  />
+                ) : (
+                  "—"
+                )}
+              </span>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* 3. Conditional Git Diff Card (Visible ONLY when draft is dirty) */}
       <AnimatePresence initial={false}>
         {draftCurve?.isDirty && (
           <motion.div
-            initial={{ opacity: 0, height: 0, filter: "blur(2px)" }}
+            initial={{
+              opacity: 0,
+              height: 0,
+              filter: shouldReduceMotion ? "blur(0px)" : "blur(2px)",
+            }}
             animate={{
               opacity: 1,
               height: "auto",
@@ -221,17 +244,23 @@ export function CustomizeTelemetrySlab({
             exit={{
               opacity: 0,
               height: 0,
-              filter: "blur(2px)",
+              filter: shouldReduceMotion ? "blur(0px)" : "blur(2px)",
               transition: { duration: 0.14, ease: SATISIUM_EASE_ACCEL },
             }}
             className="overflow-hidden"
           >
-            <div className="flex flex-col gap-1.5 rounded-[12px] bg-muted p-3">
+            <div className="flex flex-col gap-1.5 rounded-xl bg-muted p-3">
               <div className="flex items-center justify-between">
-                <span className="truncate font-heading text-[11px] font-semibold text-foreground">
+                <span
+                  data-type-role="panel-title"
+                  className="truncate font-semibold text-foreground"
+                >
                   Diff vs {parentCurve.name}
                 </span>
-                <span className="shrink-0 rounded-[6px] bg-secondary px-1.5 py-0.5 font-sans text-[10px] text-muted-foreground tabular-nums">
+                <span
+                  data-type-role="body-xs"
+                  className="shrink-0 rounded-md bg-secondary px-1.5 py-0.5 text-muted-foreground tabular-nums"
+                >
                   <AnimatedNumber
                     value={Math.round(diff.t95DeltaMs)}
                     prefix={diff.t95DeltaMs > 0 ? "+" : ""}
@@ -245,13 +274,17 @@ export function CustomizeTelemetrySlab({
                   diff.summaryBullets.map((bullet, idx) => (
                     <div
                       key={idx}
-                      className="font-sans text-[11px] leading-relaxed text-muted-foreground"
+                      data-type-role="body-xs"
+                      className="text-muted-foreground"
                     >
                       • {bullet}
                     </div>
                   ))
                 ) : (
-                  <span className="font-sans text-[11px] text-muted-foreground">
+                  <span
+                    data-type-role="body-xs"
+                    className="text-muted-foreground"
+                  >
                     Matches parent baseline
                   </span>
                 )}
@@ -262,20 +295,16 @@ export function CustomizeTelemetrySlab({
       </AnimatePresence>
 
       {/* 4. Best Use Cases */}
-      <div className="mt-auto flex flex-col gap-1.5">
-        <span className="font-heading text-xs font-semibold text-foreground">
+      <div className="flex flex-col gap-1 pt-1">
+        <span
+          data-type-role="panel-title"
+          className="font-semibold text-foreground"
+        >
           Best Use Cases
         </span>
-        <div className="flex flex-wrap gap-1.5">
-          {useCases.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-[6px] bg-secondary px-2 py-0.5 font-sans text-[11px] text-muted-foreground"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
+        <p data-type-role="body-xs" className="text-muted-foreground">
+          {useCases.join(" · ")}
+        </p>
       </div>
     </section>
   )

@@ -15,14 +15,14 @@ import {
   setChannelDelayMs,
   setChannelDurationMs,
   setChannelSpringMode,
-  TrackChannelMap,
+  type TrackChannelMap,
 } from "../../state/track-reducers"
 import {
   findCurveInCustomTree,
   startDraft as startDraftReducer,
 } from "../../state/curve-tree-reducers"
 import {
-  ChannelInterruptSnapshot,
+  type ChannelInterruptSnapshot,
   evaluateChannelAtTime,
 } from "../../math/evaluator"
 import type { DraftScope, EaseStoreState, SliceContext } from "../types"
@@ -119,7 +119,8 @@ export function createTrackSlice(
 
     getFocusedTrack: () => {
       const { focusedTrackId, trackBindings } = ctx.get()
-      const base = trackRegistry.get(focusedTrackId) ?? trackRegistry.list()[0]
+      const base = (trackRegistry.get(focusedTrackId) ??
+        trackRegistry.list()[0])!
       return {
         ...base,
         channels: trackBindings[focusedTrackId] ?? base.channels,
@@ -367,7 +368,7 @@ export function createTrackSlice(
         for (const item of visible) {
           const trackId =
             item.overrideTrackId ?? state.globalCompareTarget.trackId
-          const track = trackRegistry.get(trackId) ?? trackRegistry.list()[0]
+          const track = (trackRegistry.get(trackId) ?? trackRegistry.list()[0])!
           const channels = state.trackBindings[track.id] ?? track.channels
           const targetCh =
             item.overrideChannelId ?? state.globalCompareTarget.channelId

@@ -24,10 +24,10 @@ export function DescriptionList({
     >
       {items.map((item, index) => (
         <React.Fragment key={index}>
-          <dt className="text-sm font-medium text-muted-foreground">
+          <dt data-type-role="label" className="text-muted-foreground">
             {item.term}
           </dt>
-          <dd className="min-w-0 text-sm text-foreground">
+          <dd data-type-role="body-sm" className="min-w-0 text-foreground">
             {item.description}
           </dd>
         </React.Fragment>

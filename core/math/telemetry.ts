@@ -11,12 +11,12 @@
  */
 
 import {
-  CurveDiffTelemetry,
-  CurveTelemetry,
-  DuelEvaluation,
-  DuelTileTelemetry,
-  EaseCurve,
-  SpringDurationMode,
+  type CurveDiffTelemetry,
+  type CurveTelemetry,
+  type DuelEvaluation,
+  type DuelTileTelemetry,
+  type EaseCurve,
+  type SpringDurationMode,
 } from "../schema"
 import { computeBezierExtremes, solveBezierAtTime } from "./bezier"
 import {
@@ -329,7 +329,7 @@ export function evaluateDuel(
     return a.telemetry.settlingTimeMs - b.telemetry.settlingTimeMs
   })
 
-  const fastestTileId = sorted[0].tileId
+  const fastestTileId = sorted[0]!.tileId
 
   // Assign ranks and winner status
   const rankedTiles: DuelTileTelemetry[] = evaluated.map((tile) => {

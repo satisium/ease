@@ -79,8 +79,8 @@ describe("Phase D Master Integration: Mode 1 <-> Mode 2 <-> Mode 3 In-Place Morp
       })
     })
 
-    // Compare queue shows "2 Staged" and Duel button is enabled
-    expect(screen.getByText("2 Staged")).toBeDefined()
+    // Compare queue shows count "2" and Duel button is enabled
+    expect(screen.getByText("2")).toBeDefined()
     const duelBtn = screen.getByLabelText("Enter compare duel mode")
     expect(duelBtn).toBeDefined()
 
@@ -120,8 +120,8 @@ describe("Phase D Master Integration: Mode 1 <-> Mode 2 <-> Mode 3 In-Place Morp
     expect(screen.getAllByText("Fastest").length).toBe(2)
     expect(screen.getByText(/Δ .* spread/)).toBeDefined()
 
-    // CompareQueueSlab reflects Compare Mode: shows "2 Active" badge and "Exit Duel" button
-    expect(screen.getByText("2 Active")).toBeDefined()
+    // CompareQueueSlab reflects Compare Mode: shows "2 active" counter and "Exit Duel" button
+    expect(screen.getByText("2 active")).toBeDefined()
     const exitDuelBtn = screen.getByLabelText("Exit compare duel mode")
     expect(exitDuelBtn).toBeDefined()
 

@@ -24,16 +24,19 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        "flex flex-col items-center justify-center gap-4 rounded-3xl border border-border bg-card px-6 py-16 text-center",
+        "flex flex-col items-center justify-center gap-4 rounded-2xl bg-muted px-6 py-16 text-center",
         className
       )}
     >
       <div className="flex flex-col gap-1.5">
-        <h3 className="font-heading text-h6 font-bold text-foreground">
+        <h3 data-type-role="title-sm" className="text-foreground">
           {title}
         </h3>
         {description ? (
-          <p className="max-w-md text-sm text-balance text-muted-foreground">
+          <p
+            data-type-role="body-sm"
+            className="max-w-md text-balance text-muted-foreground"
+          >
             {description}
           </p>
         ) : null}
@@ -43,7 +46,8 @@ export function ErrorState({
         {reset ? (
           <button
             onClick={reset}
-            className="rounded-[12px] bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            data-type-role="label"
+            className="rounded-lg bg-primary px-4 py-2 text-primary-foreground motion-instant hover:bg-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             Try again
           </button>

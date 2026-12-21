@@ -5,155 +5,91 @@ import { cn } from "@/lib/utils"
 
 export interface SatisiumLogoProps extends React.SVGProps<SVGSVGElement> {
   size?: number | string
+  /** Upper-right dome fill (~58% area). Defaults to `var(--brand)`. */
+  largeFill?: string
+  /** Flared central saddle channel fill (~29% area). Defaults to `var(--brand)`. */
+  midFill?: string
+  /** Lower-left corner cap fill (~13% area). Defaults to `var(--brand)`. */
+  smallFill?: string
+  /** @deprecated Legacy 3D orb prop retained for backwards compatibility. */
+  squircleColor?: string
+  /** @deprecated Legacy 3D orb prop retained for backwards compatibility. */
+  orbColor?: string
+  /** @deprecated Legacy 3D orb prop retained for backwards compatibility. */
   housingColor?: string
+  /** @deprecated Legacy 3D orb prop retained for backwards compatibility. */
   screenColor?: string
+  /** @deprecated Legacy 3D orb prop retained for backwards compatibility. */
   primaryColor?: string
-  glassOverlayColor?: string
-  glassOpacity?: number
-  noiseColor?: string
-  blurAmount?: number
-  noiseFrequency?: string
-  noiseOctaves?: number
-  noiseSeed?: number | string
 }
 
-export function SatisiumLogo({
-  size = 100,
-  housingColor = "#0F0F0F",
-  screenColor = "#090909",
-  primaryColor = "#f8f8f8",
-  glassOverlayColor = "black",
-  glassOpacity = 0.15,
-  noiseColor = "rgba(0, 0, 0, 0.25)",
-  blurAmount = 12.5,
-  noiseFrequency = "2 2",
-  noiseOctaves = 3,
-  noiseSeed = 7749,
-  className,
-  ...props
-}: SatisiumLogoProps) {
-  // Unique IDs for safe multiple-rendering on the same page
-  const uniqueId = useId().replace(/:/g, "")
-  const clipPathId = `glass-clip-${uniqueId}`
-  const blurFilterId = `core-blur-${uniqueId}`
-  const noiseFilterId = `glass-noise-${uniqueId}`
+// Continuous-curvature Apple-style squircle (108x108 viewBox, flat, wrapper-free)
+const APPLE_SQUIRCLE_PATH =
+  "M 43 0 H 65 " +
+  "C 83.5 0 93.2 4.0 98.6 9.4 " +
+  "C 104.0 14.8 108 24.5 108 43 " +
+  "V 65 " +
+  "C 108 83.5 104.0 93.2 98.6 98.6 " +
+  "C 93.2 104.0 83.5 108 65 108 " +
+  "H 43 " +
+  "C 24.5 108 14.8 104.0 9.4 98.6 " +
+  "C 4.0 93.2 0 83.5 0 65 " +
+  "V 43 " +
+  "C 0 24.5 4.0 14.8 9.4 9.4 " +
+  "C 14.8 4.0 24.5 0 43 0 Z"
 
-  // The exact SVG path for the bottom half of your inner screen
-  const bottomHalfPath =
-    "M4 54H104V76C104 91.464 91.464 104 76 104H32C16.536 104 4 91.464 4 76V54Z"
+// Opposing back-to-back basketball-seam zones (rLarge=108, rSmall=68, seamWidth=8.5)
+const BARE_ZONES = {
+  large:
+    "M 28 -28 " + "A 108 108 0 0 0 136 80 " + "L 260 80 L 260 -260 L 28 -260 Z",
+  mid:
+    "M 19.5 -28 " +
+    "A 116.5 116.5 0 0 0 136 88.5 " +
+    "L 260 88.5 L 260 260 " +
+    "L 48.5 260 L 48.5 136 " +
+    "A 76.5 76.5 0 0 0 -28 59.5 " +
+    "L -260 59.5 L -260 -260 " +
+    "L 19.5 -260 Z",
+  small:
+    "M -28 68 " + "A 68 68 0 0 1 40 136 " + "L 40 260 L -260 260 L -260 68 Z",
+} as const
+
+export const SatisiumLogo: React.FC<SatisiumLogoProps> = ({
+  size = 32,
+  className,
+  largeFill = "var(--brand)",
+  midFill = "var(--brand)",
+  smallFill = "var(--brand)",
+  squircleColor: _squircleColor,
+  orbColor: _orbColor,
+  housingColor: _housingColor,
+  screenColor: _screenColor,
+  primaryColor: _primaryColor,
+  ...props
+}) => {
+  const uid = useId().replace(/:/g, "")
+  const clipId = `satisium-sq-${uid}`
 
   return (
     <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 108 108"
       width={size}
       height={size}
-      viewBox="0 0 108 108"
       fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={cn("shrink-0", className)}
+      className={cn("shrink-0 select-none", className)}
       {...props}
     >
       <defs>
-        {/* 1. Native SVG Blur */}
-        {/* x, y, width, height are expanded so the blur doesn't hit artificial bounding boxes */}
-        <filter id={blurFilterId} x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur in="SourceGraphic" stdDeviation={blurAmount / 2} />
-        </filter>
-
-        {/* 2. Native Noise Generation (from your exact Figma export) */}
-        <filter
-          id={noiseFilterId}
-          x="0%"
-          y="0%"
-          width="100%"
-          height="100%"
-          filterUnits="userSpaceOnUse"
-          colorInterpolationFilters="sRGB"
-        >
-          <feFlood floodOpacity="0" result="BackgroundImageFix" />
-          <feBlend
-            mode="normal"
-            in="SourceGraphic"
-            in2="BackgroundImageFix"
-            result="shape"
-          />
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency={noiseFrequency}
-            stitchTiles="stitch"
-            numOctaves={noiseOctaves}
-            result="noise"
-            seed={noiseSeed}
-          />
-          <feColorMatrix
-            in="noise"
-            type="luminanceToAlpha"
-            result="alphaNoise"
-          />
-          <feComponentTransfer in="alphaNoise" result="coloredNoise1">
-            <feFuncA
-              type="discrete"
-              tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"
-            />
-          </feComponentTransfer>
-          <feComposite
-            operator="in"
-            in2="shape"
-            in="coloredNoise1"
-            result="noise1Clipped"
-          />
-          <feFlood floodColor={noiseColor} result="color1Flood" />
-          <feComposite
-            operator="in"
-            in2="noise1Clipped"
-            in="color1Flood"
-            result="color1"
-          />
-          <feMerge result={`effect_${uniqueId}`}>
-            <feMergeNode in="shape" />
-            <feMergeNode in="color1" />
-          </feMerge>
-        </filter>
-
-        {/* 3. The Clipping Mask for the glass area */}
-        <clipPath id={clipPathId}>
-          <path d={bottomHalfPath} />
+        <clipPath id={clipId}>
+          <path d={APPLE_SQUIRCLE_PATH} />
         </clipPath>
       </defs>
 
-      {/* --- TOP LAYER: CRISP SHAPES --- */}
-      {/* Outer Housing */}
-      <rect width="108" height="108" rx="32" fill={housingColor} />
-      {/* Inner Screen */}
-      <rect x="4" y="4" width="100" height="100" rx="28" fill={screenColor} />
-      {/* Top Flame (Sharp) */}
-      <rect x="29" y="29" width="50" height="50" rx="25" fill={primaryColor} />
-
-      {/* --- BOTTOM LAYER: FROSTED GLASS COMPOSITE --- */}
-      {/* This group is strictly masked to the exact shape of the bottom half */}
-      <g clipPath={`url(#${clipPathId})`}>
-        {/* A. Redraw the screen base so the blur mixes perfectly into the dark background, preventing white bleed */}
-        <rect x="4" y="4" width="100" height="100" rx="28" fill={screenColor} />
-
-        {/* B. Draw the blurred flame. It fades naturally outward with NO rectangular cutoff */}
-        <rect
-          x="29"
-          y="29"
-          width="50"
-          height="50"
-          rx="25"
-          fill={primaryColor}
-          filter={`url(#${blurFilterId})`}
-        />
-
-        {/* C. Apply the glass dark tint shadow */}
-        <path
-          d={bottomHalfPath}
-          fill={glassOverlayColor}
-          fillOpacity={glassOpacity}
-        />
-
-        {/* D. Apply the noise texture */}
-        <path d={bottomHalfPath} filter={`url(#${noiseFilterId})`} />
+      <g clipPath={`url(#${clipId})`}>
+        <path d={BARE_ZONES.large} fill={largeFill} />
+        <path d={BARE_ZONES.mid} fill={midFill} />
+        <path d={BARE_ZONES.small} fill={smallFill} />
       </g>
     </svg>
   )

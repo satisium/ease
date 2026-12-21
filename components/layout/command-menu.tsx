@@ -85,7 +85,7 @@ export const CommandMenuTrigger = React.forwardRef<
         ref={ref}
         aria-label="Open command menu"
         className={cn(
-          "flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-background text-muted-foreground transition-all duration-300 hover:scale-105 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none active:scale-95",
+          "flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-background text-muted-foreground motion-micro hover:scale-105 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none active:scale-95",
           className
         )}
         onClick={handleClick}
@@ -100,8 +100,9 @@ export const CommandMenuTrigger = React.forwardRef<
     <button
       ref={ref}
       aria-label="Open command menu"
+      data-type-role="body-sm"
       className={cn(
-        "group flex w-full items-center gap-2 rounded-[12px] bg-background px-3 py-2.5 text-sm font-medium text-muted-foreground transition-all duration-300 hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none",
+        "group flex w-full items-center gap-2 rounded-xl bg-background px-3 py-2.5 font-medium text-muted-foreground motion-micro hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none",
         className
       )}
       onClick={handleClick}
@@ -109,8 +110,11 @@ export const CommandMenuTrigger = React.forwardRef<
     >
       <HugeiconsIcon icon={Search01Icon} className="size-4 shrink-0" />
       <span className="flex-1 truncate text-left">Search Anything...</span>
-      <kbd className="pointer-events-none inline-flex h-5 shrink-0 items-center gap-1 rounded border border-border bg-background px-1.5 font-mono text-[10px] font-medium text-muted-foreground transition-colors group-hover:text-foreground">
-        <span className="text-xs">⌘</span>K
+      <kbd
+        data-type-role="mono-xs"
+        className="pointer-events-none inline-flex h-5 shrink-0 items-center gap-1 rounded border border-border bg-background px-1.5 font-medium text-muted-foreground transition-colors group-hover:text-foreground"
+      >
+        <span data-type-role="body-xs">⌘</span>K
       </kbd>
     </button>
   )
@@ -210,12 +214,18 @@ function EaseCommandGroup({
               {item.title}
             </span>
             {item.subtitle && (
-              <span className="line-clamp-1 text-xs text-muted-foreground">
+              <span
+                data-type-role="body-xs"
+                className="line-clamp-1 text-muted-foreground"
+              >
                 {item.subtitle}
               </span>
             )}
           </div>
-          <span className="ml-auto inline-flex shrink-0 items-center rounded-md bg-secondary px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+          <span
+            data-type-role="nano"
+            className="ml-auto inline-flex shrink-0 items-center rounded-md bg-secondary px-1.5 py-0.5 font-medium text-muted-foreground"
+          >
             {getEaseKindBadge(item.kind)}
           </span>
         </CommandItem>
@@ -496,11 +506,15 @@ export function CommandMenuDialog() {
             placeholder="Search components, categories, or actions..."
             value={query}
             onValueChange={setQuery}
-            className="rounded-2xl border-none text-base focus:ring-0"
+            data-type-role="lead"
+            className="rounded-2xl border-none focus:ring-0"
           />
           <div className="rounded-2xl bg-background p-2">
             <CommandList className="max-h-[55vh] scroll-py-2">
-              <CommandEmpty className="py-12 text-center text-sm text-muted-foreground">
+              <CommandEmpty
+                data-type-role="body-sm"
+                className="py-12 text-center text-muted-foreground"
+              >
                 <div className="flex flex-col items-center justify-center gap-2">
                   <HugeiconsIcon
                     icon={Search01Icon}
@@ -569,7 +583,10 @@ export function CommandMenuDialog() {
                         </span>
                       </div>
                       {item.shortcut && (
-                        <span className="ml-auto font-mono text-[10px] tracking-widest text-muted-foreground">
+                        <span
+                          data-type-role="mono-xs"
+                          className="ml-auto text-muted-foreground"
+                        >
                           {item.shortcut}
                         </span>
                       )}
@@ -581,11 +598,17 @@ export function CommandMenuDialog() {
           </div>
 
           {/* FLIPPED FOOTER LAYOUT */}
-          <div className="flex items-center justify-between rounded-2xl bg-muted px-4 py-3 text-xs text-muted-foreground backdrop-blur-xl">
+          <div
+            data-type-role="body-xs"
+            className="flex items-center justify-between rounded-2xl bg-muted px-4 py-3 text-muted-foreground surface-glass-xl"
+          >
             {/* LEFT SIDE: Clean ⌘K Indicator */}
             <div className="flex items-center">
-              <kbd className="inline-flex h-5 shrink-0 items-center gap-1 rounded border border-border bg-background px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
-                <span className="text-xs">⌘</span>K
+              <kbd
+                data-type-role="mono-xs"
+                className="inline-flex h-5 shrink-0 items-center gap-1 rounded border border-border bg-background px-1.5 font-medium text-muted-foreground"
+              >
+                <span data-type-role="body-xs">⌘</span>K
               </kbd>
             </div>
 

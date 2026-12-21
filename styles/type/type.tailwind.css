@@ -1,0 +1,9 @@
+/* Optional Tailwind v4 Adapter — Type Engine v1.9 */
+@theme inline {
+  --font-sans: var(--type-font-sans);
+  --font-mono: var(--type-font-mono);
+  --font-brand: var(--type-font-brand);
+  --font-caveat: var(--type-font-caveat);
+  --font-display: var(--type-font-display);
+  --font-heading: var(--type-font-heading);
+}

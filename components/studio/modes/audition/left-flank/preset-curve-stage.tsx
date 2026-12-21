@@ -4,7 +4,7 @@ import * as React from "react"
 import { PlayIcon, PauseIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { MiniGraph } from "@/components/ui/mini-graph"
-import { EaseCurve } from "@/core/schema"
+import { type EaseCurve } from "@/core/schema"
 import { solveBezierAtTime } from "@/core/math/bezier"
 import { solveSpringAtTime } from "@/core/math/spring-ode"
 import { computeCurveTelemetry } from "@/core/math/telemetry"
@@ -125,7 +125,7 @@ export function PresetCurveStage({ curve, className }: PresetCurveStageProps) {
       <div
         onClick={handleReplay}
         title="Click to replay curve impulse"
-        className="group/graph relative flex aspect-square w-full shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-[14px] bg-secondary p-3.5"
+        className="group/graph relative flex aspect-square w-full shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-secondary p-3.5"
       >
         <MiniGraph
           mode={curve.engine}
@@ -137,19 +137,20 @@ export function PresetCurveStage({ curve, className }: PresetCurveStageProps) {
       </div>
 
       {/* 2. Kinetic Audition Slab: Tactile 1D / 2D Response */}
-      <div className="flex flex-col gap-2 rounded-[12px] bg-secondary p-2.5">
+      <div className="flex flex-col gap-2 rounded-xl bg-secondary p-2.5">
         {/* Controls Header: Segmented Mode on Left, Play/Pause Squircle on Right */}
         <div className="flex items-center justify-between">
           {/* Mode Switcher: Slide vs Scale */}
-          <div className="flex rounded-[6px] border border-border bg-background p-0.5">
+          <div className="flex rounded-md bg-background p-0.5">
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation()
                 setReactionMode("slide")
               }}
+              data-type-role="control"
               className={cn(
-                "cursor-pointer rounded-[4px] px-2 py-0.5 font-sans text-[10px] font-medium transition-colors",
+                "cursor-pointer rounded-sm px-2 py-0.5 font-medium motion-instant",
                 reactionMode === "slide"
                   ? "bg-secondary text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -163,8 +164,9 @@ export function PresetCurveStage({ curve, className }: PresetCurveStageProps) {
                 e.stopPropagation()
                 setReactionMode("scale")
               }}
+              data-type-role="control"
               className={cn(
-                "cursor-pointer rounded-[4px] px-2 py-0.5 font-sans text-[10px] font-medium transition-colors",
+                "cursor-pointer rounded-sm px-2 py-0.5 font-medium motion-instant",
                 reactionMode === "scale"
                   ? "bg-secondary text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -184,7 +186,7 @@ export function PresetCurveStage({ curve, className }: PresetCurveStageProps) {
             title={
               isPlaying ? "Pause animation (Space)" : "Play animation (Space)"
             }
-            className="flex size-6 cursor-pointer items-center justify-center rounded-[5px] border border-border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground active:scale-95"
+            className="flex size-6 cursor-pointer items-center justify-center rounded-md bg-background text-muted-foreground motion-instant hover:bg-muted hover:text-foreground active:scale-95"
           >
             <HugeiconsIcon
               icon={isPlaying ? PauseIcon : PlayIcon}
@@ -204,7 +206,7 @@ export function PresetCurveStage({ curve, className }: PresetCurveStageProps) {
             ref={trackRef}
             onClick={handleReplay}
             title="Click to replay slide impulse"
-            className="relative flex h-10 w-full cursor-pointer items-center overflow-hidden rounded-[8px] border border-border bg-background px-2"
+            className="relative flex h-10 w-full cursor-pointer items-center overflow-hidden rounded-lg bg-background px-2"
           >
             {/* Center Guide Rail spanning the entire track */}
             <div className="absolute inset-x-2 top-1/2 h-[1px] -translate-y-1/2 bg-border" />
@@ -220,7 +222,7 @@ export function PresetCurveStage({ curve, className }: PresetCurveStageProps) {
               style={{
                 transform: `translateX(${travelPx}px)`,
               }}
-              className="relative z-10 flex size-5 shrink-0 items-center justify-center rounded-[5px] bg-foreground will-change-transform"
+              className="relative z-10 flex size-5 shrink-0 items-center justify-center rounded-md bg-foreground will-change-transform"
             >
               {/* Perfectly centered optical core pip */}
               <div className="size-1 rounded-full bg-background" />
@@ -230,17 +232,17 @@ export function PresetCurveStage({ curve, className }: PresetCurveStageProps) {
           <div
             onClick={handleReplay}
             title="Click to replay scale impulse"
-            className="relative flex h-10 w-full cursor-pointer items-center justify-center overflow-hidden rounded-[8px] border border-border bg-background"
+            className="relative flex h-10 w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-background"
           >
             {/* 100% Settle Ghost Target Outline */}
-            <div className="absolute size-5 rounded-[5px] border border-dashed border-border" />
+            <div className="absolute size-5 rounded-md border border-dashed border-border" />
 
             {/* Kinetic Squircle */}
             <div
               style={{
                 transform: `scale(${Math.max(0.08, easedValue)})`,
               }}
-              className="relative z-10 flex size-5 items-center justify-center rounded-[5px] bg-foreground will-change-transform"
+              className="relative z-10 flex size-5 items-center justify-center rounded-md bg-foreground will-change-transform"
             >
               <div className="size-1 rounded-full bg-background" />
             </div>

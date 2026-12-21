@@ -11,7 +11,7 @@
  * - Breather resting phase for looping animations (real-time loopDelayMs).
  */
 
-import { ChannelInterruptSnapshot } from "../math/evaluator"
+import { type ChannelInterruptSnapshot } from "../math/evaluator"
 
 /** Active playback lifecycle state. */
 export type PlaybackState = "idle" | "playing" | "resting" | "scrubbing"

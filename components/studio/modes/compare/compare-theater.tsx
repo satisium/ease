@@ -60,7 +60,7 @@ export function CompareTheater({ className }: CompareTheaterProps) {
 
     const tilesForDuel = visibleItems.map((item) => {
       const trackId = item.overrideTrackId ?? globalCompareTarget.trackId
-      const track = trackRegistry.get(trackId) ?? trackRegistry.list()[0]
+      const track = (trackRegistry.get(trackId) ?? trackRegistry.list()[0])!
       const channels = trackBindings[track.id] ?? track.channels
       const targetChannelId =
         item.overrideChannelId ?? globalCompareTarget.channelId
@@ -97,22 +97,26 @@ export function CompareTheater({ className }: CompareTheaterProps) {
   return (
     <div
       className={cn(
-        "flex min-h-0 flex-1 flex-col gap-2 rounded-[20px] bg-background p-2 select-none",
+        "flex min-h-0 flex-1 flex-col gap-2 select-none",
         className
       )}
     >
       {/* Dynamic Tile Grid */}
       <div className="min-h-0 flex-1 overflow-x-auto overflow-y-hidden">
         {visibleItems.length === 0 ? (
-          <div className="flex h-full min-h-0 flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
-            <p className="font-heading text-sm font-medium text-foreground">
+          <div className="flex h-full min-h-0 flex-1 flex-col items-center justify-center gap-3 rounded-2xl bg-background p-6 text-center">
+            <p
+              data-type-role="title-sm"
+              className="font-medium text-foreground"
+            >
               No curves visible — stage or toggle curves in Compare Queue
             </p>
             <button
               type="button"
               onClick={stageActiveCurveToCompare}
               aria-label="Queue active curve to compare"
-              className="inline-flex h-8 cursor-pointer items-center justify-center rounded-[8px] bg-foreground px-3 font-heading text-xs font-medium text-background transition-opacity hover:opacity-90 active:scale-95"
+              data-type-role="panel-title"
+              className="inline-flex h-8 cursor-pointer items-center justify-center rounded-lg bg-foreground px-3 font-medium text-background motion-instant hover:opacity-90 active:scale-95"
             >
               + Queue Current
             </button>

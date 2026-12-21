@@ -9,7 +9,7 @@
  * - Exact quadratic analytical extrema detection for SVG viewbox auto-zooming.
  */
 
-import { BezierParams } from "../schema"
+import { type BezierParams } from "../schema"
 
 /** Maximum allowed normalized velocity to guard against vertical tangent division by zero. */
 export const MAX_VELOCITY = 20

@@ -3,20 +3,17 @@ import { render, screen, fireEvent, act } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import {
+  motionCurves,
+  motionTransitions,
   SATISIUM_EASE_DECEL,
-  SATISIUM_EASE_QUINT,
   SATISIUM_EASE_ACCEL,
   SATISIUM_IOS_SHEET_EASE,
   SATISIUM_SPRING_PILL,
-  SATISIUM_CASSETTE_TRANSITION,
   SATISIUM_POPOVER_VARIANTS,
   SATISIUM_CARD_POP_VARIANTS,
-  SATISIUM_MODAL_TRANSITION,
-  SATISIUM_STAGE_MORPH_TRANSITION,
   SATISIUM_FLANK_SLIDE_TRANSITION,
   SATISIUM_LEFT_COLLAPSE_TRANSITION,
   SATISIUM_STAGE_SLIDE_TRANSITION,
-  SATISIUM_PRESS_CLASS,
 } from "@/lib/motion"
 import { EaseStoreProvider, useEaseStoreApi } from "@/hooks/use-ease-store"
 import { StudioShell } from "@/components/studio/studio-shell"
@@ -39,13 +36,13 @@ describe("App Motion Grammar — Step M-1: lib/motion.ts & Shell Slab Standardiz
     expect(SATISIUM_EASE_DECEL).toHaveLength(4)
     expect(SATISIUM_EASE_DECEL).toEqual([0.16, 1, 0.3, 1])
 
-    // SATISIUM_EASE_QUINT: Quint Out [0.22, 1, 0.36, 1]
-    expect(SATISIUM_EASE_QUINT).toHaveLength(4)
-    expect(SATISIUM_EASE_QUINT).toEqual([0.22, 1, 0.36, 1])
+    // motionCurves.cinematic: Cinematic Out [0.65, 0, 0.076, 1]
+    expect(motionCurves.cinematic).toHaveLength(4)
+    expect(motionCurves.cinematic).toEqual([0.65, 0, 0.076, 1])
 
-    // SATISIUM_EASE_ACCEL: Fast Exit [0.4, 0, 1, 1]
+    // SATISIUM_EASE_ACCEL shares motionCurves.out in Motion Engine v1.7
     expect(SATISIUM_EASE_ACCEL).toHaveLength(4)
-    expect(SATISIUM_EASE_ACCEL).toEqual([0.4, 0, 1, 1])
+    expect(SATISIUM_EASE_ACCEL).toEqual([0.16, 1, 0.3, 1])
   })
 
   it("exports SATISIUM_SPRING_PILL with critically damped zero-bounce physics (zeta >= 0.9)", () => {
@@ -66,14 +63,11 @@ describe("App Motion Grammar — Step M-1: lib/motion.ts & Shell Slab Standardiz
   })
 
   it("exports shell transitions with fast durations (<= 350ms)", () => {
-    // SATISIUM_CASSETTE_TRANSITION: 340ms duration
-    expect(SATISIUM_CASSETTE_TRANSITION.duration).toBeLessThanOrEqual(0.35)
-    expect(SATISIUM_CASSETTE_TRANSITION.duration * 1000).toBeLessThanOrEqual(
-      350
-    )
-    expect(SATISIUM_CASSETTE_TRANSITION.ease).toEqual(SATISIUM_EASE_DECEL)
+    // motionTransitions.instant: <= 350ms
+    expect(motionTransitions.instant.enter.duration).toBeLessThanOrEqual(0.35)
+    expect(motionTransitions.instant.enter.ease).toEqual(motionCurves.out)
 
-    // SATISIUM_POPOVER_VARIANTS: animate 150ms, exit 110ms
+    // SATISIUM_POPOVER_VARIANTS: backed by motionTransitions.micro
     expect(
       SATISIUM_POPOVER_VARIANTS.animate.transition.duration * 1000
     ).toBeLessThanOrEqual(350)
@@ -81,18 +75,13 @@ describe("App Motion Grammar — Step M-1: lib/motion.ts & Shell Slab Standardiz
       SATISIUM_POPOVER_VARIANTS.exit.transition.duration * 1000
     ).toBeLessThanOrEqual(350)
 
-    // SATISIUM_MODAL_TRANSITION: enter 220ms, exit 140ms
-    expect(SATISIUM_MODAL_TRANSITION.enter.duration * 1000).toBeLessThanOrEqual(
+    // motionTransitions.micro: enter & exit <= 350ms
+    expect(motionTransitions.micro.enter.duration * 1000).toBeLessThanOrEqual(
       350
     )
-    expect(SATISIUM_MODAL_TRANSITION.exit.duration * 1000).toBeLessThanOrEqual(
+    expect(motionTransitions.micro.exit.duration * 1000).toBeLessThanOrEqual(
       350
     )
-  })
-
-  it("exports SATISIUM_PRESS_CLASS with subtle active scale", () => {
-    expect(SATISIUM_PRESS_CLASS).toContain("active:scale-[0.97]")
-    expect(SATISIUM_PRESS_CLASS).toContain("transition-transform")
   })
 
   it("renders StudioShell wrapped inside MotionConfig with zero errors", () => {
@@ -251,8 +240,10 @@ describe("App Motion Grammar — Step M-1: lib/motion.ts & Shell Slab Standardiz
     expect(SATISIUM_CARD_POP_VARIANTS.animate.opacity).toBe(1)
     expect(SATISIUM_CARD_POP_VARIANTS.exit.scale).toBe(0.88)
     expect(SATISIUM_CARD_POP_VARIANTS.exit.opacity).toBe(0)
-    expect(SATISIUM_CARD_POP_VARIANTS.animate.transition.duration).toBe(0.2)
-    expect(SATISIUM_CARD_POP_VARIANTS.exit.transition.duration).toBe(0.14)
+    expect(SATISIUM_CARD_POP_VARIANTS.animate.transition.duration).toBe(0.18)
+    expect(
+      SATISIUM_CARD_POP_VARIANTS.exit.transition.duration
+    ).toBeLessThanOrEqual(0.18)
   })
 
   it("handles Left Flank iOS parallax depth push, card pop reflow, and filter cross-blur cleanly", () => {
@@ -274,11 +265,11 @@ describe("App Motion Grammar — Step M-1: lib/motion.ts & Shell Slab Standardiz
     expect(screen.getByLabelText("Preset Catalog")).toBeDefined()
 
     // Switch between Bezier and Spring (testing filter cross-blur)
-    const springBtn = screen.getByText(/Spring \(26\)/i)
+    const springBtn = screen.getByText("Spring")
     fireEvent.click(springBtn)
     expect(storeApi!.getState().activeLibraryTab).toBe("spring")
 
-    const bezierBtn = screen.getByText(/Bezier \(35\)/i)
+    const bezierBtn = screen.getByText("Bezier")
     fireEvent.click(bezierBtn)
     expect(storeApi!.getState().activeLibraryTab).toBe("bezier")
 
@@ -343,7 +334,7 @@ describe("App Motion Grammar — Step M-1: lib/motion.ts & Shell Slab Standardiz
 
       // Initial empty state
       expect(screen.getByText("Queue is empty")).toBeDefined()
-      expect(screen.getByText("0 Staged")).toBeDefined()
+      expect(screen.getByText("0")).toBeDefined()
 
       // Stage current active curve
       const stageBtn = screen.getByLabelText(
@@ -352,8 +343,8 @@ describe("App Motion Grammar — Step M-1: lib/motion.ts & Shell Slab Standardiz
       fireEvent.click(stageBtn)
 
       // Queue now has 1 curve
-      expect(screen.getByText("1 Staged")).toBeDefined()
-      expect(screen.getByText("Queued (C)")).toBeDefined()
+      expect(screen.getByText("1")).toBeDefined()
+      expect(screen.getByText("Queued")).toBeDefined()
 
       // Add a second curve to the queue
       act(() => {
@@ -369,7 +360,7 @@ describe("App Motion Grammar — Step M-1: lib/motion.ts & Shell Slab Standardiz
         }))
       })
 
-      expect(screen.getByText("2 Staged")).toBeDefined()
+      expect(screen.getByText("2")).toBeDefined()
       expect(screen.getByText(CANONICAL_BEZIER_PRESETS[1]!.name)).toBeDefined()
 
       // Toggle visibility of the second item
@@ -388,13 +379,13 @@ describe("App Motion Grammar — Step M-1: lib/motion.ts & Shell Slab Standardiz
         `Remove ${CANONICAL_BEZIER_PRESETS[1]!.name} from queue`
       )
       fireEvent.click(removeBtn)
-      expect(screen.getByText("1 Staged")).toBeDefined()
+      expect(screen.getByText("1")).toBeDefined()
 
       // Clear all
       const clearAllBtn = screen.getByLabelText("Clear all queued curves")
       fireEvent.click(clearAllBtn)
       expect(screen.getByText("Queue is empty")).toBeDefined()
-      expect(screen.getByText("0 Staged")).toBeDefined()
+      expect(screen.getByText("0")).toBeDefined()
     })
 
     it("morphs copy buttons in ExportDialog with liquid feedback states", async () => {
@@ -543,7 +534,7 @@ describe("App Motion Grammar — Step M-1: lib/motion.ts & Shell Slab Standardiz
       )
 
       // 1. CatalogLevel0: Engine & Filter Switcher
-      const springEngineBtn = screen.getByText(/Spring \(26\)/i)
+      const springEngineBtn = screen.getAllByText("Spring")[0]!
       fireEvent.click(springEngineBtn)
       expect(storeApi!.getState().activeLibraryTab).toBe("spring")
 
@@ -605,10 +596,11 @@ describe("App Motion Grammar — Step M-1: lib/motion.ts & Shell Slab Standardiz
   })
 
   describe("App Motion Grammar — Pass 4: Zones 1 & 7 Optical Stage Morphs & SVG Studio Polish", () => {
-    it("exports SATISIUM_STAGE_MORPH_TRANSITION with 260ms duration and Quint Out easing", () => {
-      expect(SATISIUM_STAGE_MORPH_TRANSITION.duration).toBe(0.26)
-      expect(SATISIUM_STAGE_MORPH_TRANSITION.duration * 1000).toBe(260)
-      expect(SATISIUM_STAGE_MORPH_TRANSITION.ease).toEqual(SATISIUM_EASE_QUINT)
+    it("exports SATISIUM_STAGE_SLIDE_TRANSITION with iOS sheet easing", () => {
+      expect(SATISIUM_STAGE_SLIDE_TRANSITION.duration).toBe(0.46)
+      expect(SATISIUM_STAGE_SLIDE_TRANSITION.ease).toEqual(
+        SATISIUM_IOS_SHEET_EASE
+      )
     })
 
     it("toggles Import drawer and Velocity curve overlay cleanly in CurveEditorCanvas", () => {
@@ -753,20 +745,20 @@ describe("App Motion Grammar — Step M-1: lib/motion.ts & Shell Slab Standardiz
         </EaseStoreProvider>
       )
 
-      expect(screen.getByText(/Bezier \(35\)/i)).toBeDefined()
-      expect(screen.getByText(/Spring \(26\)/i)).toBeDefined()
+      expect(screen.getByText("Bezier")).toBeDefined()
+      expect(screen.getByText("Spring")).toBeDefined()
 
       // Switch to Spring
-      const springBtn = screen.getByText(/Spring \(26\)/i)
+      const springBtn = screen.getByText("Spring")
       fireEvent.click(springBtn)
 
-      expect(screen.getByText("Snappy Spring")).toBeDefined()
+      expect(screen.getByText("Snappy")).toBeDefined()
 
       // Switch back to Bezier
-      const bezierBtn = screen.getByText(/Bezier \(35\)/i)
+      const bezierBtn = screen.getByText("Bezier")
       fireEvent.click(bezierBtn)
 
-      expect(screen.getByText("Ease Out Quart")).toBeDefined()
+      expect(screen.getByText("Quart Out")).toBeDefined()
     })
 
     it("slides ExportDialog code blocks horizontally and rolls copy buttons vertically at opacity 1", async () => {
@@ -787,11 +779,9 @@ describe("App Motion Grammar — Step M-1: lib/motion.ts & Shell Slab Standardiz
         storeApi!.getState().setExportOpen(true)
       })
 
-      // Viewport has overflow-hidden and rounded-[14px]
+      // Viewport has overflow-hidden and rounded-xl
       const dialog = screen.getByRole("dialog")
-      const codeViewport = dialog.querySelector(
-        ".overflow-hidden.rounded-\\[14px\\]"
-      )
+      const codeViewport = dialog.querySelector(".overflow-hidden.rounded-xl")
       expect(codeViewport).not.toBeNull()
 
       // Switch frameworks: CSS -> Tailwind -> Motion -> GSAP

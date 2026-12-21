@@ -53,40 +53,43 @@ export interface NormalizedTick {
 
 const SIZE_CONFIGS = {
   sm: {
-    container: "h-8 rounded-[8px] text-[11px]",
-    fillRadius: "rounded-[8px]",
+    typeRole: "eyebrow" as const,
+    container: "h-8 rounded-md",
+    fillRadius: "rounded-md",
     handle: "h-4 w-1 rounded-full",
     handleActive: "h-4.5 w-1.5",
     handleOffset: "right-1.5",
     minPillWidth: 16,
     naturalLeft: 12,
     naturalRight: 12,
-    inputWidth: "w-12 h-5 text-[11px]",
-    chipSize: "h-8 w-14 rounded-[8px] text-[11px]",
+    inputWidth: "w-12 h-5",
+    chipSize: "h-8 w-14 rounded-md",
   },
   default: {
-    container: "h-11 rounded-[12px] text-xs",
-    fillRadius: "rounded-[12px]",
+    typeRole: "body-xs" as const,
+    container: "h-11 rounded-xl",
+    fillRadius: "rounded-xl",
     handle: "h-5 w-1.5 rounded-full",
     handleActive: "h-6 w-2",
     handleOffset: "right-2",
     minPillWidth: 20,
     naturalLeft: 16,
     naturalRight: 16,
-    inputWidth: "w-16 h-6 text-xs",
-    chipSize: "h-11 w-16 rounded-[12px] text-xs",
+    inputWidth: "w-16 h-6",
+    chipSize: "h-11 w-16 rounded-xl",
   },
   lg: {
-    container: "h-14 rounded-[16px] text-sm",
-    fillRadius: "rounded-[16px]",
+    typeRole: "body-sm" as const,
+    container: "h-14 rounded-2xl",
+    fillRadius: "rounded-2xl",
     handle: "h-6.5 w-2 rounded-full",
     handleActive: "h-7.5 w-2.5",
     handleOffset: "right-2.5",
     minPillWidth: 26,
     naturalLeft: 20,
     naturalRight: 20,
-    inputWidth: "w-20 h-7 text-sm",
-    chipSize: "h-14 w-20 rounded-[16px] text-sm",
+    inputWidth: "w-20 h-7",
+    chipSize: "h-14 w-20 rounded-2xl",
   },
 }
 
@@ -167,7 +170,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
     const precision = React.useMemo(() => {
       if (decimals !== undefined) return decimals
       const stepStr = safeStep.toString()
-      return stepStr.includes(".") ? stepStr.split(".")[1].length : 0
+      return stepStr.includes(".") ? (stepStr.split(".")[1]?.length ?? 0) : 0
     }, [decimals, safeStep])
 
     const clamp = React.useCallback(
@@ -366,7 +369,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
             }
           }
         } else if (snap === "hard" && normalizedTicks.length > 0) {
-          let closest = normalizedTicks[0]
+          let closest = normalizedTicks[0]!
           let minDiff = Math.abs(rawRatio - closest.ratio)
           for (const tick of normalizedTicks) {
             const diff = Math.abs(rawRatio - tick.ratio)
@@ -451,7 +454,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
             normalizedTicks.length - 1,
             (currentIndex === -1 ? 0 : currentIndex) + 1
           )
-          updateValue(normalizedTicks[nextIndex].value)
+          updateValue(normalizedTicks[nextIndex]!.value)
           e.preventDefault()
           return
         }
@@ -460,7 +463,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
             0,
             (currentIndex === -1 ? 0 : currentIndex) - 1
           )
-          updateValue(normalizedTicks[prevIndex].value)
+          updateValue(normalizedTicks[prevIndex]!.value)
           e.preventDefault()
           return
         }
@@ -539,7 +542,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
       const isSnapped = activeSnappedTick?.value === tick.value
 
       const pipClass = cn(
-        "pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 transition-all duration-150",
+        "pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 motion-micro",
         isInverted
           ? isSnapped
             ? "scale-125 bg-background opacity-100 ring-2 ring-border"
@@ -617,7 +620,10 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
 
         {/* TOP LABEL (Rendered for layout="header" or layout="chip") */}
         {(isHeaderLayout || (isChipLayout && label)) && (
-          <div className="mb-1.5 flex items-center justify-between px-0.5 text-xs">
+          <div
+            data-type-role="body-xs"
+            className="mb-1.5 flex items-center justify-between px-0.5"
+          >
             <span className="font-medium text-muted-foreground">{label}</span>
             {isHeaderLayout && (
               <span className="font-semibold text-foreground tabular-nums">
@@ -650,8 +656,9 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
               onPointerCancel={handlePointerUp}
               onKeyDown={handleKeyDown}
               onWheel={handleWheel}
+              data-type-role={sizeConfig.typeRole}
               className={cn(
-                "group [container-type:inline-size] relative flex w-full touch-none items-center overflow-hidden bg-muted subpixel-antialiased transition-colors",
+                "group [container-type:inline-size] relative flex w-full touch-none items-center overflow-hidden bg-muted subpixel-antialiased motion-instant",
                 sizeConfig.container,
                 "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none",
                 isDragging && "cursor-ew-resize",
@@ -668,7 +675,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
                 {/* Left Label (inline layout only) */}
                 {isInlineLayout && label && (
                   <div
-                    className="absolute top-1/2 flex -translate-y-1/2 items-center gap-2 font-medium tracking-tight text-muted-foreground transition-all group-hover:text-foreground"
+                    className="absolute top-1/2 flex -translate-y-1/2 items-center gap-2 font-medium text-muted-foreground motion-micro group-hover:text-foreground"
                     style={{
                       left: `${leftLabelOffset}px`,
                       opacity: isLeftEnclosed ? 0 : 1,
@@ -685,7 +692,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
                 {/* Traveling Layout (Label Repelled to Right) */}
                 {isTravelingLayout && label && (
                   <div
-                    className="absolute top-1/2 -translate-y-1/2 font-medium tracking-tight text-muted-foreground transition-all duration-200 group-hover:text-foreground"
+                    className="absolute top-1/2 -translate-y-1/2 font-medium text-muted-foreground motion-micro group-hover:text-foreground"
                     style={{
                       right: `${sizeConfig.naturalRight}px`,
                       opacity: isTravelingLabelOnLeft ? 0 : 1,
@@ -702,7 +709,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
                 {isInlineLayout && showValue && (
                   <span
                     className={cn(
-                      "absolute top-1/2 right-4 -translate-y-1/2 font-semibold text-foreground tabular-nums transition-opacity duration-150",
+                      "absolute top-1/2 right-4 -translate-y-1/2 font-semibold text-foreground tabular-nums motion-instant motion-micro",
                       isRightEvacuated ? "opacity-0" : "opacity-100"
                     )}
                   >
@@ -717,9 +724,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
                 data-testid="satis-slider-fill"
                 className={cn(
                   "pointer-events-none absolute inset-y-0 left-0 overflow-hidden",
-                  fillVariant === "subdued"
-                    ? "bg-border"
-                    : "bg-foreground shadow-[4px_0_14px_color-mix(in_oklab,var(--foreground)_18%,transparent)] dark:shadow-[4px_0_18px_color-mix(in_oklab,var(--foreground)_25%,transparent)]",
+                  fillVariant === "subdued" ? "bg-border" : "bg-foreground",
                   sizeConfig.fillRadius
                 )}
                 style={{
@@ -747,7 +752,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
                   {/* Inverted Left Label (inline layout only) */}
                   {isInlineLayout && label && (
                     <div
-                      className="absolute top-1/2 flex -translate-y-1/2 items-center gap-2 font-medium tracking-tight text-background"
+                      className="absolute top-1/2 flex -translate-y-1/2 items-center gap-2 font-medium text-background"
                       style={{
                         left: `${sizeConfig.naturalLeft}px`,
                         opacity: isLeftEnclosed ? 1 : 0,
@@ -764,7 +769,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
                   {/* Inverted Traveling Label */}
                   {isTravelingLayout && label && (
                     <div
-                      className="absolute top-1/2 -translate-y-1/2 font-medium tracking-tight text-background transition-all duration-200"
+                      className="absolute top-1/2 -translate-y-1/2 font-medium text-background motion-micro"
                       style={{
                         left: `${sizeConfig.naturalLeft}px`,
                         opacity: isTravelingLabelOnLeft ? 1 : 0,
@@ -788,8 +793,9 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
                   {/* Evacuated Value at >= 78% (inline layout only) */}
                   {isInlineLayout && showValue && isRightEvacuated && (
                     <span
+                      data-type-role="control"
                       className={cn(
-                        "animate-in pr-1 text-xs font-semibold tabular-nums duration-100 zoom-in-95 fade-in",
+                        "pr-1 font-semibold tabular-nums motion-micro",
                         fillVariant === "subdued"
                           ? "text-foreground"
                           : "text-background"
@@ -802,8 +808,9 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
                   {/* Traveling Value inside fill */}
                   {isTravelingLayout && !isTravelingValueOnRight && (
                     <span
+                      data-type-role="control"
                       className={cn(
-                        "animate-in pr-1 text-[11px] font-semibold tabular-nums duration-100 fade-in",
+                        "pr-1 font-semibold tabular-nums motion-micro",
                         fillVariant === "subdued"
                           ? "text-foreground"
                           : "text-background"
@@ -815,9 +822,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
 
                   <div
                     className={cn(
-                      disableTransition
-                        ? "transition-none"
-                        : "transition-all duration-150",
+                      disableTransition ? "transition-none" : "motion-micro",
                       sizeConfig.handle,
                       fillVariant === "subdued"
                         ? "bg-foreground"
@@ -833,7 +838,8 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
               {/* Traveling Value Right of Handle (<= 18%) */}
               {isTravelingLayout && isTravelingValueOnRight && (
                 <div
-                  className="pointer-events-none absolute top-1/2 z-10 -translate-y-1/2 pl-1.5 text-[11px] font-semibold text-foreground tabular-nums transition-all duration-75"
+                  data-type-role="control"
+                  className="pointer-events-none absolute top-1/2 z-10 -translate-y-1/2 pl-1.5 font-semibold text-foreground tabular-nums motion-micro"
                   style={{
                     left: `${handleX}px`,
                   }}
@@ -869,9 +875,10 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
                           e.stopPropagation()
                         }}
                         className={cn(
-                          "rounded-md bg-background px-1.5 text-right font-semibold text-foreground shadow-sm ring-2 ring-ring focus:outline-none",
+                          "rounded-md bg-background px-1.5 text-right font-semibold text-foreground ring-2 ring-ring focus:outline-none",
                           sizeConfig.inputWidth
                         )}
+                        data-type-role={sizeConfig.typeRole}
                       />
                     </div>
                   ) : (
@@ -917,8 +924,9 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
                     <span
                       key={t.value}
                       onClick={() => updateValue(t.value)}
+                      data-type-role="control"
                       className={cn(
-                        "absolute cursor-pointer text-[10px] font-medium tabular-nums transition-colors select-none",
+                        "absolute cursor-pointer font-medium tabular-nums motion-instant select-none",
                         isSnapped
                           ? "font-semibold text-foreground"
                           : "text-muted-foreground hover:text-foreground"
@@ -939,8 +947,9 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
           {/* DEDICATED VALUE CHIP (Used in layout="chip" from your sketch) */}
           {isChipLayout && (
             <div
+              data-type-role={sizeConfig.typeRole}
               className={cn(
-                "flex shrink-0 items-center justify-center bg-muted font-semibold text-foreground tabular-nums transition-colors hover:bg-accent",
+                "flex shrink-0 items-center justify-center bg-muted font-semibold text-foreground tabular-nums motion-instant hover:bg-accent",
                 sizeConfig.chipSize
               )}
             >
@@ -948,6 +957,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
                 <input
                   ref={inputRef}
                   type="text"
+                  data-type-role={sizeConfig.typeRole}
                   aria-label={
                     typeof label === "string" ? `Edit ${label}` : "Edit value"
                   }

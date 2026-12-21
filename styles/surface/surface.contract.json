@@ -1,0 +1,65 @@
+{
+  "borders": {
+    "default": "none",
+    "severity": "warning",
+    "width": "1px"
+  },
+  "contractVersion": 1,
+  "cornerShape": "superellipse(1.35)",
+  "elevation": {
+    "custom": ["fold"],
+    "darkMode": "none",
+    "mode": "drop",
+    "scaleSteps": ["2xl", "lg", "md", "sm", "xl", "xs"],
+    "zeroDefaultShadows": true
+  },
+  "glass": {
+    "blurSteps": ["lg", "md", "sm", "xl", "xs"],
+    "edgeFadeVariants": ["default", "muted"]
+  },
+  "ignorePaths": [
+    "**/emails/**",
+    "**/opengraph-image.*",
+    "**/*.test.*",
+    "**/*.spec.*",
+    "design-system/**",
+    "styles/surface/**",
+    "src/styles/surface/**",
+    "styles/surface.css",
+    "src/styles/surface.css"
+  ],
+  "layers": {
+    "base": 0,
+    "modal": 60,
+    "overlay": 40,
+    "popover": 50,
+    "raised": 10,
+    "skip": 100,
+    "sticky": 20,
+    "toast": 70,
+    "tooltip": 80
+  },
+  "radius": "0.625rem",
+  "radiusSteps": ["2xl", "3xl", "lg", "md", "sm", "xl"],
+  "roles": ["dialog", "popover", "sheet", "tooltip"],
+  "scopes": {
+    "app": {
+      "paths": ["app/app/**", "components/studio/**", "components/app/**"]
+    },
+    "docs": {
+      "paths": [
+        "app/(legal)/**",
+        "components/docs/**",
+        "components/mdx/**",
+        "components/mdx-components.tsx"
+      ]
+    },
+    "landing": {
+      "paths": ["app/page.tsx", "components/home/**"]
+    }
+  },
+  "scrollbarEnabled": true,
+  "socket": "surface",
+  "specVersion": "2.0",
+  "tailwindV4Enabled": true
+}

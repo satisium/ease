@@ -9,7 +9,7 @@
  *   currently visible, maintaining the ideal 2-4 tile grid while preserving extra contenders.
  */
 
-import { CompareItem, EaseCurve } from "../schema"
+import { type CompareItem, type EaseCurve } from "../schema"
 import { cloneCurve } from "./curve-tree-reducers"
 
 /** Global comparison target track & channel across contender tiles. */

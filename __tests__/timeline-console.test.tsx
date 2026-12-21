@@ -364,14 +364,12 @@ describe("TimelineConsole & 120fps SatisSlider (Step B-1)", () => {
     const elapsedSpan = container.querySelector(".w-\\[46px\\]")
     expect(elapsedSpan).toBeDefined()
     expect(elapsedSpan?.className).toContain("tabular-nums")
-    expect(elapsedSpan?.className).toContain("font-sans")
     expect(elapsedSpan?.className).not.toContain("font-mono")
 
     // Total duration button has w-[48px] and tabular-nums
     const durationBtn = container.querySelector(".w-\\[48px\\]")
     expect(durationBtn).toBeDefined()
     expect(durationBtn?.className).toContain("tabular-nums")
-    expect(durationBtn?.className).toContain("font-sans")
     expect(durationBtn?.className).not.toContain("font-mono")
 
     // Entire console contains 0 font-mono classes

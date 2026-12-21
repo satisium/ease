@@ -14,9 +14,9 @@ export function ConsentBanner() {
 
   return (
     // Added animate-in classes so it enters gracefully for first-time users
-    <div className="fixed right-0 bottom-0 left-0 z-50 animate-in border-t bg-background duration-500 ease-out fade-in slide-in-from-bottom-8">
+    <div className="fixed right-0 bottom-0 left-0 z-50 border-t bg-background motion-spring-smooth">
       <div className="container mx-auto flex flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-16">
-        <p className="text-sm text-muted-foreground">
+        <p data-type-role="body-sm" className="text-muted-foreground">
           We use analytics to understand how our components are used and to
           improve ease. No personal data is sold or shared. Review our{" "}
           <Link

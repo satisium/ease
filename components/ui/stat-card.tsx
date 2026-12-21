@@ -23,26 +23,24 @@ export function StatCard({
 
   return (
     <div
-      className={cn(
-        "flex flex-col gap-3 rounded-3xl border border-border bg-card p-6",
-        className
-      )}
+      className={cn("flex flex-col gap-3 rounded-2xl bg-muted p-6", className)}
     >
       <div className="flex items-center justify-between gap-3">
-        <span className="text-caption font-medium tracking-wide text-muted-foreground uppercase">
+        <span data-type-role="eyebrow" className="text-muted-foreground">
           {label}
         </span>
         {icon}
       </div>
 
       <div className="flex items-end gap-2">
-        <span className="font-heading text-h3 font-bold text-foreground">
+        <span data-type-role="title-md" className="text-foreground">
           {value}
         </span>
         {trend ? (
           <span
+            data-type-role="caption"
             className={cn(
-              "pb-1 text-caption font-medium",
+              "pb-1 font-medium",
               isUp ? "text-primary" : "text-destructive"
             )}
           >
@@ -53,7 +51,9 @@ export function StatCard({
       </div>
 
       {hint ? (
-        <span className="text-caption text-muted-foreground">{hint}</span>
+        <span data-type-role="caption" className="text-muted-foreground">
+          {hint}
+        </span>
       ) : null}
     </div>
   )

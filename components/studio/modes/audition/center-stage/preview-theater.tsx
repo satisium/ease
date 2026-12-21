@@ -86,13 +86,13 @@ export function PreviewTheater() {
   }, [isDragging, viewport])
 
   return (
-    <TooltipProvider delayDuration={150}>
+    <TooltipProvider delay={150}>
       <section
         aria-label="Component Preview Theater"
-        className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-[20px] bg-background p-2 transition-colors select-none"
+        className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-background motion-instant select-none"
       >
         {/* Stage Container */}
-        <div className="relative flex h-full w-full overflow-hidden rounded-[16px]">
+        <div className="relative flex h-full w-full overflow-hidden rounded-2xl">
           {/* Workbench Cutting-Mat Substrate */}
           <PreviewBackground />
 
@@ -100,7 +100,7 @@ export function PreviewTheater() {
           <div
             role="tablist"
             aria-label="Preview viewport modes"
-            className="absolute top-3 right-3 z-30 flex items-center rounded-[10px] bg-background p-0.5 select-none"
+            className="absolute top-3 right-3 z-30 flex items-center rounded-xl bg-background p-0.5 select-none"
           >
             {[
               { mode: "desktop" as const, icon: LaptopIcon, label: "Desktop" },
@@ -114,27 +114,33 @@ export function PreviewTheater() {
               const isActive = viewport === item.mode
               return (
                 <Tooltip key={item.mode}>
-                  <TooltipTrigger asChild>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      aria-label={`${item.label} viewport`}
-                      onClick={() => {
-                        setCustomDrag(null)
-                        setViewport(item.mode)
-                      }}
-                      className={cn(
-                        "relative flex size-7 cursor-pointer items-center justify-center rounded-[8px] transition-colors outline-none",
-                        isActive
-                          ? "bg-muted font-medium text-foreground"
-                          : "text-muted-foreground hover:text-foreground"
-                      )}
-                    >
-                      <HugeiconsIcon icon={item.icon} className="size-3.5" />
-                    </button>
+                  <TooltipTrigger
+                    render={
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-label={`${item.label} viewport`}
+                        onClick={() => {
+                          setCustomDrag(null)
+                          setViewport(item.mode)
+                        }}
+                        className={cn(
+                          "relative flex size-7 cursor-pointer items-center justify-center rounded-lg motion-instant outline-none",
+                          isActive
+                            ? "bg-muted font-medium text-foreground"
+                            : "text-muted-foreground hover:text-foreground"
+                        )}
+                      />
+                    }
+                  >
+                    <HugeiconsIcon icon={item.icon} className="size-3.5" />
                   </TooltipTrigger>
-                  <TooltipContent side="bottom" className="text-xs">
+                  <TooltipContent
+                    side="bottom"
+                    data-type-role="body-xs"
+                    className=""
+                  >
                     <span>{item.label} View</span>
                   </TooltipContent>
                 </Tooltip>
@@ -169,7 +175,7 @@ export function PreviewTheater() {
               >
                 <div
                   className={cn(
-                    "flex h-[40%] w-1.5 items-center justify-center rounded-full transition-colors",
+                    "flex h-[40%] w-1.5 items-center justify-center rounded-sm motion-instant",
                     isDragging
                       ? "bg-foreground"
                       : "bg-border group-hover:bg-foreground"
@@ -177,7 +183,7 @@ export function PreviewTheater() {
                 >
                   <HugeiconsIcon
                     icon={ChevronDoubleCloseIcon}
-                    className="size-3.5 text-background opacity-0 transition-opacity group-hover:opacity-100"
+                    className="size-3.5 text-background opacity-0 motion-instant group-hover:opacity-100"
                   />
                 </div>
               </div>
@@ -185,40 +191,45 @@ export function PreviewTheater() {
           </div>
 
           {/* Centered Floating Kinetic Dock */}
-          <div className="absolute bottom-3 left-1/2 z-50 max-w-[calc(100%-112px)] -translate-x-1/2">
+          <div className="absolute bottom-3 left-1/2 z-50 max-w-[calc(100%-96px)] -translate-x-1/2">
             <AuditionToolbar />
           </div>
 
           {/* Bottom-Right Master Timeline Toggle Squircle */}
           <div className="absolute right-3 bottom-3 z-30">
             <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  onClick={toggleTimeline}
-                  aria-label={
-                    isTimelineOpen
-                      ? "Hide Timeline Scrubber"
-                      : "Reveal Timeline Scrubber"
-                  }
-                  className={cn(
-                    "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[10px] transition-colors outline-none",
-                    isTimelineOpen
-                      ? "bg-foreground text-background"
-                      : "bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
-                  )}
-                >
-                  <HugeiconsIcon
-                    icon={SlidersHorizontalIcon}
-                    className="size-4"
+              <TooltipTrigger
+                render={
+                  <button
+                    type="button"
+                    onClick={toggleTimeline}
+                    aria-label={
+                      isTimelineOpen
+                        ? "Hide Timeline Scrubber"
+                        : "Reveal Timeline Scrubber"
+                    }
+                    className={cn(
+                      "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-xl motion-instant outline-none",
+                      isTimelineOpen
+                        ? "bg-secondary text-foreground hover:bg-accent"
+                        : "bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
+                    )}
                   />
-                </button>
+                }
+              >
+                <HugeiconsIcon
+                  icon={SlidersHorizontalIcon}
+                  className="size-4"
+                />
               </TooltipTrigger>
               <TooltipContent side="top" className="flex items-center gap-2">
                 <span>
                   {isTimelineOpen ? "Hide Timeline" : "Reveal Timeline"}
                 </span>
-                <kbd className="rounded bg-muted px-1 py-0.5 font-sans text-[10px] text-muted-foreground">
+                <kbd
+                  data-type-role="body-xs"
+                  className="rounded bg-muted px-1 py-0.5 text-muted-foreground"
+                >
                   T
                 </kbd>
               </TooltipContent>

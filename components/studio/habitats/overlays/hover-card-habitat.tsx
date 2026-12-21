@@ -55,8 +55,8 @@ export function HoverCardHabitat({
   }, [isOpen, close])
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[11px] bg-background p-4">
+    <div className="relative flex h-full min-h-full w-full flex-1 overflow-hidden rounded-2xl bg-background select-none">
+      <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl bg-background p-4">
         {/* Anchored hover + click bridge container */}
         <div
           className="relative inline-flex flex-col items-center"
@@ -72,7 +72,8 @@ export function HoverCardHabitat({
             type="button"
             onClick={() => (isOpen ? close() : open())}
             aria-label="Preview profile card"
-            className="inline-flex h-8.5 cursor-pointer items-center rounded-[9px] bg-secondary px-3.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
+            data-type-role="control"
+            className="inline-flex h-8.5 cursor-pointer items-center rounded-lg bg-secondary px-3.5 font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
           >
             <span>@satisium</span>
           </button>
@@ -84,19 +85,28 @@ export function HoverCardHabitat({
                 ref={setCardRef}
                 role="dialog"
                 aria-label="Satisium profile preview"
-                className="w-[268px] origin-bottom rounded-[14px] bg-secondary p-3.5 will-change-transform"
+                className="w-[268px] origin-bottom rounded-xl bg-secondary p-3.5 will-change-transform"
               >
                 {/* Top Row: Identity Monogram & Follow Toggle */}
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <div className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-background font-heading text-sm font-semibold text-foreground">
+                    <div
+                      data-type-role="title-sm"
+                      className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-background font-semibold text-foreground"
+                    >
                       S
                     </div>
                     <div className="flex min-w-0 flex-col">
-                      <span className="truncate font-heading text-xs font-semibold text-foreground">
+                      <span
+                        data-type-role="panel-title"
+                        className="truncate font-semibold text-foreground"
+                      >
                         Satisium
                       </span>
-                      <span className="truncate font-sans text-[11px] text-muted-foreground">
+                      <span
+                        data-type-role="body-xs"
+                        className="truncate text-muted-foreground"
+                      >
                         @satisium
                       </span>
                     </div>
@@ -111,7 +121,8 @@ export function HoverCardHabitat({
                     aria-label={
                       isFollowing ? "Unfollow Satisium" : "Follow Satisium"
                     }
-                    className={`h-7 shrink-0 cursor-pointer rounded-[7px] px-2.5 font-sans text-xs font-medium transition-colors ${
+                    data-type-role="control"
+                    className={`h-7 shrink-0 cursor-pointer rounded-md px-2.5 font-medium transition-colors ${
                       isFollowing
                         ? "bg-background text-foreground hover:bg-muted"
                         : "bg-foreground text-background"
@@ -122,12 +133,18 @@ export function HoverCardHabitat({
                 </div>
 
                 {/* 1-Line Editorial Bio */}
-                <p className="mt-2.5 font-sans text-xs leading-relaxed text-muted-foreground">
+                <p
+                  data-type-role="body-xs"
+                  className="mt-2.5 text-muted-foreground"
+                >
                   Precision motion instruments and kinetic UI tools.
                 </p>
 
                 {/* Telemetry Metrics Row */}
-                <div className="mt-3 flex items-center gap-4 font-sans text-[11px] text-muted-foreground tabular-nums">
+                <div
+                  data-type-role="body-xs"
+                  className="mt-3 flex items-center gap-4 text-muted-foreground tabular-nums"
+                >
                   <div className="flex items-center gap-1">
                     <span className="font-semibold text-foreground">248</span>
                     <span>following</span>

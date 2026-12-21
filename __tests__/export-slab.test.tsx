@@ -53,7 +53,7 @@ describe("ExportSlab (System Utility Row)", () => {
       name: /Toggle Color Theme/i,
     })
     expect(themeToggleBtn).toBeDefined()
-    expect(themeToggleBtn.className).toContain("rounded-[16px]")
+    expect(themeToggleBtn.className).toContain("rounded-2xl")
     expect(themeToggleBtn.className).toContain("size-10")
   })
 

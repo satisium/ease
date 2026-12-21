@@ -100,11 +100,14 @@ export function FlipWordsHabitat({
   }, [wordIndex, compareItemId, store, triggerLive])
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      <div className="relative flex h-full w-full items-center justify-center rounded-[11px] bg-background p-6">
+    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-background select-none">
+      <div className="relative flex h-full w-full items-center justify-center rounded-2xl bg-background p-6">
         <div className="flex flex-col items-center text-center">
           {/* Lead-in */}
-          <span className="font-heading text-xs font-medium text-muted-foreground sm:text-sm">
+          <span
+            data-type-role="title-sm"
+            className="font-medium text-muted-foreground"
+          >
             Design motion that feels
           </span>
 
@@ -118,7 +121,8 @@ export function FlipWordsHabitat({
                 opacity: 0,
                 filter: "none",
               }}
-              className="pointer-events-none absolute font-editorial text-2xl tracking-[-0.015em] text-foreground italic will-change-transform sm:text-3xl"
+              data-type-role="display"
+              className="pointer-events-none absolute font-semibold text-foreground will-change-transform"
             >
               {WORDS[prevIndex]}
             </span>
@@ -129,7 +133,8 @@ export function FlipWordsHabitat({
                 opacity: 1,
                 filter: "none",
               }}
-              className="absolute font-editorial text-2xl tracking-[-0.015em] text-foreground italic will-change-transform sm:text-3xl"
+              data-type-role="display"
+              className="absolute font-semibold text-foreground will-change-transform"
             >
               {WORDS[wordIndex]}
             </span>
@@ -140,7 +145,8 @@ export function FlipWordsHabitat({
             type="button"
             onClick={handleNext}
             aria-label="Cycle flip word"
-            className="mt-4 inline-flex h-8.5 cursor-pointer items-center justify-center rounded-[9px] bg-secondary px-3.5 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
+            data-type-role="caption"
+            className="mt-4 inline-flex h-8.5 cursor-pointer items-center justify-center rounded-lg bg-secondary px-3.5 font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
           >
             Next Word
           </button>

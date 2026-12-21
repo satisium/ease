@@ -141,8 +141,8 @@ export function useTransitionTrack(
     effectiveTrackId = item?.overrideTrackId ?? globalCompareTarget.trackId
   }
 
-  const baseTrack =
-    trackRegistry.get(effectiveTrackId) ?? trackRegistry.list()[0]
+  const baseTrack = (trackRegistry.get(effectiveTrackId) ??
+    trackRegistry.list()[0])!
   const currentChannels: readonly ChannelBinding[] =
     trackBindings[effectiveTrackId] ?? baseTrack.channels
 

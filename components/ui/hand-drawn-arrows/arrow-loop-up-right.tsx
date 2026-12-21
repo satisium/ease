@@ -3,7 +3,7 @@
 import * as React from "react"
 import { motion, useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
-import { EASE } from "@/lib/motion"
+import { motionCurves } from "@/lib/motion"
 import type { HandDrawnArrowProps } from "./types"
 
 /**
@@ -13,7 +13,7 @@ import type { HandDrawnArrowProps } from "./types"
  * - Trajectory: Starts bottom-left (2.5, 108), loops through lower-center,
  *   and curls upward pointing toward top-right (77.2, 5.3).
  * - Theme: Uses stroke="currentColor" to inherit token color across modes.
- * - Animation: Kinetic deceleration with EASE.outExpo.
+ * - Animation: Kinetic deceleration with motionCurves.out.
  * ============================================================================
  */
 export function ArrowLoopUpRight({
@@ -68,7 +68,7 @@ export function ArrowLoopUpRight({
         transition={{
           pathLength: {
             duration,
-            ease: EASE.outExpo,
+            ease: motionCurves.out,
             delay,
           },
           opacity: {

@@ -9,7 +9,7 @@ import {
   RotateLeft01Icon,
 } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { motion, AnimatePresence } from "motion/react"
+import { motion, AnimatePresence, useReducedMotion } from "motion/react"
 import {
   Tooltip,
   TooltipContent,
@@ -22,13 +22,13 @@ import {
   getPairedTrackId,
   getTrackPlugin,
   trackRegistry,
-  TrackCategory,
-  ChannelBinding,
-  EaseCurve,
-  TransitionTrackPlugin,
+  type TrackCategory,
+  type ChannelBinding,
+  type EaseCurve,
+  type TransitionTrackPlugin,
 } from "@/core"
 import { useEaseStore } from "@/hooks/use-ease-store"
-import { SATISIUM_POPOVER_VARIANTS, SATISIUM_PRESS_CLASS } from "@/lib/motion"
+import { SATISIUM_POPOVER_VARIANTS, withReducedBlur } from "@/lib/motion"
 
 function areCurvesMathEqual(a: EaseCurve, b: EaseCurve): boolean {
   if (a.engine !== b.engine) return false
@@ -67,6 +67,7 @@ const COMPONENT_CATEGORIES: readonly TrackCategory[] = [
 ] as const
 
 export function AuditionToolbar() {
+  const shouldReduceMotion = useReducedMotion()
   const focusedTrackId = useEaseStore((s) => s.focusedTrackId)
   const focusTrack = useEaseStore((s) => s.focusTrack)
   const focusedChannelId = useEaseStore((s) => s.focusedChannelId)
@@ -200,7 +201,7 @@ export function AuditionToolbar() {
   const isEntranceActive = focusedTrackId === enterTrackId
 
   return (
-    <div className="flex items-center gap-1 rounded-[14px] bg-background p-1 select-none">
+    <div className="flex items-center gap-1 rounded-xl bg-background p-1 surface-drop-md select-none">
       {/* 1. Component Picker Popover Trigger */}
       <div className="relative" ref={menuRef}>
         <button
@@ -211,15 +212,16 @@ export function AuditionToolbar() {
           }}
           aria-label="Select interactive component"
           aria-expanded={isComponentMenuOpen}
+          data-type-role="control"
           className={cn(
-            "flex h-8 cursor-pointer items-center gap-1.5 rounded-[10px] bg-muted px-2.5 font-heading text-xs font-medium text-foreground transition-colors hover:bg-secondary",
-            SATISIUM_PRESS_CLASS
+            "flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-lg bg-muted px-2 font-medium whitespace-nowrap text-foreground motion-instant hover:bg-secondary",
+            "motion-press motion-micro"
           )}
         >
           <span>{componentDisplayLabel}</span>
           <HugeiconsIcon
             icon={ArrowDown01Icon}
-            className={`size-3 text-muted-foreground transition-transform ${
+            className={`size-3 text-muted-foreground motion-micro ${
               isComponentMenuOpen ? "rotate-180" : ""
             }`}
           />
@@ -228,11 +230,14 @@ export function AuditionToolbar() {
         <AnimatePresence>
           {isComponentMenuOpen && (
             <motion.div
-              variants={SATISIUM_POPOVER_VARIANTS}
+              variants={withReducedBlur(
+                SATISIUM_POPOVER_VARIANTS,
+                shouldReduceMotion
+              )}
               initial="initial"
               animate="animate"
               exit={env.NODE_ENV === "test" ? undefined : "exit"}
-              className="absolute bottom-full left-0 z-50 mb-2 no-scrollbar flex max-h-[300px] w-48 origin-bottom-left flex-col gap-0.5 overflow-y-auto rounded-[12px] bg-card p-1 select-none"
+              className="absolute bottom-full left-0 z-50 mb-2 no-scrollbar flex max-h-[300px] w-48 origin-bottom-left flex-col gap-0.5 overflow-y-auto rounded-xl bg-popover p-1 surface-drop-xl select-none"
             >
               <span className="sr-only">Components</span>
               {/* Featured Lab / Primitives block */}
@@ -244,12 +249,18 @@ export function AuditionToolbar() {
                 const isSelected = currentPlugin?.componentId === "primitives"
                 const firstTrack = primComp.tracks[0]
                 return (
-                  <div className="mb-1.5 rounded-[10px] bg-muted p-1">
+                  <div className="mb-1.5 rounded-lg bg-muted p-1">
                     <div className="flex items-center justify-between px-2 pt-0.5 pb-1">
-                      <span className="font-sans text-[10px] font-medium text-muted-foreground">
+                      <span
+                        data-type-role="control"
+                        className="font-medium text-muted-foreground"
+                      >
                         Lab
                       </span>
-                      <span className="rounded-[4px] bg-background px-1.5 py-0.5 font-sans text-[9px] font-medium text-muted-foreground">
+                      <span
+                        data-type-role="control"
+                        className="rounded-sm bg-background px-1.5 py-0.5 font-medium text-muted-foreground"
+                      >
                         Default
                       </span>
                     </div>
@@ -263,7 +274,7 @@ export function AuditionToolbar() {
                         setIsComponentMenuOpen(false)
                       }}
                       className={cn(
-                        "flex w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 py-1.5 text-left transition-colors",
+                        "flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-left motion-instant",
                         isSelected
                           ? "bg-background text-foreground"
                           : "text-foreground hover:bg-background"
@@ -274,12 +285,18 @@ export function AuditionToolbar() {
                           icon={Layers01Icon}
                           className="size-3.5 shrink-0 text-foreground"
                         />
-                        <span className="font-heading text-xs font-semibold">
+                        <span
+                          data-type-role="panel-title"
+                          className="font-semibold"
+                        >
                           Primitives
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className="rounded-[4px] bg-background px-1.5 py-0.5 font-sans text-[9px] font-medium text-muted-foreground">
+                        <span
+                          data-type-role="control"
+                          className="rounded-sm bg-background px-1.5 py-0.5 font-medium text-muted-foreground"
+                        >
                           4-in-1
                         </span>
                         {isSelected && (
@@ -296,7 +313,10 @@ export function AuditionToolbar() {
 
               {categorizedComponents.map((group) => (
                 <div key={group.category} className="flex flex-col gap-0.5">
-                  <div className="px-2 pt-1.5 pb-0.5 font-sans text-[10px] font-medium text-muted-foreground">
+                  <div
+                    data-type-role="control"
+                    className="px-2 pt-1.5 pb-0.5 font-medium text-muted-foreground"
+                  >
                     {group.category}
                   </div>
                   {group.items.map((comp) => {
@@ -313,8 +333,9 @@ export function AuditionToolbar() {
                           }
                           setIsComponentMenuOpen(false)
                         }}
+                        data-type-role="control"
                         className={cn(
-                          "flex w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 py-1.5 text-left font-sans text-xs transition-colors",
+                          "flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-left motion-instant",
                           isSelected
                             ? "bg-secondary font-medium text-foreground"
                             : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -343,7 +364,7 @@ export function AuditionToolbar() {
         <div
           role="tablist"
           aria-label="Kinetic phase selection"
-          className="flex items-center rounded-[10px] bg-muted p-0.5"
+          className="flex items-center rounded-lg bg-muted p-0.5"
         >
           <button
             type="button"
@@ -351,9 +372,9 @@ export function AuditionToolbar() {
             aria-selected={isEntranceActive}
             aria-label="Entrance phase"
             onClick={() => focusTrack(enterTrackId)}
+            data-type-role="control"
             className={cn(
-              "flex h-7 cursor-pointer items-center rounded-[8px] px-2 font-sans text-[11px] transition-colors",
-              SATISIUM_PRESS_CLASS,
+              "flex h-6 cursor-pointer items-center rounded-md px-2 whitespace-nowrap motion-instant",
               isEntranceActive
                 ? "bg-background font-medium text-foreground"
                 : "text-muted-foreground hover:text-foreground"
@@ -367,9 +388,9 @@ export function AuditionToolbar() {
             aria-selected={!isEntranceActive}
             aria-label="Exit phase"
             onClick={() => focusTrack(exitTrackId)}
+            data-type-role="control"
             className={cn(
-              "flex h-7 cursor-pointer items-center rounded-[8px] px-2 font-sans text-[11px] transition-colors",
-              SATISIUM_PRESS_CLASS,
+              "flex h-6 cursor-pointer items-center rounded-md px-2 whitespace-nowrap motion-instant",
               !isEntranceActive
                 ? "bg-background font-medium text-foreground"
                 : "text-muted-foreground hover:text-foreground"
@@ -390,16 +411,17 @@ export function AuditionToolbar() {
           }}
           aria-label="Select kinetic channel"
           aria-expanded={isChannelMenuOpen}
+          data-type-role="control"
           className={cn(
-            "flex h-8 cursor-pointer items-center gap-1.5 rounded-[10px] bg-muted px-2.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-secondary",
-            SATISIUM_PRESS_CLASS
+            "flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-lg bg-muted px-2 font-medium whitespace-nowrap text-foreground motion-instant hover:bg-secondary",
+            "motion-press motion-micro"
           )}
         >
           <span>{channelLabel}</span>
           <HugeiconsIcon
             icon={ArrowDown01Icon}
             className={cn(
-              "size-3.5 text-muted-foreground transition-transform",
+              "size-3.5 text-muted-foreground motion-micro",
               isChannelMenuOpen && "rotate-180"
             )}
           />
@@ -408,13 +430,19 @@ export function AuditionToolbar() {
         <AnimatePresence>
           {isChannelMenuOpen && (
             <motion.div
-              variants={SATISIUM_POPOVER_VARIANTS}
+              variants={withReducedBlur(
+                SATISIUM_POPOVER_VARIANTS,
+                shouldReduceMotion
+              )}
               initial="initial"
               animate="animate"
               exit={env.NODE_ENV === "test" ? undefined : "exit"}
-              className="absolute bottom-full left-0 z-50 mb-2 flex w-56 origin-bottom-left flex-col gap-0.5 rounded-[14px] bg-card p-1.5 select-none"
+              className="absolute bottom-full left-0 z-50 mb-2 flex w-56 origin-bottom-left flex-col gap-0.5 rounded-xl bg-popover p-1.5 surface-drop-xl select-none"
             >
-              <span className="px-2 py-1 font-sans text-[10px] font-semibold text-muted-foreground uppercase">
+              <span
+                data-type-role="nano"
+                className="px-2 py-1 font-semibold text-muted-foreground"
+              >
                 Channels
               </span>
               {currentChannels.map((ch) => {
@@ -432,15 +460,19 @@ export function AuditionToolbar() {
                       focusChannel(ch.id)
                       setIsChannelMenuOpen(false)
                     }}
+                    data-type-role="control"
                     className={cn(
-                      "flex w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 py-1.5 text-left font-sans text-xs transition-colors",
+                      "flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-left motion-instant",
                       isSelected
                         ? "bg-secondary font-medium text-foreground"
                         : "text-muted-foreground hover:bg-muted hover:text-foreground"
                     )}
                   >
                     <span>{displayLabel}</span>
-                    <span className="font-sans text-[10px] text-muted-foreground tabular-nums">
+                    <span
+                      data-type-role="body-xs"
+                      className="text-muted-foreground tabular-nums"
+                    >
                       {ch.curve.name} · {ch.durationMs}ms
                     </span>
                   </button>
@@ -453,23 +485,24 @@ export function AuditionToolbar() {
 
       {/* 4. Reset Component to Defaults */}
       <Tooltip>
-        <TooltipTrigger asChild>
-          <button
-            type="button"
-            onClick={() => resetTrack(focusedTrackId)}
-            disabled={!isTrackModified}
-            aria-label="Reset component to default curves"
-            className={cn(
-              "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-muted text-muted-foreground transition-colors outline-none hover:bg-secondary hover:text-foreground",
-              SATISIUM_PRESS_CLASS,
-              !isTrackModified &&
-                "cursor-not-allowed opacity-40 hover:bg-muted hover:text-muted-foreground"
-            )}
-          >
-            <HugeiconsIcon icon={RotateLeft01Icon} className="size-3.5" />
-          </button>
+        <TooltipTrigger
+          render={
+            <button
+              type="button"
+              onClick={() => resetTrack(focusedTrackId)}
+              disabled={!isTrackModified}
+              aria-label="Reset component to default curves"
+              className={cn(
+                "flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-muted text-muted-foreground motion-instant outline-none hover:bg-secondary hover:text-foreground",
+                !isTrackModified &&
+                  "cursor-not-allowed opacity-40 hover:bg-muted hover:text-muted-foreground"
+              )}
+            />
+          }
+        >
+          <HugeiconsIcon icon={RotateLeft01Icon} className="size-3.5" />
         </TooltipTrigger>
-        <TooltipContent side="top" className="text-xs">
+        <TooltipContent side="top" data-type-role="body-xs" className="">
           <span>
             {isTrackModified
               ? "Reset component to default curves"
@@ -480,25 +513,31 @@ export function AuditionToolbar() {
 
       {/* 5. Customize (Tune) Squircle */}
       <Tooltip>
-        <TooltipTrigger asChild>
-          <button
-            type="button"
-            onClick={enterCustomize}
-            aria-label="Customize curve"
-            className={cn(
-              "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-secondary text-foreground transition-colors hover:bg-muted",
-              SATISIUM_PRESS_CLASS
-            )}
-          >
-            <HugeiconsIcon icon={ArrowUpRight01Icon} className="size-4" />
-          </button>
+        <TooltipTrigger
+          render={
+            <button
+              type="button"
+              onClick={enterCustomize}
+              aria-label="Customize curve"
+              className={cn(
+                "flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-secondary text-foreground motion-instant hover:bg-muted",
+                "motion-press motion-micro"
+              )}
+            />
+          }
+        >
+          <HugeiconsIcon icon={ArrowUpRight01Icon} className="size-4" />
         </TooltipTrigger>
         <TooltipContent
           side="top"
-          className="flex items-center gap-1.5 text-xs"
+          data-type-role="body-xs"
+          className="flex items-center gap-1.5"
         >
           <span>Customize curve in Canvas</span>
-          <kbd className="rounded bg-muted px-1 py-0.5 font-sans text-[10px] text-muted-foreground">
+          <kbd
+            data-type-role="body-xs"
+            className="rounded bg-muted px-1 py-0.5 text-muted-foreground"
+          >
             2
           </kbd>
         </TooltipContent>

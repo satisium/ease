@@ -1,5 +1,5 @@
 import * as React from "react"
-import { render, screen, fireEvent, act } from "@testing-library/react"
+import { render, screen, fireEvent, act, within } from "@testing-library/react"
 import { describe, expect, it, vi, beforeEach } from "vitest"
 import {
   EaseStoreProvider,
@@ -236,13 +236,15 @@ describe("Right Flank & Export Dialog (Step B-4A)", () => {
         name: /Enter compare duel mode/i,
       })
 
+      const queueSection = screen.getByLabelText("Compare Queue")
+
       // Initially disabled Duel (< 2 curves)
       expect(duelBtn).toBeDisabled()
-      expect(screen.getByText("0 Staged")).toBeInTheDocument()
+      expect(within(queueSection).getByText("0")).toBeInTheDocument()
 
       // 1. Queue first curve
       fireEvent.click(queueBtn)
-      expect(screen.getByText("1 Staged")).toBeInTheDocument()
+      expect(within(queueSection).getByText("1")).toBeInTheDocument()
       expect(duelBtn).toBeDisabled()
 
       // 2. Select another curve (Quint Out) and queue it
@@ -256,7 +258,7 @@ describe("Right Flank & Export Dialog (Step B-4A)", () => {
         })
       )
 
-      expect(screen.getByText("2 Staged")).toBeInTheDocument()
+      expect(within(queueSection).getByText("2")).toBeInTheDocument()
       expect(duelBtn).not.toBeDisabled()
 
       // 3. Toggle visibility of an item
@@ -271,7 +273,7 @@ describe("Right Flank & Export Dialog (Step B-4A)", () => {
         name: /Remove .* from queue/i,
       })
       fireEvent.click(removeBtns[0])
-      expect(screen.getByText("1 Staged")).toBeInTheDocument()
+      expect(within(queueSection).getByText("1")).toBeInTheDocument()
       expect(duelBtn).toBeDisabled()
     })
   })
@@ -285,7 +287,7 @@ describe("Right Flank & Export Dialog (Step B-4A)", () => {
         name: /Export kinetic curve code/i,
       })
       expect(exportBtn.className).toContain("justify-between")
-      expect(exportBtn.className).toContain("rounded-[16px]")
+      expect(exportBtn.className).toContain("rounded-2xl")
       fireEvent.click(exportBtn)
 
       expect(screen.getByTestId("probe-export-open").textContent).toBe("true")
@@ -294,7 +296,7 @@ describe("Right Flank & Export Dialog (Step B-4A)", () => {
       // Dialog container has sm:max-w-[640px] and rounded-[20px]
       const dialogContent = screen.getByRole("dialog")
       expect(dialogContent.className).toContain("sm:max-w-[640px]")
-      expect(dialogContent.className).toContain("rounded-[20px]")
+      expect(dialogContent.className).toContain("rounded-2xl")
 
       // Subtitle contains engine label
       expect(dialogContent.textContent).toMatch(/Cubic Bézier|Spring Physics/)

@@ -10,10 +10,10 @@
  */
 
 import {
-  ChannelBinding,
-  EaseCurve,
-  SpringDurationMode,
-  TransitionTrackPlugin,
+  type ChannelBinding,
+  type EaseCurve,
+  type SpringDurationMode,
+  type TransitionTrackPlugin,
 } from "../schema"
 import { cloneCurve } from "./curve-tree-reducers"
 

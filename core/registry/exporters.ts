@@ -12,11 +12,11 @@
  */
 
 import {
-  ChannelBinding,
-  EaseCurve,
-  SpringDurationMode,
-  SpringParams,
-  TransitionTrackPlugin,
+  type ChannelBinding,
+  type EaseCurve,
+  type SpringDurationMode,
+  type SpringParams,
+  type TransitionTrackPlugin,
 } from "../schema"
 import {
   compileSpringToLinearCss,
@@ -69,7 +69,8 @@ function toCamelCase(str: string): string {
 
   if (words.length === 0) return ""
   if (words.length === 1) {
-    return words[0].charAt(0).toLowerCase() + words[0].slice(1)
+    const first = words[0]!
+    return first.charAt(0).toLowerCase() + first.slice(1)
   }
 
   return words

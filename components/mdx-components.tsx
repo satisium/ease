@@ -50,10 +50,7 @@ export const defaultMdxComponents = {
   ),
   p: ({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) => (
     <p
-      className={cn(
-        "leading-7 text-muted-foreground not-first:mt-6",
-        className
-      )}
+      className={cn("text-muted-foreground not-first:mt-6", className)}
       {...props}
     />
   ),
@@ -73,12 +70,12 @@ export const defaultMdxComponents = {
     />
   ),
   li: ({ className, ...props }: React.LiHTMLAttributes<HTMLLIElement>) => (
-    <li className={cn("mt-2 leading-7", className)} {...props} />
+    <li className={cn("mt-2", className)} {...props} />
   ),
   blockquote: ({ className, ...props }: React.HTMLAttributes<HTMLElement>) => (
     <blockquote
       className={cn(
-        "mt-6 border-l-2 border-primary pl-6 leading-7 text-muted-foreground italic",
+        "mt-6 border-l-2 border-primary pl-6 text-muted-foreground italic",
         className
       )}
       {...props}
@@ -114,8 +111,9 @@ export const defaultMdxComponents = {
     }
     return (
       <code
+        data-type-role="mono-sm"
         className={cn(
-          "relative rounded-md bg-muted px-[0.6rem] py-[0.2rem] font-mono text-sm font-medium text-primary",
+          "relative rounded-md bg-muted px-2 py-0.5 font-medium text-primary",
           className
         )}
         {...props}
@@ -130,8 +128,9 @@ export const defaultMdxComponents = {
     <div className="my-6 w-full rounded-3xl bg-muted p-2">
       <div className="relative overflow-x-auto rounded-2xl bg-background p-4">
         <pre
+          data-type-role="mono-sm"
           className={cn(
-            "m-0 overflow-x-auto bg-transparent p-0 font-mono text-[13px] leading-6 text-foreground",
+            "m-0 overflow-x-auto bg-transparent p-0 text-foreground",
             className
           )}
           {...props}
@@ -144,8 +143,9 @@ export const defaultMdxComponents = {
   table: ({ className, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
     <div className="my-6 w-full overflow-x-auto rounded-3xl bg-muted p-2">
       <table
+        data-type-role="body-sm"
         className={cn(
-          "w-full border-separate border-spacing-0 text-left text-sm text-muted-foreground",
+          "w-full border-separate border-spacing-0 text-left text-muted-foreground",
           className
         )}
         {...props}
@@ -190,7 +190,7 @@ export const defaultMdxComponents = {
   td: ({ className, ...props }: React.HTMLAttributes<HTMLTableCellElement>) => (
     <td
       className={cn(
-        "p-4 align-middle leading-relaxed transition-colors duration-200 [&:has([align=center])]:text-center [&:has([align=right])]:text-right",
+        "p-4 align-middle motion-micro [&:has([align=center])]:text-center [&:has([align=right])]:text-right",
         className
       )}
       {...props}

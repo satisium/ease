@@ -1,0 +1,1064 @@
+/* ============================================================================
+ * UI TYPOGRAPHY CONTRACT MANIFEST (Type Engine v1.9 — Do Not Edit)
+ * Layers:    @layer type.base, type.role, type.safety (Pure W3C CSS — zero host coupling)
+ * Preset:    custom (emit: selectors | prose quarantine: .typeset)
+ * Fonts:     sans (hostVar), mono (hostVar), brand (hostVar), caveat (hostVar), display (hostVar), heading (hostVar)
+ * UI Tags:   h1-h6, p, small, code, input/select/textarea (prose handled by .typeset)
+ * Shared Roles: title-sm, body-sm, body-xs, mono-sm, label, caption, eyebrow, title-md
+ * Exclusive: app: control, kpi, mono-xs, nano, panel-title | docs: nav-item, nav-section, toc-item | landing: display, display-sm, hand-note, heroDisplay, lead
+ * Scopes:    data-type-scope="app | docs | landing"
+ * Controls:  data-type-container | data-type-ugc | data-type-ignore | data-type-resume | data-type-truncate
+ * Rules:     Use semantic UI tags or data-type-role. Wrap Markdown prose in .typeset.
+ *            Never write raw font-size/line-height/letter-spacing or text-xs..9xl, leading-*, or tracking-*.
+ * ============================================================================ */
+
+@layer type.base, type.role, type.safety;
+/* 2. Shared Font Plumbing, UI Tag Rules & Safe Selector Prose Quarantine */
+@layer type.base {
+  /* Published on :root so external .typeset prose shares calibrated font stacks natively */
+  :root {
+    --type-font-sans: var(--font-body), ui-sans-serif, system-ui;
+    --type-font-mono: var(--font-code), ui-monospace, monospace;
+    --type-font-brand: var(--font-brand), sans-serif;
+    --type-font-caveat: var(--font-caveat), "Caveat", cursive;
+    --type-font-display: var(--font-heading), ui-sans-serif, system-ui;
+    --type-font-heading: var(--font-heading), ui-sans-serif, system-ui;
+    --type-leading-min: 1.5;
+    --type-input-size: 0.875rem;
+  }
+
+  [data-type-container] {
+    container-type: inline-size;
+  }
+
+  :where(h1:not(.typeset *, [data-type-ignore] *)),
+  [data-type-resume] h1 {
+    --_type-leading: 1.15;
+    font-family: var(--type-font-heading);
+    font-size: 1.5rem;
+    line-height: var(--_type-leading);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    margin-block: 0;
+  }
+
+  :where(h2:not(.typeset *, [data-type-ignore] *)),
+  [data-type-resume] h2 {
+    --_type-leading: 1.2;
+    font-family: var(--type-font-heading);
+    font-size: 1.25rem;
+    line-height: var(--_type-leading);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-block: 0;
+  }
+
+  :where(h3:not(.typeset *, [data-type-ignore] *)),
+  [data-type-resume] h3 {
+    --_type-leading: 1.3;
+    font-family: var(--type-font-heading);
+    font-size: 1rem;
+    line-height: var(--_type-leading);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin-block: 0;
+  }
+
+  :where(h4:not(.typeset *, [data-type-ignore] *)),
+  [data-type-resume] h4 {
+    --_type-leading: 1.35;
+    font-family: var(--type-font-heading);
+    font-size: 0.875rem;
+    line-height: var(--_type-leading);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-block: 0;
+  }
+
+  :where(h5:not(.typeset *, [data-type-ignore] *)),
+  [data-type-resume] h5 {
+    --_type-leading: 1.4;
+    font-family: var(--type-font-heading);
+    font-size: 0.875rem;
+    line-height: var(--_type-leading);
+    font-weight: 500;
+    margin-block: 0;
+  }
+
+  :where(h6:not(.typeset *, [data-type-ignore] *)),
+  [data-type-resume] h6 {
+    --_type-leading: 1.4;
+    font-family: var(--type-font-heading);
+    font-size: 0.75rem;
+    line-height: var(--_type-leading);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-block: 0;
+  }
+
+  :where(p:not(.typeset *, [data-type-ignore] *)),
+  [data-type-resume] p {
+    --_type-leading: 1.6;
+    font-family: var(--type-font-sans);
+    font-size: 0.875rem;
+    line-height: var(--_type-leading);
+    font-weight: 400;
+    margin-block: 0;
+  }
+
+  :where(small:not(.typeset *, [data-type-ignore] *)),
+  [data-type-resume] small {
+    --_type-leading: 1.4;
+    font-family: var(--type-font-sans);
+    font-size: 0.75rem;
+    line-height: var(--_type-leading);
+    font-weight: 400;
+  }
+
+  :where(code:not(.typeset *, [data-type-ignore] *)),
+  [data-type-resume] code {
+    --_type-leading: 1.45;
+    font-family: var(--type-font-mono);
+    font-size: 0.75rem;
+    line-height: var(--_type-leading);
+    font-weight: 400;
+  }
+
+  :where(input, select, textarea):not(.typeset *, [data-type-ignore] *),
+  [data-type-resume] :is(input, select, textarea) {
+    --_type-leading: 1.4;
+    font-family: var(--type-font-sans);
+    font-size: var(--type-input-size);
+    line-height: var(--_type-leading);
+  }
+
+  :where(kbd:not(.typeset *, [data-type-ignore] *)),
+  [data-type-resume] kbd {
+    --_type-leading: 1.4;
+    font-family: var(--type-font-mono);
+    font-size: 0.75rem;
+    line-height: var(--_type-leading);
+    font-weight: 400;
+  }
+}
+
+/* 3. 16-Property Atomic Semantic Roles & Generalized N-Scope Isolation */
+@layer type.role {
+  [data-type-role="title-sm"] {
+    --_type-leading: 1.25;
+    font-family: var(--type-font-heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: normal;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: -0.01em;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: wrap;
+    text-box-trim: none;
+    text-box-edge: auto;
+    margin-block: 0;
+  }
+
+  [data-type-role="body-sm"] {
+    --_type-leading: 1.5;
+    font-family: var(--type-font-sans);
+    font-size: 0.875rem;
+    font-weight: 400;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: normal;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: wrap;
+    text-box-trim: none;
+    text-box-edge: auto;
+    margin-block: 0;
+  }
+
+  [data-type-role="body-xs"] {
+    --_type-leading: 1.4;
+    font-family: var(--type-font-sans);
+    font-size: 0.75rem;
+    font-weight: 400;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: normal;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: wrap;
+    text-box-trim: none;
+    text-box-edge: auto;
+    margin-block: 0;
+  }
+
+  [data-type-role="mono-sm"] {
+    --_type-leading: 1.4;
+    font-family: var(--type-font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: wrap;
+    text-box-trim: none;
+    text-box-edge: auto;
+    margin-block: 0;
+  }
+
+  [data-type-role="label"] {
+    --_type-leading: 1.2;
+    font-family: var(--type-font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: normal;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: wrap;
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+    margin-block: 0;
+  }
+
+  [data-type-role="caption"] {
+    --_type-leading: 1.4;
+    font-family: var(--type-font-sans);
+    font-size: 0.75rem;
+    font-weight: 400;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: normal;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: wrap;
+    text-box-trim: none;
+    text-box-edge: auto;
+    margin-block: 0;
+  }
+
+  [data-type-role="eyebrow"] {
+    --_type-leading: 1.25;
+    font-family: var(--type-font-sans);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: normal;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: wrap;
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+    margin-block: 0;
+  }
+
+  [data-type-role="title-md"] {
+    --_type-leading: 1.25;
+    font-family: var(--type-font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: normal;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: -0.015em;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: wrap;
+    text-box-trim: none;
+    text-box-edge: auto;
+    margin-block: 0;
+  }
+
+  [data-type-role="control"],
+  [data-type-scope]:not([data-type-scope="app"])
+    [data-type-scope="app"]
+    [data-type-role="control"],
+  [data-type-scope]:not([data-type-scope="app"])
+    [data-type-scope="app"][data-type-role="control"] {
+    --_type-leading: 1.2;
+    font-family: var(--type-font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: normal;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: wrap;
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+    margin-block: 0;
+  }
+
+  [data-type-scope]:not([data-type-scope="app"]) [data-type-role="control"],
+  [data-type-scope]:not([data-type-scope="app"])[data-type-role="control"] {
+    --_type-leading: revert-layer;
+    font-family: revert-layer;
+    font-size: revert-layer;
+    font-weight: revert-layer;
+    font-style: revert-layer;
+    font-stretch: revert-layer;
+    font-optical-sizing: revert-layer;
+    font-variant-numeric: revert-layer;
+    font-feature-settings: revert-layer;
+    line-height: revert-layer;
+    letter-spacing: revert-layer;
+    text-transform: revert-layer;
+    text-decoration: revert-layer;
+    text-wrap: revert-layer;
+    text-box-trim: revert-layer;
+    text-box-edge: revert-layer;
+    margin-block: revert-layer;
+  }
+
+  [data-type-role="kpi"],
+  [data-type-scope]:not([data-type-scope="app"])
+    [data-type-scope="app"]
+    [data-type-role="kpi"],
+  [data-type-scope]:not([data-type-scope="app"])
+    [data-type-scope="app"][data-type-role="kpi"] {
+    --_type-leading: 1.1;
+    font-family: var(--type-font-sans);
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: -0.02em;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: wrap;
+    text-box-trim: none;
+    text-box-edge: auto;
+    margin-block: 0;
+  }
+
+  [data-type-scope]:not([data-type-scope="app"]) [data-type-role="kpi"],
+  [data-type-scope]:not([data-type-scope="app"])[data-type-role="kpi"] {
+    --_type-leading: revert-layer;
+    font-family: revert-layer;
+    font-size: revert-layer;
+    font-weight: revert-layer;
+    font-style: revert-layer;
+    font-stretch: revert-layer;
+    font-optical-sizing: revert-layer;
+    font-variant-numeric: revert-layer;
+    font-feature-settings: revert-layer;
+    line-height: revert-layer;
+    letter-spacing: revert-layer;
+    text-transform: revert-layer;
+    text-decoration: revert-layer;
+    text-wrap: revert-layer;
+    text-box-trim: revert-layer;
+    text-box-edge: revert-layer;
+    margin-block: revert-layer;
+  }
+
+  [data-type-role="mono-xs"],
+  [data-type-scope]:not([data-type-scope="app"])
+    [data-type-scope="app"]
+    [data-type-role="mono-xs"],
+  [data-type-scope]:not([data-type-scope="app"])
+    [data-type-scope="app"][data-type-role="mono-xs"] {
+    --_type-leading: 1.25;
+    font-family: var(--type-font-mono);
+    font-size: 0.625rem;
+    font-weight: 500;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: nowrap;
+    text-box-trim: none;
+    text-box-edge: auto;
+    margin-block: 0;
+  }
+
+  [data-type-scope]:not([data-type-scope="app"]) [data-type-role="mono-xs"],
+  [data-type-scope]:not([data-type-scope="app"])[data-type-role="mono-xs"] {
+    --_type-leading: revert-layer;
+    font-family: revert-layer;
+    font-size: revert-layer;
+    font-weight: revert-layer;
+    font-style: revert-layer;
+    font-stretch: revert-layer;
+    font-optical-sizing: revert-layer;
+    font-variant-numeric: revert-layer;
+    font-feature-settings: revert-layer;
+    line-height: revert-layer;
+    letter-spacing: revert-layer;
+    text-transform: revert-layer;
+    text-decoration: revert-layer;
+    text-wrap: revert-layer;
+    text-box-trim: revert-layer;
+    text-box-edge: revert-layer;
+    margin-block: revert-layer;
+  }
+
+  [data-type-role="nano"],
+  [data-type-scope]:not([data-type-scope="app"])
+    [data-type-scope="app"]
+    [data-type-role="nano"],
+  [data-type-scope]:not([data-type-scope="app"])
+    [data-type-scope="app"][data-type-role="nano"] {
+    --_type-leading: 1.2;
+    font-family: var(--type-font-sans);
+    font-size: 0.625rem;
+    font-weight: 500;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: nowrap;
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+    margin-block: 0;
+  }
+
+  [data-type-scope]:not([data-type-scope="app"]) [data-type-role="nano"],
+  [data-type-scope]:not([data-type-scope="app"])[data-type-role="nano"] {
+    --_type-leading: revert-layer;
+    font-family: revert-layer;
+    font-size: revert-layer;
+    font-weight: revert-layer;
+    font-style: revert-layer;
+    font-stretch: revert-layer;
+    font-optical-sizing: revert-layer;
+    font-variant-numeric: revert-layer;
+    font-feature-settings: revert-layer;
+    line-height: revert-layer;
+    letter-spacing: revert-layer;
+    text-transform: revert-layer;
+    text-decoration: revert-layer;
+    text-wrap: revert-layer;
+    text-box-trim: revert-layer;
+    text-box-edge: revert-layer;
+    margin-block: revert-layer;
+  }
+
+  [data-type-role="panel-title"],
+  [data-type-scope]:not([data-type-scope="app"])
+    [data-type-scope="app"]
+    [data-type-role="panel-title"],
+  [data-type-scope]:not([data-type-scope="app"])
+    [data-type-scope="app"][data-type-role="panel-title"] {
+    --_type-leading: 1.25;
+    font-family: var(--type-font-heading);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: normal;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: -0.01em;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: wrap;
+    text-box-trim: none;
+    text-box-edge: auto;
+    margin-block: 0;
+  }
+
+  [data-type-scope]:not([data-type-scope="app"]) [data-type-role="panel-title"],
+  [data-type-scope]:not([data-type-scope="app"])[data-type-role="panel-title"] {
+    --_type-leading: revert-layer;
+    font-family: revert-layer;
+    font-size: revert-layer;
+    font-weight: revert-layer;
+    font-style: revert-layer;
+    font-stretch: revert-layer;
+    font-optical-sizing: revert-layer;
+    font-variant-numeric: revert-layer;
+    font-feature-settings: revert-layer;
+    line-height: revert-layer;
+    letter-spacing: revert-layer;
+    text-transform: revert-layer;
+    text-decoration: revert-layer;
+    text-wrap: revert-layer;
+    text-box-trim: revert-layer;
+    text-box-edge: revert-layer;
+    margin-block: revert-layer;
+  }
+
+  [data-type-scope="docs"] [data-type-role="nav-item"],
+  [data-type-scope="docs"][data-type-role="nav-item"] {
+    --_type-leading: 1.35;
+    font-family: var(--type-font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: normal;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: wrap;
+    text-box-trim: none;
+    text-box-edge: auto;
+    margin-block: 0;
+  }
+
+  [data-type-scope="docs"]
+    [data-type-scope]:not([data-type-scope="docs"])
+    [data-type-role="nav-item"],
+  [data-type-scope="docs"]
+    [data-type-scope]:not([data-type-scope="docs"])[data-type-role="nav-item"] {
+    --_type-leading: revert-layer;
+    font-family: revert-layer;
+    font-size: revert-layer;
+    font-weight: revert-layer;
+    font-style: revert-layer;
+    font-stretch: revert-layer;
+    font-optical-sizing: revert-layer;
+    font-variant-numeric: revert-layer;
+    font-feature-settings: revert-layer;
+    line-height: revert-layer;
+    letter-spacing: revert-layer;
+    text-transform: revert-layer;
+    text-decoration: revert-layer;
+    text-wrap: revert-layer;
+    text-box-trim: revert-layer;
+    text-box-edge: revert-layer;
+    margin-block: revert-layer;
+  }
+
+  [data-type-scope="docs"] [data-type-role="nav-section"],
+  [data-type-scope="docs"][data-type-role="nav-section"] {
+    --_type-leading: 1.3;
+    font-family: var(--type-font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: normal;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: wrap;
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+    margin-block: 0;
+  }
+
+  [data-type-scope="docs"]
+    [data-type-scope]:not([data-type-scope="docs"])
+    [data-type-role="nav-section"],
+  [data-type-scope="docs"]
+    [data-type-scope]:not(
+      [data-type-scope="docs"]
+    )[data-type-role="nav-section"] {
+    --_type-leading: revert-layer;
+    font-family: revert-layer;
+    font-size: revert-layer;
+    font-weight: revert-layer;
+    font-style: revert-layer;
+    font-stretch: revert-layer;
+    font-optical-sizing: revert-layer;
+    font-variant-numeric: revert-layer;
+    font-feature-settings: revert-layer;
+    line-height: revert-layer;
+    letter-spacing: revert-layer;
+    text-transform: revert-layer;
+    text-decoration: revert-layer;
+    text-wrap: revert-layer;
+    text-box-trim: revert-layer;
+    text-box-edge: revert-layer;
+    margin-block: revert-layer;
+  }
+
+  [data-type-scope="docs"] [data-type-role="toc-item"],
+  [data-type-scope="docs"][data-type-role="toc-item"] {
+    --_type-leading: 1.4;
+    font-family: var(--type-font-sans);
+    font-size: 0.75rem;
+    font-weight: 400;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: normal;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: wrap;
+    text-box-trim: none;
+    text-box-edge: auto;
+    margin-block: 0;
+  }
+
+  [data-type-scope="docs"]
+    [data-type-scope]:not([data-type-scope="docs"])
+    [data-type-role="toc-item"],
+  [data-type-scope="docs"]
+    [data-type-scope]:not([data-type-scope="docs"])[data-type-role="toc-item"] {
+    --_type-leading: revert-layer;
+    font-family: revert-layer;
+    font-size: revert-layer;
+    font-weight: revert-layer;
+    font-style: revert-layer;
+    font-stretch: revert-layer;
+    font-optical-sizing: revert-layer;
+    font-variant-numeric: revert-layer;
+    font-feature-settings: revert-layer;
+    line-height: revert-layer;
+    letter-spacing: revert-layer;
+    text-transform: revert-layer;
+    text-decoration: revert-layer;
+    text-wrap: revert-layer;
+    text-box-trim: revert-layer;
+    text-box-edge: revert-layer;
+    margin-block: revert-layer;
+  }
+
+  [data-type-scope="landing"] [data-type-role="display"],
+  [data-type-scope="landing"][data-type-role="display"] {
+    --_type-leading: 1.04;
+    font-family: var(--type-font-display);
+    font-size: clamp(1.375rem, calc(1.1678rem + 0.884svi), 1.875rem);
+    font-weight: 600;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: normal;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: -0.03em;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: balance;
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+    margin-block: 0;
+  }
+
+  [data-type-scope="landing"]
+    [data-type-scope]:not([data-type-scope="landing"])
+    [data-type-role="display"],
+  [data-type-scope="landing"]
+    [data-type-scope]:not(
+      [data-type-scope="landing"]
+    )[data-type-role="display"] {
+    --_type-leading: revert-layer;
+    font-family: revert-layer;
+    font-size: revert-layer;
+    font-weight: revert-layer;
+    font-style: revert-layer;
+    font-stretch: revert-layer;
+    font-optical-sizing: revert-layer;
+    font-variant-numeric: revert-layer;
+    font-feature-settings: revert-layer;
+    line-height: revert-layer;
+    letter-spacing: revert-layer;
+    text-transform: revert-layer;
+    text-decoration: revert-layer;
+    text-wrap: revert-layer;
+    text-box-trim: revert-layer;
+    text-box-edge: revert-layer;
+    margin-block: revert-layer;
+  }
+
+  [data-type-scope="landing"] [data-type-role="display-sm"],
+  [data-type-scope="landing"][data-type-role="display-sm"] {
+    --_type-leading: 1.1;
+    font-family: var(--type-font-display);
+    font-size: clamp(1.125rem, calc(1.0214rem + 0.442svi), 1.375rem);
+    font-weight: 600;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: normal;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: -0.02em;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: balance;
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+    margin-block: 0;
+  }
+
+  [data-type-scope="landing"]
+    [data-type-scope]:not([data-type-scope="landing"])
+    [data-type-role="display-sm"],
+  [data-type-scope="landing"]
+    [data-type-scope]:not(
+      [data-type-scope="landing"]
+    )[data-type-role="display-sm"] {
+    --_type-leading: revert-layer;
+    font-family: revert-layer;
+    font-size: revert-layer;
+    font-weight: revert-layer;
+    font-style: revert-layer;
+    font-stretch: revert-layer;
+    font-optical-sizing: revert-layer;
+    font-variant-numeric: revert-layer;
+    font-feature-settings: revert-layer;
+    line-height: revert-layer;
+    letter-spacing: revert-layer;
+    text-transform: revert-layer;
+    text-decoration: revert-layer;
+    text-wrap: revert-layer;
+    text-box-trim: revert-layer;
+    text-box-edge: revert-layer;
+    margin-block: revert-layer;
+  }
+
+  [data-type-scope="landing"] [data-type-role="hand-note"],
+  [data-type-scope="landing"][data-type-role="hand-note"] {
+    --_type-leading: 1.25;
+    font-family: var(--type-font-caveat);
+    font-size: 1rem;
+    font-weight: 400;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: normal;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: 0.02em;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: wrap;
+    text-box-trim: none;
+    text-box-edge: auto;
+    margin-block: 0;
+  }
+
+  [data-type-scope="landing"]
+    [data-type-scope]:not([data-type-scope="landing"])
+    [data-type-role="hand-note"],
+  [data-type-scope="landing"]
+    [data-type-scope]:not(
+      [data-type-scope="landing"]
+    )[data-type-role="hand-note"] {
+    --_type-leading: revert-layer;
+    font-family: revert-layer;
+    font-size: revert-layer;
+    font-weight: revert-layer;
+    font-style: revert-layer;
+    font-stretch: revert-layer;
+    font-optical-sizing: revert-layer;
+    font-variant-numeric: revert-layer;
+    font-feature-settings: revert-layer;
+    line-height: revert-layer;
+    letter-spacing: revert-layer;
+    text-transform: revert-layer;
+    text-decoration: revert-layer;
+    text-wrap: revert-layer;
+    text-box-trim: revert-layer;
+    text-box-edge: revert-layer;
+    margin-block: revert-layer;
+  }
+
+  [data-type-scope="landing"] [data-type-role="heroDisplay"],
+  [data-type-scope="landing"][data-type-role="heroDisplay"] {
+    --_type-leading: 0.98;
+    font-family: var(--type-font-display);
+    font-size: clamp(1.75rem, calc(1.3356rem + 1.768svi), 2.75rem);
+    font-weight: 600;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: normal;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: -0.035em;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: balance;
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+    margin-block: 0;
+  }
+
+  [data-type-scope="landing"]
+    [data-type-scope]:not([data-type-scope="landing"])
+    [data-type-role="heroDisplay"],
+  [data-type-scope="landing"]
+    [data-type-scope]:not(
+      [data-type-scope="landing"]
+    )[data-type-role="heroDisplay"] {
+    --_type-leading: revert-layer;
+    font-family: revert-layer;
+    font-size: revert-layer;
+    font-weight: revert-layer;
+    font-style: revert-layer;
+    font-stretch: revert-layer;
+    font-optical-sizing: revert-layer;
+    font-variant-numeric: revert-layer;
+    font-feature-settings: revert-layer;
+    line-height: revert-layer;
+    letter-spacing: revert-layer;
+    text-transform: revert-layer;
+    text-decoration: revert-layer;
+    text-wrap: revert-layer;
+    text-box-trim: revert-layer;
+    text-box-edge: revert-layer;
+    margin-block: revert-layer;
+  }
+
+  [data-type-scope="landing"] [data-type-role="lead"],
+  [data-type-scope="landing"][data-type-role="lead"] {
+    --_type-leading: 1.55;
+    font-family: var(--type-font-sans);
+    font-size: clamp(0.75rem, calc(0.6982rem + 0.221svi), 0.875rem);
+    font-weight: 400;
+    font-style: normal;
+    font-stretch: normal;
+    font-optical-sizing: auto;
+    font-variant-numeric: normal;
+    font-feature-settings: normal;
+    line-height: var(--_type-leading);
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
+    text-wrap: pretty;
+    text-box-trim: none;
+    text-box-edge: auto;
+    margin-block: 0;
+  }
+
+  [data-type-scope="landing"]
+    [data-type-scope]:not([data-type-scope="landing"])
+    [data-type-role="lead"],
+  [data-type-scope="landing"]
+    [data-type-scope]:not([data-type-scope="landing"])[data-type-role="lead"] {
+    --_type-leading: revert-layer;
+    font-family: revert-layer;
+    font-size: revert-layer;
+    font-weight: revert-layer;
+    font-style: revert-layer;
+    font-stretch: revert-layer;
+    font-optical-sizing: revert-layer;
+    font-variant-numeric: revert-layer;
+    font-feature-settings: revert-layer;
+    line-height: revert-layer;
+    letter-spacing: revert-layer;
+    text-transform: revert-layer;
+    text-decoration: revert-layer;
+    text-wrap: revert-layer;
+    text-box-trim: revert-layer;
+    text-box-edge: revert-layer;
+    margin-block: revert-layer;
+  }
+}
+
+/* 4. Quarantined Mobile, Language-Aware Script, UGC & Truncation Safety Layer */
+@layer type.safety {
+  @media (pointer: coarse) {
+    :where(input, select, textarea):not(.typeset *, [data-type-ignore] *),
+    [data-type-resume] :is(input, select, textarea) {
+      font-size: max(1rem, var(--type-input-size, 1rem));
+    }
+  }
+
+  :where(
+    :lang(ar),
+    :lang(fa),
+    :lang(he),
+    :lang(hi),
+    :lang(bn),
+    :lang(ta),
+    :lang(te),
+    :lang(kn),
+    :lang(ml),
+    :lang(th),
+    :lang(ja),
+    :lang(zh),
+    :lang(ko)
+  ),
+  [data-type-ugc],
+  [data-type-ugc] *,
+  :where(.truncate, [class*="line-clamp-"], [data-type-truncate]) {
+    text-box-trim: none;
+    text-box-edge: auto;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6, p, small, code, kbd):not(
+      .typeset *,
+      [data-type-ignore] *
+    ):is(
+      :lang(ar),
+      :lang(fa),
+      :lang(he),
+      :lang(hi),
+      :lang(bn),
+      :lang(ta),
+      :lang(te),
+      :lang(kn),
+      :lang(ml),
+      :lang(th),
+      :lang(ja),
+      :lang(zh),
+      :lang(ko)
+    ),
+  [data-type-resume]
+    :is(h1, h2, h3, h4, h5, h6, p, small, code, kbd):is(
+      :lang(ar),
+      :lang(fa),
+      :lang(he),
+      :lang(hi),
+      :lang(bn),
+      :lang(ta),
+      :lang(te),
+      :lang(kn),
+      :lang(ml),
+      :lang(th),
+      :lang(ja),
+      :lang(zh),
+      :lang(ko)
+    ),
+  [data-type-role]:is(
+    :lang(ar),
+    :lang(fa),
+    :lang(he),
+    :lang(hi),
+    :lang(bn),
+    :lang(ta),
+    :lang(te),
+    :lang(kn),
+    :lang(ml),
+    :lang(th),
+    :lang(ja),
+    :lang(zh),
+    :lang(ko)
+  ),
+  [data-type-ugc]
+    :is(h1, h2, h3, h4, h5, h6, p, small, code, kbd, [data-type-role]):not(
+      .typeset *,
+      [data-type-ignore] *
+    ),
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    small,
+    code,
+    kbd,
+    [data-type-role]
+  )[data-type-ugc] {
+    line-height: max(var(--_type-leading, 1.5), var(--type-leading-min));
+  }
+
+  :where(h1, h2, h3, h4, h5, h6, p, small, code, kbd):not(
+      .typeset *,
+      [data-type-ignore] *
+    ):is(
+      :lang(ar),
+      :lang(fa),
+      :lang(he),
+      :lang(hi),
+      :lang(bn),
+      :lang(ta),
+      :lang(te),
+      :lang(kn),
+      :lang(ml),
+      :lang(th),
+      :lang(ja),
+      :lang(zh),
+      :lang(ko)
+    ),
+  [data-type-resume]
+    :is(h1, h2, h3, h4, h5, h6, p, small, code, kbd):is(
+      :lang(ar),
+      :lang(fa),
+      :lang(he),
+      :lang(hi),
+      :lang(bn),
+      :lang(ta),
+      :lang(te),
+      :lang(kn),
+      :lang(ml),
+      :lang(th),
+      :lang(ja),
+      :lang(zh),
+      :lang(ko)
+    ),
+  [data-type-role]:is(
+    :lang(ar),
+    :lang(fa),
+    :lang(he),
+    :lang(hi),
+    :lang(bn),
+    :lang(ta),
+    :lang(te),
+    :lang(kn),
+    :lang(ml),
+    :lang(th),
+    :lang(ja),
+    :lang(zh),
+    :lang(ko)
+  ) {
+    text-transform: none;
+  }
+
+  [data-type-ugc] {
+    overflow-wrap: anywhere;
+  }
+}

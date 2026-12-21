@@ -19,9 +19,9 @@ export function LoadingState({
       aria-label={label}
       className={cn("flex w-full flex-col gap-3", className)}
     >
-      <Skeleton className="h-8 w-1/3 rounded-2xl" />
+      <Skeleton className="h-8 w-1/3 rounded-xl" />
       {Array.from({ length: rows }).map((_, index) => (
-        <Skeleton key={index} className="h-4 w-full rounded-full" />
+        <Skeleton key={index} className="h-4 w-full rounded-md" />
       ))}
       <span className="sr-only">{label}</span>
     </div>

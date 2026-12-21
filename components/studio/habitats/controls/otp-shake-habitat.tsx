@@ -110,10 +110,13 @@ export function OtpShakeHabitat({ compareItemId }: OtpShakeHabitatProps) {
   }, [code, triggerVerify])
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      <div className="relative flex h-full w-full items-center justify-center rounded-[11px] bg-background p-6">
+    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-background select-none">
+      <div className="relative flex h-full w-full items-center justify-center rounded-2xl bg-background p-6">
         <div className="flex w-[216px] flex-col items-center gap-4">
-          <span className="font-heading text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+          <span
+            data-type-role="nano"
+            className="font-semibold text-muted-foreground"
+          >
             Enter verification code
           </span>
 
@@ -150,7 +153,8 @@ export function OtpShakeHabitat({ compareItemId }: OtpShakeHabitatProps) {
                   <div
                     key={idx}
                     data-otp-slot=""
-                    className={`relative flex h-12 w-12 items-center justify-center rounded-[11px] font-heading text-base font-semibold tabular-nums transition-colors will-change-transform ${
+                    data-type-role="title-md"
+                    className={`relative flex h-12 w-12 items-center justify-center rounded-xl font-semibold tabular-nums transition-colors will-change-transform ${
                       isVerified
                         ? "bg-foreground text-background"
                         : isActiveSlot
@@ -170,7 +174,10 @@ export function OtpShakeHabitat({ compareItemId }: OtpShakeHabitatProps) {
           </div>
 
           {errorMsg ? (
-            <span className="font-sans text-[11px] font-medium text-destructive">
+            <span
+              data-type-role="control"
+              className="font-medium text-destructive"
+            >
               {errorMsg}
             </span>
           ) : null}
@@ -179,7 +186,8 @@ export function OtpShakeHabitat({ compareItemId }: OtpShakeHabitatProps) {
             type="button"
             onClick={handleVerify}
             aria-label="Verify code"
-            className="inline-flex h-9 w-[216px] cursor-pointer items-center justify-center rounded-[10px] bg-foreground font-heading text-xs font-medium text-background transition-opacity hover:opacity-90 active:scale-95"
+            data-type-role="panel-title"
+            className="inline-flex h-9 w-[216px] cursor-pointer items-center justify-center rounded-lg bg-foreground font-medium text-background transition-opacity hover:opacity-90 active:scale-95"
           >
             {isVerified ? "Verified" : "Verify Code"}
           </button>

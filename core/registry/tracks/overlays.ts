@@ -3,7 +3,7 @@
  * @description Transition tracks for overlay component habitats (Modal Dialog, Drawer Sheet, Filter Dropdown).
  */
 
-import { TransitionTrackPlugin } from "../../schema"
+import { type TransitionTrackPlugin } from "../../schema"
 import { createChannel } from "./shared"
 
 // ============================================================================

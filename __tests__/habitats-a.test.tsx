@@ -395,13 +395,13 @@ describe("In-Process Habitats & usePairedHabitat (Step B-3A)", () => {
         storeApi!.getState().seekScoped(480)
       })
 
-      // Internal container receives concentric clipPath inset(0px 34.00% 0px 0px round 11px)
+      // Internal container receives concentric clipPath inset(0px 34.00% 0px 0px round 16px)
       const internalContainer = container.querySelector(
-        ".rounded-\\[11px\\]"
+        ".z-20.rounded-2xl"
       ) as HTMLElement
       expect(internalContainer).not.toBeNull()
       expect(internalContainer.style.clipPath).toBe(
-        "inset(0px 34.00% 0px 0px round 11px)"
+        "inset(0px 34.00% 0px 0px round 16px)"
       )
 
       // Trigger shift has translated -17%
@@ -418,7 +418,7 @@ describe("In-Process Habitats & usePairedHabitat (Step B-3A)", () => {
       })
 
       expect(internalContainer.style.clipPath).toBe(
-        "inset(0px 0.00% 0px 0px round 11px)"
+        "inset(0px 0.00% 0px 0px round 16px)"
       )
       expect(triggerWrapper.style.transform).toContain("0%")
     })
@@ -510,13 +510,13 @@ describe("In-Process Habitats & usePairedHabitat (Step B-3A)", () => {
         storeApi!.getState().seekScoped(480)
       })
 
-      // Internal container receives concentric clipPath inset(0px 0px 42.00% 0px round 11px)
+      // Internal container receives concentric clipPath inset(0px 0px 42.00% 0px round 16px)
       const internalContainer = container.querySelector(
-        ".rounded-\\[11px\\]"
+        ".z-20.rounded-2xl"
       ) as HTMLElement
       expect(internalContainer).not.toBeNull()
       expect(internalContainer.style.clipPath).toBe(
-        "inset(0px 0px 42.00% 0px round 11px)"
+        "inset(0px 0px 42.00% 0px round 16px)"
       )
 
       // Trigger shift has translated -21%
@@ -533,7 +533,7 @@ describe("In-Process Habitats & usePairedHabitat (Step B-3A)", () => {
       })
 
       expect(internalContainer.style.clipPath).toBe(
-        "inset(0px 0px 0.00% 0px round 11px)"
+        "inset(0px 0px 0.00% 0px round 16px)"
       )
       expect(triggerWrapper.style.transform).toContain("0%")
     })

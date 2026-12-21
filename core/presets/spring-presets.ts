@@ -7,7 +7,7 @@
  * - Every preset includes a valid fallback Bézier definition.
  */
 
-import { EaseCurve } from "../schema"
+import { type EaseCurve } from "../schema"
 
 export const CANONICAL_SPRING_PRESETS: readonly EaseCurve[] = [
   {

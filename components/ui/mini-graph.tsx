@@ -2,8 +2,8 @@
 
 import { useMemo } from "react"
 import {
-  BezierParams,
-  SpringParams,
+  type BezierParams,
+  type SpringParams,
   computeSpringSettleTimeMs,
   solveSpringAtTime,
 } from "@/core"

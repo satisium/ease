@@ -148,12 +148,15 @@ function StudioShellInner() {
   return (
     <>
       {/* 📱 Mobile Guard (< 1024px) */}
-      <div className="flex h-dvh w-full items-center justify-center bg-muted p-4 font-sans select-none lg:hidden">
-        <div className="flex w-full max-w-[340px] flex-col items-center gap-3 rounded-[20px] bg-background p-6 text-center">
-          <h2 className="font-heading text-base font-semibold text-foreground">
+      <div className="flex h-dvh w-full items-center justify-center bg-muted p-4 select-none lg:hidden">
+        <div className="flex w-full max-w-[340px] flex-col items-center gap-3 rounded-2xl bg-background p-6 text-center">
+          <h2
+            data-type-role="title-md"
+            className="font-semibold text-foreground"
+          >
             Satisium Ease
           </h2>
-          <p className="font-sans text-xs leading-relaxed text-muted-foreground">
+          <p data-type-role="body-xs" className="text-muted-foreground">
             Crafted for desktop screens (1024px+) to sculpt 120fps motion
             curves, inspect physics dynamics, and run side-by-side curve duels.
           </p>
@@ -161,7 +164,8 @@ function StudioShellInner() {
             type="button"
             onClick={handleCopyMobileUrl}
             aria-label="Copy studio link for desktop"
-            className="inline-flex h-9 w-full cursor-pointer items-center justify-center rounded-[10px] bg-foreground font-heading text-xs font-medium text-background transition-opacity hover:opacity-90"
+            data-type-role="panel-title"
+            className="inline-flex h-9 w-full cursor-pointer items-center justify-center rounded-lg bg-foreground font-medium text-background motion-instant hover:opacity-90"
           >
             {copiedMobileUrl ? "Link Copied" : "Copy Link for Desktop"}
           </button>
@@ -169,7 +173,8 @@ function StudioShellInner() {
             href={PROJECT.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-9 w-full items-center justify-center rounded-[10px] bg-secondary font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted"
+            data-type-role="panel-title"
+            className="inline-flex h-9 w-full items-center justify-center rounded-lg bg-secondary font-medium text-foreground motion-instant hover:bg-muted"
           >
             View on GitHub
           </a>
@@ -177,7 +182,7 @@ function StudioShellInner() {
       </div>
 
       {/* 🖥️ Desktop Workstation (1024px+) */}
-      <div className="hidden h-dvh w-full overflow-hidden bg-muted p-2 font-sans select-none lg:block">
+      <div className="hidden h-dvh w-full overflow-hidden bg-muted p-2 select-none lg:block">
         <AuditionView />
         <ExportDialog />
       </div>

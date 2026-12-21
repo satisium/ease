@@ -23,13 +23,15 @@
     "components/studio/modes/audition/right-flank/archetype-laws.ts",
     "components/studio/modes/audition/right-flank/sponsor-ad-slab.tsx",
     "components/ui/**",
+    "design-system/**",
     "hooks/use-media-query.ts",
     "hooks/use-scroll-spy.ts",
     "hooks/use-track-event.ts",
     "lib/nav.ts",
     "lib/pricing.ts",
     "postcss.config.mjs",
-    "store/index.ts"
+    "store/index.ts",
+    "styles/**"
   ],
   "ignoreDependencies": [
     "@gsap/react",

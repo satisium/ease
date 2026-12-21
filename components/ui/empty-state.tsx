@@ -27,22 +27,25 @@ export function EmptyState({
       className={cn(
         "flex flex-col items-center justify-center gap-4 px-6 py-16 text-center",
         variant === "dashed" &&
-          "rounded-3xl border border-dashed border-border",
+          "rounded-2xl border border-dashed border-border",
         className
       )}
     >
       {icon ? (
-        <span className="flex size-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground [&_svg]:size-5">
+        <span className="flex size-12 items-center justify-center rounded-xl bg-muted text-muted-foreground [&_svg]:size-5">
           {icon}
         </span>
       ) : null}
 
       <div className="flex flex-col gap-1.5">
-        <h3 className="font-heading text-h6 font-bold text-foreground">
+        <h3 data-type-role="title-sm" className="text-foreground">
           {title}
         </h3>
         {description ? (
-          <p className="max-w-sm text-sm text-balance text-muted-foreground">
+          <p
+            data-type-role="body-sm"
+            className="max-w-sm text-balance text-muted-foreground"
+          >
             {description}
           </p>
         ) : null}

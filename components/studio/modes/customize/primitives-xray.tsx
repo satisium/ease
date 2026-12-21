@@ -16,7 +16,7 @@ import * as React from "react"
 import { motion, LayoutGroup } from "motion/react"
 import { useTransitionTrack } from "@/hooks/use-transition-track"
 import { cn } from "@/lib/utils"
-import { SATISIUM_SPRING_PILL, SATISIUM_PRESS_CLASS } from "@/lib/motion"
+import { SATISIUM_SPRING_PILL } from "@/lib/motion"
 
 export type PrimitiveFilter =
   "all" | "position" | "scale" | "opacity" | "rotate"
@@ -79,7 +79,7 @@ export function PrimitivesXRay({
       {shouldShowFilterBar && (
         <div className="z-10 mb-2 flex items-center justify-between">
           <LayoutGroup id="primitives-filter-group">
-            <div className="flex items-center rounded-[10px] bg-background p-0.5">
+            <div className="flex items-center rounded-lg bg-background p-0.5">
               {(["all", "position", "scale", "opacity", "rotate"] as const).map(
                 (filter) => {
                   const isSelected = activeFilter === filter
@@ -89,9 +89,9 @@ export function PrimitivesXRay({
                       type="button"
                       aria-label={`Filter ${filter} primitive`}
                       onClick={() => handleSetFilter(filter)}
+                      data-type-role="control"
                       className={cn(
-                        "relative z-10 h-6 cursor-pointer rounded-[8px] px-2 font-sans text-[11px] font-medium capitalize transition-colors outline-none",
-                        SATISIUM_PRESS_CLASS,
+                        "relative z-10 h-6 cursor-pointer rounded-md px-2 font-medium capitalize motion-instant outline-none",
                         isSelected
                           ? "font-semibold text-foreground"
                           : "text-muted-foreground hover:text-foreground"
@@ -101,7 +101,7 @@ export function PrimitivesXRay({
                         <motion.div
                           layoutId="primitives-filter-pill"
                           transition={SATISIUM_SPRING_PILL}
-                          className="absolute inset-0 rounded-[8px] bg-secondary"
+                          className="absolute inset-0 rounded-md bg-secondary"
                         />
                       )}
                       <span className="relative z-20">{filter}</span>
@@ -120,12 +120,15 @@ export function PrimitivesXRay({
           {/* Top Card: Position Track */}
           <div
             className={cn(
-              "flex min-h-0 flex-[1] flex-col justify-between overflow-hidden rounded-[12px]",
+              "flex min-h-0 flex-[1] flex-col justify-between overflow-hidden rounded-xl",
               cardBg,
               isCompare ? "p-2.5" : "p-3.5"
             )}
           >
-            <span className="font-heading text-xs font-medium text-muted-foreground">
+            <span
+              data-type-role="panel-title"
+              className="font-medium text-muted-foreground"
+            >
               Position
             </span>
 
@@ -133,7 +136,7 @@ export function PrimitivesXRay({
             <div className="my-auto flex w-full items-center">
               <div
                 className={cn(
-                  "relative flex w-full items-center justify-between rounded-[10px] px-2",
+                  "relative flex w-full items-center justify-between rounded-lg px-2",
                   runwayTrackBg,
                   isCompare ? "h-18" : "h-20"
                 )}
@@ -141,13 +144,13 @@ export function PrimitivesXRay({
                 {/* Left/Right Ghost Anchor Pads */}
                 <div
                   className={cn(
-                    "shrink-0 rounded-[12px] bg-secondary",
+                    "shrink-0 rounded-xl bg-secondary",
                     isCompare ? "size-14" : "size-16"
                   )}
                 />
                 <div
                   className={cn(
-                    "shrink-0 rounded-[12px] bg-secondary",
+                    "shrink-0 rounded-xl bg-secondary",
                     isCompare ? "size-14" : "size-16"
                   )}
                 />
@@ -167,7 +170,7 @@ export function PrimitivesXRay({
                     >
                       <div
                         className={cn(
-                          "flex items-center justify-center rounded-[12px] bg-foreground",
+                          "flex items-center justify-center rounded-xl bg-foreground",
                           isCompare ? "size-14" : "size-16"
                         )}
                       >
@@ -190,18 +193,21 @@ export function PrimitivesXRay({
             {/* Scale Card */}
             <div
               className={cn(
-                "relative flex flex-col justify-between overflow-hidden rounded-[12px]",
+                "relative flex flex-col justify-between overflow-hidden rounded-xl",
                 cardBg,
                 isCompare ? "p-2.5" : "p-3"
               )}
             >
-              <span className="font-heading text-xs font-medium text-muted-foreground">
+              <span
+                data-type-role="panel-title"
+                className="font-medium text-muted-foreground"
+              >
                 Scale
               </span>
               <div className="relative flex flex-1 items-center justify-center">
                 <div
                   className={cn(
-                    "absolute rounded-[12px]",
+                    "absolute rounded-xl",
                     ghostBoxBg,
                     isCompare ? "size-14" : "size-16"
                   )}
@@ -210,7 +216,7 @@ export function PrimitivesXRay({
                   ref={bindRef("scale")}
                   data-testid="primitive-scale-node"
                   className={cn(
-                    "relative z-10 flex items-center justify-center rounded-[12px] bg-foreground will-change-transform",
+                    "relative z-10 flex items-center justify-center rounded-xl bg-foreground will-change-transform",
                     isCompare ? "size-14" : "size-16"
                   )}
                 >
@@ -227,18 +233,21 @@ export function PrimitivesXRay({
             {/* Opacity Card */}
             <div
               className={cn(
-                "relative flex flex-col justify-between overflow-hidden rounded-[12px]",
+                "relative flex flex-col justify-between overflow-hidden rounded-xl",
                 cardBg,
                 isCompare ? "p-2.5" : "p-3"
               )}
             >
-              <span className="font-heading text-xs font-medium text-muted-foreground">
+              <span
+                data-type-role="panel-title"
+                className="font-medium text-muted-foreground"
+              >
                 Opacity
               </span>
               <div className="relative flex flex-1 items-center justify-center">
                 <div
                   className={cn(
-                    "absolute rounded-[12px]",
+                    "absolute rounded-xl",
                     ghostBoxBg,
                     isCompare ? "size-14" : "size-16"
                   )}
@@ -247,7 +256,7 @@ export function PrimitivesXRay({
                   ref={bindRef("opacity")}
                   data-testid="primitive-opacity-node"
                   className={cn(
-                    "will-change-opacity relative z-10 flex items-center justify-center rounded-[12px] bg-foreground",
+                    "will-change-opacity relative z-10 flex items-center justify-center rounded-xl bg-foreground",
                     isCompare ? "size-14" : "size-16"
                   )}
                 >
@@ -264,18 +273,21 @@ export function PrimitivesXRay({
             {/* Rotate Card */}
             <div
               className={cn(
-                "relative flex flex-col justify-between overflow-hidden rounded-[12px]",
+                "relative flex flex-col justify-between overflow-hidden rounded-xl",
                 cardBg,
                 isCompare ? "p-2.5" : "p-3"
               )}
             >
-              <span className="font-heading text-xs font-medium text-muted-foreground">
+              <span
+                data-type-role="panel-title"
+                className="font-medium text-muted-foreground"
+              >
                 Rotate
               </span>
               <div className="relative flex flex-1 items-center justify-center">
                 <div
                   className={cn(
-                    "absolute rounded-[12px]",
+                    "absolute rounded-xl",
                     ghostBoxBg,
                     isCompare ? "size-14" : "size-16"
                   )}
@@ -284,7 +296,7 @@ export function PrimitivesXRay({
                   ref={bindRef("rotate")}
                   data-testid="primitive-rotate-node"
                   className={cn(
-                    "relative z-10 flex items-center justify-center rounded-[12px] bg-foreground will-change-transform",
+                    "relative z-10 flex items-center justify-center rounded-xl bg-foreground will-change-transform",
                     isCompare ? "size-14" : "size-16"
                   )}
                 >
@@ -302,22 +314,25 @@ export function PrimitivesXRay({
       ) : activeFilter === "position" ? (
         <div
           className={cn(
-            "flex h-full min-h-0 flex-1 flex-col justify-between overflow-hidden rounded-[12px] p-4",
+            "flex h-full min-h-0 flex-1 flex-col justify-between overflow-hidden rounded-xl p-4",
             cardBg
           )}
         >
-          <span className="font-heading text-xs font-medium text-muted-foreground">
+          <span
+            data-type-role="panel-title"
+            className="font-medium text-muted-foreground"
+          >
             Position
           </span>
 
           <div
             className={cn(
-              "relative flex h-20 w-full items-center justify-between rounded-[10px] px-2",
+              "relative flex h-20 w-full items-center justify-between rounded-lg px-2",
               runwayTrackBg
             )}
           >
-            <div className="size-16 shrink-0 rounded-[12px] bg-secondary" />
-            <div className="size-16 shrink-0 rounded-[12px] bg-secondary" />
+            <div className="size-16 shrink-0 rounded-xl bg-secondary" />
+            <div className="size-16 shrink-0 rounded-xl bg-secondary" />
             <div className="absolute inset-x-2 flex items-center">
               <div className="relative flex w-full items-center">
                 <div
@@ -325,7 +340,7 @@ export function PrimitivesXRay({
                   data-testid="primitive-position-wrapper"
                   className="w-[calc(100%-64px)] shrink-0 will-change-transform"
                 >
-                  <div className="flex size-16 items-center justify-center rounded-[12px] bg-foreground">
+                  <div className="flex size-16 items-center justify-center rounded-xl bg-foreground">
                     <div className="size-2 rounded-full bg-background" />
                   </div>
                 </div>
@@ -336,21 +351,22 @@ export function PrimitivesXRay({
       ) : activeFilter === "scale" ? (
         <div
           className={cn(
-            "flex h-full min-h-0 flex-1 flex-col justify-between overflow-hidden rounded-[12px] p-4",
+            "flex h-full min-h-0 flex-1 flex-col justify-between overflow-hidden rounded-xl p-4",
             cardBg
           )}
         >
-          <span className="font-heading text-xs font-medium text-muted-foreground">
+          <span
+            data-type-role="panel-title"
+            className="font-medium text-muted-foreground"
+          >
             Scale
           </span>
           <div className="relative flex flex-1 items-center justify-center">
-            <div
-              className={cn("absolute size-20 rounded-[16px]", ghostBoxBg)}
-            />
+            <div className={cn("absolute size-20 rounded-xl", ghostBoxBg)} />
             <div
               ref={bindRef("scale")}
               data-testid="primitive-scale-node"
-              className="relative z-10 flex size-20 items-center justify-center rounded-[16px] bg-foreground will-change-transform"
+              className="relative z-10 flex size-20 items-center justify-center rounded-xl bg-foreground will-change-transform"
             >
               <div className="size-2 rounded-full bg-background" />
             </div>
@@ -359,21 +375,22 @@ export function PrimitivesXRay({
       ) : activeFilter === "opacity" ? (
         <div
           className={cn(
-            "flex h-full min-h-0 flex-1 flex-col justify-between overflow-hidden rounded-[12px] p-4",
+            "flex h-full min-h-0 flex-1 flex-col justify-between overflow-hidden rounded-xl p-4",
             cardBg
           )}
         >
-          <span className="font-heading text-xs font-medium text-muted-foreground">
+          <span
+            data-type-role="panel-title"
+            className="font-medium text-muted-foreground"
+          >
             Opacity
           </span>
           <div className="relative flex flex-1 items-center justify-center">
-            <div
-              className={cn("absolute size-20 rounded-[16px]", ghostBoxBg)}
-            />
+            <div className={cn("absolute size-20 rounded-xl", ghostBoxBg)} />
             <div
               ref={bindRef("opacity")}
               data-testid="primitive-opacity-node"
-              className="will-change-opacity relative z-10 flex size-20 items-center justify-center rounded-[16px] bg-foreground"
+              className="will-change-opacity relative z-10 flex size-20 items-center justify-center rounded-xl bg-foreground"
             >
               <div className="size-2 rounded-full bg-background" />
             </div>
@@ -382,21 +399,22 @@ export function PrimitivesXRay({
       ) : (
         <div
           className={cn(
-            "flex h-full min-h-0 flex-1 flex-col justify-between overflow-hidden rounded-[12px] p-4",
+            "flex h-full min-h-0 flex-1 flex-col justify-between overflow-hidden rounded-xl p-4",
             cardBg
           )}
         >
-          <span className="font-heading text-xs font-medium text-muted-foreground">
+          <span
+            data-type-role="panel-title"
+            className="font-medium text-muted-foreground"
+          >
             Rotate
           </span>
           <div className="relative flex flex-1 items-center justify-center">
-            <div
-              className={cn("absolute size-20 rounded-[16px]", ghostBoxBg)}
-            />
+            <div className={cn("absolute size-20 rounded-xl", ghostBoxBg)} />
             <div
               ref={bindRef("rotate")}
               data-testid="primitive-rotate-node"
-              className="relative z-10 flex size-20 items-center justify-center rounded-[16px] bg-foreground will-change-transform"
+              className="relative z-10 flex size-20 items-center justify-center rounded-xl bg-foreground will-change-transform"
             >
               <div className="size-2 rounded-full bg-background" />
             </div>

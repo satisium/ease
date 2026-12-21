@@ -1,0 +1,499 @@
+/* ============================================================================
+ * MOTION CONTRACT MANIFEST (Motion Engine v1.7 — Do Not Edit)
+ * Layers:    @layer motion.base, motion.safety (Pure W3C CSS — zero host coupling)
+ * Preset:    custom (exitRatio: 0.72 | reduced: 120ms | tailwindV4: true)
+ * CSS Utils: motion-instant, motion-micro, motion-press (composable), motion-spring-snappy, motion-spring-smooth, motion-spring-drawer
+ * JS Module: styles/motion/motion.generated.ts (motionSprings, motionTransitions, motionPanelTransitions, motionPresets, withReducedBlur, staggerDelay)
+ * Adapters:  data-motion-adapter="surface | overlay" (radix, base-ui, popover)
+ * Scopes:    data-motion-scope="app | docs | landing"
+ * Exclusive: landing: data-motion-hero, motionLandingPresets
+ * Rules:     Silence is default. Use registered .motion-* utilities or motionPresets.
+ *            NEVER write transition-all, layout animations, raw duration-* or ease-*, or 0ms resets.
+ * ============================================================================ */
+
+@layer motion.base, motion.safety;
+
+@layer motion.base {
+  /* 1. Invariant Base Tokens, Pre-Computed Perceptual Exits & Fallback Curves */
+  :root {
+    --motion-reduced-duration: 120ms;
+    --motion-curve-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --motion-curve-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --motion-curve-cinematic: cubic-bezier(0.65, 0, 0.076, 1);
+    --motion-curve-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+
+    --motion-instant-enter: 120ms;
+    --motion-instant-exit: 86ms;
+    --motion-micro-enter: 180ms;
+    --motion-micro-exit: 130ms;
+    --motion-panel-flank: 380ms;
+    --motion-panel-collapse: 420ms;
+    --motion-panel-stage: 460ms;
+    --motion-panel-ease: var(--motion-curve-sheet);
+    --motion-drawer-exit: 193ms;
+
+    --motion-distance-sm: 0px;
+    --motion-distance-md: 12px;
+    --motion-distance-drawer: 100%;
+    --motion-scale-surface: 0.96;
+    --motion-press-scale: 0.97;
+
+    --motion-spring-drawer-duration: 268ms;
+    --motion-spring-drawer-ease: cubic-bezier(0.205, 0.051, 0.315, 0.889);
+  }
+
+  /* 2. Complete Scope Emission for Scope-Varying Springs & Pre-Computed Timings */
+  :root,
+  [data-motion-scope="app"] {
+    --motion-surface-exit: 118ms;
+    --motion-overlay-enter: 242ms;
+    --motion-overlay-exit: 174ms;
+    --motion-spring-snappy-duration: 164ms;
+    --motion-spring-snappy-ease: cubic-bezier(0.22, 0.028, 0.393, 0.858);
+    --motion-spring-smooth-duration: 242ms;
+    --motion-spring-smooth-ease: cubic-bezier(0.215, 0.034, 0.367, 0.871);
+    --motion-hero-distance: initial;
+    --motion-hero-duration: initial;
+  }
+
+  [data-motion-scope="docs"] {
+    --motion-surface-exit: 155ms;
+    --motion-overlay-enter: 291ms;
+    --motion-overlay-exit: 210ms;
+    --motion-spring-snappy-duration: 215ms;
+    --motion-spring-snappy-ease: cubic-bezier(0.215, 0.034, 0.367, 0.871);
+    --motion-spring-smooth-duration: 291ms;
+    --motion-spring-smooth-ease: cubic-bezier(0.207, 0.049, 0.323, 0.887);
+    --motion-hero-distance: initial;
+    --motion-hero-duration: initial;
+  }
+
+  [data-motion-scope="landing"] {
+    --motion-surface-exit: 118ms;
+    --motion-overlay-enter: 276ms;
+    --motion-overlay-exit: 199ms;
+    --motion-spring-snappy-duration: 164ms;
+    --motion-spring-snappy-ease: cubic-bezier(0.22, 0.028, 0.393, 0.858);
+    --motion-spring-smooth-duration: 276ms;
+    --motion-spring-smooth-ease: cubic-bezier(0.211, 0.038, 0.352, 0.878);
+    --motion-hero-distance: 14px;
+    --motion-hero-duration: 360ms;
+  }
+
+  /* 3. Closed-Form ODE CSS linear() Springs Coupled Strictly With Settled Durations */
+  @supports (transition-timing-function: linear(0, 1)) {
+    :root {
+      --motion-spring-drawer-duration: 702ms;
+      --motion-spring-drawer-ease: linear(
+        0,
+        0.005 0.8%,
+        0.017 1.6%,
+        0.073 3.5%,
+        0.479 12.9%,
+        0.581 15.6%,
+        0.668 18.4%,
+        0.739 21.1%,
+        0.804 24.2%,
+        0.854 27.3%,
+        0.896 30.9%,
+        0.93 34.8%,
+        0.954 39.1%,
+        0.973 44.1%,
+        0.986 50.4%,
+        0.993 57%,
+        0.997 66%,
+        1
+      );
+    }
+
+    :root,
+    [data-motion-scope="app"] {
+      --motion-spring-snappy-duration: 495ms;
+      --motion-spring-snappy-ease: linear(
+        0,
+        0.004 0.8%,
+        0.023 2%,
+        0.096 4.3%,
+        0.517 13.7%,
+        0.7 18.8%,
+        0.776 21.5%,
+        0.843 24.6%,
+        0.894 27.7%,
+        0.931 30.9%,
+        0.957 34%,
+        0.978 37.9%,
+        0.991 41.8%,
+        0.999 46.9%,
+        1.002 56.6%,
+        1
+      );
+      --motion-spring-smooth-duration: 468ms;
+      --motion-spring-smooth-ease: linear(
+        0,
+        0.004 1.2%,
+        0.021 2.7%,
+        0.084 5.9%,
+        0.171 9%,
+        0.48 19.1%,
+        0.574 22.7%,
+        0.656 26.2%,
+        0.719 29.3%,
+        0.779 32.8%,
+        0.828 36.3%,
+        0.868 39.8%,
+        0.906 44.1%,
+        0.938 49.2%,
+        0.962 54.7%,
+        0.979 60.5%,
+        0.99 67.2%,
+        0.996 75.4%,
+        1
+      );
+    }
+
+    [data-motion-scope="docs"] {
+      --motion-spring-snappy-duration: 416ms;
+      --motion-spring-snappy-ease: linear(
+        0,
+        0.004 1.2%,
+        0.021 2.7%,
+        0.084 5.9%,
+        0.171 9%,
+        0.481 19.1%,
+        0.575 22.7%,
+        0.657 26.2%,
+        0.72 29.3%,
+        0.779 32.8%,
+        0.829 36.3%,
+        0.868 39.8%,
+        0.906 44.1%,
+        0.939 49.2%,
+        0.962 54.7%,
+        0.979 60.5%,
+        0.99 67.2%,
+        0.996 75.4%,
+        1
+      );
+      --motion-spring-smooth-duration: 736ms;
+      --motion-spring-smooth-ease: linear(
+        0,
+        0.004 0.8%,
+        0.023 2%,
+        0.08 3.9%,
+        0.484 13.7%,
+        0.582 16.4%,
+        0.666 19.1%,
+        0.735 21.9%,
+        0.799 25%,
+        0.855 28.5%,
+        0.896 32%,
+        0.929 35.9%,
+        0.954 40.2%,
+        0.972 45.3%,
+        0.986 51.6%,
+        0.993 58.2%,
+        0.997 67.2%,
+        1
+      );
+    }
+
+    [data-motion-scope="landing"] {
+      --motion-spring-snappy-duration: 495ms;
+      --motion-spring-snappy-ease: linear(
+        0,
+        0.004 0.8%,
+        0.023 2%,
+        0.096 4.3%,
+        0.517 13.7%,
+        0.7 18.8%,
+        0.776 21.5%,
+        0.843 24.6%,
+        0.894 27.7%,
+        0.931 30.9%,
+        0.957 34%,
+        0.978 37.9%,
+        0.991 41.8%,
+        0.999 46.9%,
+        1.002 56.6%,
+        1
+      );
+      --motion-spring-smooth-duration: 598ms;
+      --motion-spring-smooth-ease: linear(
+        0,
+        0.006 1.2%,
+        0.021 2.3%,
+        0.085 5.1%,
+        0.486 16.8%,
+        0.58 19.9%,
+        0.661 23%,
+        0.73 26.2%,
+        0.794 29.7%,
+        0.844 33.2%,
+        0.884 36.7%,
+        0.92 41%,
+        0.948 45.7%,
+        0.968 50.8%,
+        0.982 56.6%,
+        0.991 63.3%,
+        0.997 71.5%,
+        1
+      );
+    }
+  }
+
+  /* 4. Self-Contained Atomic Utilities + Zero-Specificity .motion-press Fallback */
+  :where(.motion-press) {
+    transition-property: scale, opacity, background-color, border-color, color;
+    transition-duration: var(--motion-micro-exit);
+    transition-timing-function: var(--motion-curve-out);
+  }
+
+  .motion-instant {
+    transition-property: color, background-color, border-color, opacity;
+    transition-duration: var(--motion-instant-enter);
+    transition-timing-function: var(--motion-curve-out);
+  }
+
+  .motion-micro {
+    transition-property:
+      color, background-color, border-color, opacity, transform, scale,
+      translate;
+    transition-duration: var(--motion-micro-enter);
+    transition-timing-function: var(--motion-curve-out);
+  }
+
+  .motion-press:active:not(:disabled, [aria-disabled="true"], [data-disabled]) {
+    scale: var(--motion-press-scale);
+  }
+
+  .motion-spring-snappy {
+    transition-property: transform, scale, translate, opacity, clip-path;
+    transition-duration: var(--motion-spring-snappy-duration);
+    transition-timing-function: var(--motion-spring-snappy-ease);
+  }
+
+  .motion-spring-smooth {
+    transition-property: transform, scale, translate, opacity, clip-path;
+    transition-duration: var(--motion-spring-smooth-duration);
+    transition-timing-function: var(--motion-spring-smooth-ease);
+  }
+
+  .motion-spring-drawer {
+    transition-property: transform, scale, translate, opacity;
+    transition-duration: var(--motion-spring-drawer-duration);
+    transition-timing-function: var(--motion-spring-drawer-ease);
+  }
+
+  /* 5. Opt-In Headless Overlay & Native Popover Adapters */
+  [data-motion-adapter="surface"][data-side="top"] {
+    transform-origin: bottom center;
+    --_motion-y: var(--motion-distance-sm);
+    --_motion-x: 0px;
+  }
+  [data-motion-adapter="surface"][data-side="bottom"] {
+    transform-origin: top center;
+    --_motion-y: calc(var(--motion-distance-sm) * -1);
+    --_motion-x: 0px;
+  }
+  [data-motion-adapter="surface"][data-side="left"] {
+    transform-origin: right center;
+    --_motion-x: var(--motion-distance-sm);
+    --_motion-y: 0px;
+  }
+  [data-motion-adapter="surface"][data-side="right"] {
+    transform-origin: left center;
+    --_motion-x: calc(var(--motion-distance-sm) * -1);
+    --_motion-y: 0px;
+  }
+
+  [data-motion-adapter="surface"][data-state="open"] {
+    animation: motion-surface-in var(--motion-spring-snappy-duration)
+      var(--motion-spring-snappy-ease) both;
+  }
+
+  [data-motion-adapter="surface"][data-state="closed"] {
+    animation: motion-surface-out var(--motion-surface-exit)
+      var(--motion-curve-out) both;
+  }
+
+  [data-motion-adapter="overlay"][data-state="open"] {
+    animation: motion-fade-in var(--motion-overlay-enter)
+      var(--motion-curve-out) both;
+  }
+
+  [data-motion-adapter="overlay"][data-state="closed"] {
+    animation: motion-fade-out var(--motion-overlay-exit)
+      var(--motion-curve-out) both;
+  }
+
+  [data-motion-adapter="surface"][data-open] {
+    transition:
+      opacity var(--motion-spring-snappy-duration)
+        var(--motion-spring-snappy-ease),
+      scale var(--motion-spring-snappy-duration)
+        var(--motion-spring-snappy-ease),
+      translate var(--motion-spring-snappy-duration)
+        var(--motion-spring-snappy-ease);
+  }
+  [data-motion-adapter="surface"][data-starting-style],
+  [data-motion-adapter="surface"][data-ending-style] {
+    opacity: 0;
+    scale: var(--motion-scale-surface);
+    translate: var(--_motion-x, 0px) var(--_motion-y, -6px);
+  }
+  [data-motion-adapter="surface"][data-ending-style] {
+    transition-duration: var(--motion-surface-exit);
+    transition-timing-function: var(--motion-curve-out);
+  }
+
+  [popover][data-motion-adapter="surface"] {
+    opacity: 0;
+    scale: var(--motion-scale-surface);
+    translate: 0 calc(var(--motion-distance-sm) * -1);
+    transition:
+      opacity var(--motion-surface-exit) var(--motion-curve-out),
+      scale var(--motion-surface-exit) var(--motion-curve-out),
+      translate var(--motion-surface-exit) var(--motion-curve-out),
+      display var(--motion-surface-exit) allow-discrete,
+      overlay var(--motion-surface-exit) allow-discrete;
+  }
+
+  [popover][data-motion-adapter="surface"]:popover-open {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+    transition-duration: var(--motion-spring-snappy-duration);
+    transition-timing-function: var(--motion-spring-snappy-ease);
+  }
+
+  @starting-style {
+    [popover][data-motion-adapter="surface"]:popover-open {
+      opacity: 0;
+      scale: var(--motion-scale-surface);
+      translate: 0 calc(var(--motion-distance-sm) * -1);
+    }
+  }
+
+  /* 6. Scope "landing" Exclusive Intent — SSR-Safe CSS-Only Entry */
+  [data-motion-scope="landing"] [data-motion-hero] {
+    animation: motion-hero-in var(--motion-hero-duration)
+      var(--motion-curve-out) both;
+  }
+
+  [data-motion-scope="landing"]
+    [data-motion-scope]:not([data-motion-scope="landing"])
+    [data-motion-hero] {
+    animation: none;
+  }
+
+  @keyframes motion-surface-in {
+    from {
+      opacity: 0;
+      scale: var(--motion-scale-surface);
+      translate: var(--_motion-x, 0px) var(--_motion-y, -6px);
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes motion-surface-out {
+    from {
+      opacity: 1;
+      scale: 1;
+      translate: 0 0;
+    }
+    to {
+      opacity: 0;
+      scale: var(--motion-scale-surface);
+      translate: var(--_motion-x, 0px) var(--_motion-y, -6px);
+    }
+  }
+
+  @keyframes motion-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes motion-fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes motion-hero-in {
+    from {
+      opacity: 0;
+      translate: 0 var(--motion-hero-distance);
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes motion-reduced-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* 7. Event-Safe Vestibular Safety Layer (Zero !important — Exact Reduced-Motion Parity) */
+@layer motion.safety {
+  @media (prefers-reduced-motion: reduce) {
+    :root,
+    [data-motion-scope] {
+      --motion-distance-sm: 0px;
+      --motion-distance-md: 0px;
+      --motion-distance-drawer: 0px;
+      --motion-hero-distance: 0px;
+      --motion-scale-surface: 1;
+      --motion-press-scale: 1;
+
+      --motion-instant-enter: var(--motion-reduced-duration);
+      --motion-instant-exit: var(--motion-reduced-duration);
+      --motion-micro-enter: var(--motion-reduced-duration);
+      --motion-micro-exit: var(--motion-reduced-duration);
+      --motion-panel-flank: var(--motion-reduced-duration);
+      --motion-panel-collapse: var(--motion-reduced-duration);
+      --motion-panel-stage: var(--motion-reduced-duration);
+      --motion-panel-ease: ease-out;
+      --motion-surface-exit: var(--motion-reduced-duration);
+      --motion-overlay-enter: var(--motion-reduced-duration);
+      --motion-overlay-exit: var(--motion-reduced-duration);
+      --motion-drawer-exit: var(--motion-reduced-duration);
+      --motion-hero-duration: var(--motion-reduced-duration);
+
+      --motion-spring-snappy-duration: var(--motion-reduced-duration);
+      --motion-spring-smooth-duration: var(--motion-reduced-duration);
+      --motion-spring-drawer-duration: var(--motion-reduced-duration);
+
+      --motion-spring-snappy-ease: ease-out;
+      --motion-spring-smooth-ease: ease-out;
+      --motion-spring-drawer-ease: ease-out;
+    }
+
+    [data-motion-scope="landing"] [data-motion-hero] {
+      animation: motion-reduced-fade var(--motion-reduced-duration) ease-out
+        both;
+    }
+
+    [data-motion-scope="landing"]
+      [data-motion-scope]:not([data-motion-scope="landing"])
+      [data-motion-hero] {
+      animation: none;
+    }
+  }
+}

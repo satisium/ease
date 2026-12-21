@@ -14,7 +14,11 @@
  * - Defensively validates numerical bounds and rejects NaN / Infinity.
  */
 
-import { BezierParams, MotionEngine, SpringParams } from "../schema"
+import {
+  type BezierParams,
+  type MotionEngine,
+  type SpringParams,
+} from "../schema"
 
 /** Result returned when a curve string is successfully parsed. */
 export interface ParsedCurveResult {
@@ -40,7 +44,7 @@ const CSS_KEYWORD_MAP: Record<string, BezierParams> = {
 function extractDurationMs(input: string): number | undefined {
   // 1. Tailwind duration syntax: duration-[280ms] or duration-[0.3s]
   const tailwindMatch = input.match(/duration-\[(\d+(?:\.\d+)?)(ms|s)\]/i)
-  if (tailwindMatch) {
+  if (tailwindMatch?.[1] && tailwindMatch[2]) {
     const val = parseFloat(tailwindMatch[1])
     const unit = tailwindMatch[2].toLowerCase()
     return unit === "s" ? Math.round(val * 1000) : Math.round(val)
@@ -50,7 +54,7 @@ function extractDurationMs(input: string): number | undefined {
   const cssMatch = input.match(
     /(?:transition|duration)?[:\s=]*(\d+(?:\.\d+)?)(ms|s)\b/i
   )
-  if (cssMatch) {
+  if (cssMatch?.[1] && cssMatch[2]) {
     const val = parseFloat(cssMatch[1])
     const unit = cssMatch[2].toLowerCase()
     return unit === "s" ? Math.round(val * 1000) : Math.round(val)
@@ -97,10 +101,10 @@ export function parseCurveString(rawInput: string): ParsedCurveResult | null {
   )
 
   if (cubicBezierMatch) {
-    const x1 = parseFloat(cubicBezierMatch[1])
-    const y1 = parseFloat(cubicBezierMatch[2])
-    const x2 = parseFloat(cubicBezierMatch[3])
-    const y2 = parseFloat(cubicBezierMatch[4])
+    const x1 = parseFloat(cubicBezierMatch[1] ?? "")
+    const y1 = parseFloat(cubicBezierMatch[2] ?? "")
+    const x2 = parseFloat(cubicBezierMatch[3] ?? "")
+    const y2 = parseFloat(cubicBezierMatch[4] ?? "")
 
     if ([x1, y1, x2, y2].every(Number.isFinite)) {
       return {
@@ -123,10 +127,10 @@ export function parseCurveString(rawInput: string): ParsedCurveResult | null {
   )
 
   if (rawArrayMatch) {
-    const x1 = parseFloat(rawArrayMatch[1])
-    const y1 = parseFloat(rawArrayMatch[2])
-    const x2 = parseFloat(rawArrayMatch[3])
-    const y2 = parseFloat(rawArrayMatch[4])
+    const x1 = parseFloat(rawArrayMatch[1] ?? "")
+    const y1 = parseFloat(rawArrayMatch[2] ?? "")
+    const x2 = parseFloat(rawArrayMatch[3] ?? "")
+    const y2 = parseFloat(rawArrayMatch[4] ?? "")
 
     if ([x1, y1, x2, y2].every(Number.isFinite)) {
       return {
@@ -148,15 +152,15 @@ export function parseCurveString(rawInput: string): ParsedCurveResult | null {
   const stiffnessMatch = trimmed.match(/stiffness\s*[:=]\s*(-?\d*\.?\d+)/i)
   const dampingMatch = trimmed.match(/damping\s*[:=]\s*(-?\d*\.?\d+)/i)
 
-  if (stiffnessMatch && dampingMatch) {
+  if (stiffnessMatch?.[1] && dampingMatch?.[1]) {
     const stiffness = parseFloat(stiffnessMatch[1])
     const damping = parseFloat(dampingMatch[1])
 
     const massMatch = trimmed.match(/mass\s*[:=]\s*(-?\d*\.?\d+)/i)
-    const mass = massMatch ? parseFloat(massMatch[1]) : 1
+    const mass = massMatch?.[1] ? parseFloat(massMatch[1]) : 1
 
     const velocityMatch = trimmed.match(/velocity\s*[:=]\s*(-?\d*\.?\d+)/i)
-    const velocity = velocityMatch ? parseFloat(velocityMatch[1]) : 0
+    const velocity = velocityMatch?.[1] ? parseFloat(velocityMatch[1]) : 0
 
     if (
       Number.isFinite(mass) &&
@@ -189,16 +193,16 @@ export function parseCurveString(rawInput: string): ParsedCurveResult | null {
 
     if (functionalSpringMatch[3] !== undefined) {
       // 3 or 4 args: spring(mass, stiffness, damping [, velocity])
-      mass = parseFloat(functionalSpringMatch[1])
-      stiffness = parseFloat(functionalSpringMatch[2])
+      mass = parseFloat(functionalSpringMatch[1] ?? "")
+      stiffness = parseFloat(functionalSpringMatch[2] ?? "")
       damping = parseFloat(functionalSpringMatch[3])
       if (functionalSpringMatch[4] !== undefined) {
         velocity = parseFloat(functionalSpringMatch[4])
       }
     } else {
       // 2 args: spring(stiffness, damping)
-      stiffness = parseFloat(functionalSpringMatch[1])
-      damping = parseFloat(functionalSpringMatch[2])
+      stiffness = parseFloat(functionalSpringMatch[1] ?? "")
+      damping = parseFloat(functionalSpringMatch[2] ?? "")
     }
 
     if (

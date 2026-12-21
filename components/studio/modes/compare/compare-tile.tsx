@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { motion, AnimatePresence } from "motion/react"
+import { motion, AnimatePresence, useReducedMotion } from "motion/react"
 import {
   computeCurveTelemetry,
   trackRegistry,
@@ -17,7 +17,7 @@ import { env } from "@/lib/env"
 import {
   SATISIUM_EASE_DECEL,
   SATISIUM_EASE_ACCEL,
-  SATISIUM_PRESS_CLASS,
+  withReducedBlur,
 } from "@/lib/motion"
 
 const downwardTilePopoverVariants = {
@@ -44,10 +44,10 @@ export interface CompareTileProps {
 }
 
 export function CompareTile({ item, isFastest = false }: CompareTileProps) {
+  const shouldReduceMotion = useReducedMotion()
   const globalCompareTarget = useEaseStore((s) => s.globalCompareTarget)
   const trackBindings = useEaseStore((s) => s.trackBindings)
   const setCompareTileOverride = useEaseStore((s) => s.setCompareTileOverride)
-  const applyCompareWinner = useEaseStore((s) => s.applyCompareWinner)
 
   const [isOverrideOpen, setIsOverrideOpen] = React.useState(false)
   const overrideMenuRef = React.useRef<HTMLDivElement>(null)
@@ -78,7 +78,8 @@ export function CompareTile({ item, isFastest = false }: CompareTileProps) {
 
   // Resolve effective track & channel for metrics & stage
   const effectiveTrackId = item.overrideTrackId ?? globalCompareTarget.trackId
-  const track = trackRegistry.get(effectiveTrackId) ?? trackRegistry.list()[0]
+  const track = (trackRegistry.get(effectiveTrackId) ??
+    trackRegistry.list()[0])!
   const channels = trackBindings[effectiveTrackId] ?? track.channels
   const targetChannelId =
     item.overrideChannelId ?? globalCompareTarget.channelId
@@ -114,19 +115,28 @@ export function CompareTile({ item, isFastest = false }: CompareTileProps) {
   )
 
   return (
-    <div className="flex min-h-0 flex-col gap-2 rounded-[16px] bg-muted p-2.5 select-none">
+    <div className="flex min-h-0 flex-col gap-2 rounded-2xl bg-background p-2.5 select-none">
       {/* Header */}
       <div className="flex shrink-0 items-center justify-between gap-2 px-0.5">
         {/* Left: Curve name, t95 arrival pill, Fastest pill */}
         <div className="flex min-w-0 items-center gap-1.5">
-          <span className="truncate font-heading text-xs font-semibold text-foreground">
+          <span
+            data-type-role="panel-title"
+            className="truncate font-semibold text-foreground"
+          >
             {item.curve.name}
           </span>
-          <span className="rounded-[6px] bg-background px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground tabular-nums">
+          <span
+            data-type-role="control"
+            className="rounded-md bg-muted px-2 py-1 font-medium text-muted-foreground tabular-nums"
+          >
             {t95}ms
           </span>
           {isFastest && (
-            <span className="rounded-[6px] bg-foreground px-1.5 py-0.5 text-[10px] font-medium text-background">
+            <span
+              data-type-role="control"
+              className="rounded-md bg-foreground px-2 py-1 font-medium text-background"
+            >
               Fastest
             </span>
           )}
@@ -141,16 +151,17 @@ export function CompareTile({ item, isFastest = false }: CompareTileProps) {
               onClick={() => setIsOverrideOpen((v) => !v)}
               aria-label={`Override target for ${item.curve.name}`}
               aria-expanded={isOverrideOpen}
+              data-type-role="control"
               className={cn(
-                "inline-flex h-6 cursor-pointer items-center gap-1 rounded-[6px] bg-background px-2 text-[10px] font-medium text-muted-foreground transition-colors hover:text-foreground",
-                SATISIUM_PRESS_CLASS
+                "inline-flex h-6 cursor-pointer items-center gap-1 rounded-md bg-muted px-2 font-medium text-muted-foreground motion-instant hover:text-foreground",
+                "motion-press motion-micro"
               )}
             >
               <span>{overrideLabel}</span>
               <HugeiconsIcon
                 icon={ArrowDown01Icon}
                 className={cn(
-                  "size-2.5 transition-transform",
+                  "size-2.5 motion-micro",
                   isOverrideOpen && "rotate-180"
                 )}
               />
@@ -159,11 +170,14 @@ export function CompareTile({ item, isFastest = false }: CompareTileProps) {
             <AnimatePresence>
               {isOverrideOpen && (
                 <motion.div
-                  variants={downwardTilePopoverVariants}
+                  variants={withReducedBlur(
+                    downwardTilePopoverVariants,
+                    shouldReduceMotion
+                  )}
                   initial="initial"
                   animate="animate"
                   exit={env.NODE_ENV === "test" ? undefined : "exit"}
-                  className="absolute top-full right-0 z-50 mt-1 flex w-44 origin-top-right flex-col gap-0.5 rounded-[12px] bg-card p-1 select-none"
+                  className="absolute top-full right-0 z-50 mt-1 flex w-44 origin-top-right flex-col gap-0.5 rounded-xl bg-popover p-1 surface-drop-xl select-none"
                 >
                   <button
                     type="button"
@@ -171,8 +185,9 @@ export function CompareTile({ item, isFastest = false }: CompareTileProps) {
                       setCompareTileOverride(item.id, null)
                       setIsOverrideOpen(false)
                     }}
+                    data-type-role="control"
                     className={cn(
-                      "flex w-full cursor-pointer items-center justify-between rounded-[6px] px-2 py-1 text-left font-sans text-xs transition-colors",
+                      "flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1 text-left motion-instant",
                       !isOverridden
                         ? "bg-secondary font-medium text-foreground"
                         : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -184,7 +199,10 @@ export function CompareTile({ item, isFastest = false }: CompareTileProps) {
 
                   <div className="my-0.5 h-px bg-muted" />
 
-                  <span className="px-2 py-0.5 font-sans text-[10px] text-muted-foreground uppercase">
+                  <span
+                    data-type-role="nano"
+                    className="px-2 py-0.5 text-muted-foreground"
+                  >
                     Override Target
                   </span>
 
@@ -204,8 +222,9 @@ export function CompareTile({ item, isFastest = false }: CompareTileProps) {
                           }
                           setIsOverrideOpen(false)
                         }}
+                        data-type-role="control"
                         className={cn(
-                          "flex w-full cursor-pointer items-center justify-between rounded-[6px] px-2 py-1 text-left font-sans text-xs transition-colors",
+                          "flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1 text-left motion-instant",
                           isSelected
                             ? "bg-secondary font-medium text-foreground"
                             : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -220,24 +239,11 @@ export function CompareTile({ item, isFastest = false }: CompareTileProps) {
               )}
             </AnimatePresence>
           </div>
-
-          {/* Use Winner Button */}
-          <button
-            type="button"
-            onClick={() => applyCompareWinner(item.id)}
-            aria-label="Use curve as active winner"
-            className={cn(
-              "inline-flex h-6 cursor-pointer items-center justify-center rounded-[6px] bg-secondary px-2 font-heading text-[10px] font-medium text-foreground transition-colors hover:bg-foreground hover:text-background",
-              SATISIUM_PRESS_CLASS
-            )}
-          >
-            Use
-          </button>
         </div>
       </div>
 
       {/* Contained Stage Card */}
-      <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-[12px] bg-background contain-paint">
+      <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-xl bg-background contain-paint">
         <HabitatStage compareItemId={item.id} />
       </div>
     </div>

@@ -31,14 +31,15 @@ function FileTreeNode({
     return (
       <div className="flex flex-col">
         <div
-          className="flex items-center gap-2 py-1 text-sm font-medium text-foreground select-none"
+          data-type-role="body-sm"
+          className="flex items-center gap-2 py-1 font-medium text-foreground select-none"
           style={{ paddingLeft }}
         >
           <HugeiconsIcon
             icon={Folder01Icon}
             className="size-4 shrink-0 text-muted-foreground"
           />
-          <span className="font-mono text-[13px]">{node.name}</span>
+          <span data-type-role="mono-sm">{node.name}</span>
         </div>
         {node.children.map((child) => (
           <FileTreeNode
@@ -56,17 +57,21 @@ function FileTreeNode({
 
   return (
     <div
-      className="flex items-center justify-between gap-4 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+      data-type-role="body-sm"
+      className="flex items-center justify-between gap-4 py-1 text-muted-foreground motion-instant hover:text-foreground"
       style={{ paddingLeft }}
     >
       <div className="flex min-w-0 items-center gap-2">
         {getIconForFile(node.name, false)}
-        <span className="truncate font-mono text-[13px] text-foreground">
+        <span data-type-role="mono-sm" className="truncate text-foreground">
           {node.name}
         </span>
       </div>
       {comment ? (
-        <span className="shrink-0 truncate pr-4 font-sans text-xs text-muted-foreground">
+        <span
+          data-type-role="body-xs"
+          className="shrink-0 truncate pr-4 text-muted-foreground"
+        >
           {comment}
         </span>
       ) : null}
@@ -79,10 +84,7 @@ export function FileTree({ files, className }: FileTreeProps) {
 
   return (
     <div
-      className={cn(
-        "my-6 overflow-x-auto rounded-3xl border border-border bg-card p-4 shadow-sm",
-        className
-      )}
+      className={cn("my-6 overflow-x-auto rounded-3xl bg-muted p-4", className)}
     >
       <div className="flex min-w-max flex-col py-1">
         {tree.map((node) => (

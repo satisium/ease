@@ -25,7 +25,7 @@ import { TrackConductor, type InteractionMode } from "../clock/track-conductor"
 import {
   cloneCurve,
   findCurveInCustomTree,
-  NavStackState,
+  type NavStackState,
   startDraft as startDraftReducer,
 } from "../state/curve-tree-reducers"
 import { createInitialTrackBindings } from "../state/track-reducers"
@@ -130,7 +130,7 @@ export function createEaseStore(options?: CreateEaseStoreOptions): EaseStore {
         const durations = visible.map((item) => {
           const trackId =
             item.overrideTrackId ?? state.globalCompareTarget.trackId
-          const track = trackRegistry.get(trackId) ?? trackRegistry.list()[0]
+          const track = (trackRegistry.get(trackId) ?? trackRegistry.list()[0])!
           const channels = state.trackBindings[track.id] ?? track.channels
           const targetCh =
             item.overrideChannelId ?? state.globalCompareTarget.channelId

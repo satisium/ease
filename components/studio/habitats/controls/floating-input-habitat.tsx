@@ -112,15 +112,16 @@ export function FloatingInputHabitat({
   }, [open, close])
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      <div className="relative flex h-full w-full items-center justify-center rounded-[11px] bg-background p-6">
+    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-background select-none">
+      <div className="relative flex h-full w-full items-center justify-center rounded-2xl bg-background p-6">
         <div className="flex w-full max-w-[264px] flex-col items-center gap-5">
           {/* 1. Floating Label Field */}
-          <div className="relative h-11 w-full rounded-[10px] bg-secondary px-3">
+          <div className="relative h-11 w-full rounded-lg bg-secondary px-3">
             <label
               ref={labelRef}
               htmlFor="floating-workspace-input"
-              className="pointer-events-none absolute top-3.5 left-3 origin-left font-sans text-xs text-muted-foreground will-change-transform"
+              data-type-role="body-xs"
+              className="pointer-events-none absolute top-3.5 left-3 origin-left text-muted-foreground will-change-transform"
             >
               Workspace name
             </label>
@@ -132,7 +133,8 @@ export function FloatingInputHabitat({
               onChange={(e) => setValue(e.target.value)}
               onFocus={handleFocusFloating}
               onBlur={handleBlurFloating}
-              className="h-full w-full bg-transparent pt-3.5 font-sans text-xs text-foreground outline-none"
+              data-type-role="body-xs"
+              className="h-full w-full bg-transparent pt-3.5 text-foreground outline-none"
             />
           </div>
 
@@ -141,7 +143,7 @@ export function FloatingInputHabitat({
             <div
               ref={searchWrapRef}
               style={{ clipPath: "inset(0px 0px 0px 204.00px round 10px)" }}
-              className="absolute inset-0 flex items-center rounded-[10px] bg-secondary pr-10 pl-3 will-change-[clip-path]"
+              className="absolute inset-0 flex items-center rounded-lg bg-secondary pr-10 pl-3 will-change-[clip-path]"
             >
               <input
                 ref={searchInputRef}
@@ -149,7 +151,8 @@ export function FloatingInputHabitat({
                 placeholder="Search..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-full w-full bg-transparent font-sans text-xs text-foreground outline-none"
+                data-type-role="body-xs"
+                className="h-full w-full bg-transparent text-foreground outline-none"
               />
             </div>
             <button
@@ -158,7 +161,7 @@ export function FloatingInputHabitat({
               aria-label={
                 searchOpen ? "Collapse search bar" : "Expand search bar"
               }
-              className="relative z-10 ml-auto inline-flex size-9 cursor-pointer items-center justify-center rounded-[10px] bg-secondary text-foreground active:scale-95"
+              className="relative z-10 ml-auto inline-flex size-9 cursor-pointer items-center justify-center rounded-lg bg-secondary text-foreground active:scale-95"
             >
               <HugeiconsIcon icon={Search01Icon} className="h-4 w-4" />
             </button>

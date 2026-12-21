@@ -86,7 +86,7 @@ export function AccordionHabitat({
       for (let i = 0; i < 3; i++) {
         let shiftY = 0
         for (let j = 0; j < i; j++) {
-          shiftY += amounts[j] * ANSWER_H
+          shiftY += (amounts[j] ?? 0) * ANSWER_H
         }
 
         const row = rows[i]
@@ -96,20 +96,21 @@ export function AccordionHabitat({
 
         const cardBg = cardBgs[i]
         if (cardBg) {
-          const bottomClip = (1 - amounts[i]) * ANSWER_H
+          const bottomClip = (1 - (amounts[i] ?? 0)) * ANSWER_H
           cardBg.style.clipPath = `inset(0px 0px ${bottomClip.toFixed(2)}px 0px round 11px)`
         }
 
         const icon = icons[i]
         if (icon) {
-          icon.style.transform = `rotate(${(amounts[i] * 45).toFixed(1)}deg)`
+          icon.style.transform = `rotate(${((amounts[i] ?? 0) * 45).toFixed(1)}deg)`
         }
 
         const answer = answers[i]
         if (answer) {
-          answer.style.opacity = opacities[i].toFixed(3)
-          answer.style.transform = `translate3d(0px, ${((1 - amounts[i]) * -4).toFixed(2)}px, 0px)`
-          answer.style.pointerEvents = opacities[i] > 0.1 ? "auto" : "none"
+          const op = opacities[i] ?? 0
+          answer.style.opacity = op.toFixed(3)
+          answer.style.transform = `translate3d(0px, ${((1 - (amounts[i] ?? 0)) * -4).toFixed(2)}px, 0px)`
+          answer.style.pointerEvents = op > 0.1 ? "auto" : "none"
         }
       }
     },
@@ -141,8 +142,8 @@ export function AccordionHabitat({
   )
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      <div className="relative flex h-full w-full items-center justify-center rounded-[11px] bg-background p-6">
+    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-background select-none">
+      <div className="relative flex h-full w-full items-center justify-center rounded-2xl bg-background p-6">
         <div
           ref={containerRef}
           className="relative h-[188px] w-full max-w-[336px]"
@@ -159,7 +160,7 @@ export function AccordionHabitat({
                 style={{
                   clipPath: `inset(0px 0px ${ANSWER_H}px 0px round 11px)`,
                 }}
-                className="absolute inset-0 rounded-[11px] bg-secondary will-change-[clip-path]"
+                className="absolute inset-0 rounded-xl bg-secondary will-change-[clip-path]"
               />
 
               <button
@@ -169,7 +170,10 @@ export function AccordionHabitat({
                 aria-label={item.question}
                 className="relative z-10 flex h-10 w-full cursor-pointer items-center justify-between gap-3 px-3.5 text-left"
               >
-                <span className="font-heading text-xs font-medium text-foreground">
+                <span
+                  data-type-role="panel-title"
+                  className="font-medium text-foreground"
+                >
                   {item.question}
                 </span>
                 <span
@@ -187,7 +191,8 @@ export function AccordionHabitat({
                   transform: "translate3d(0px, -4px, 0px)",
                   pointerEvents: "none",
                 }}
-                className="relative z-10 px-3.5 pt-0 pb-3 font-sans text-[11px] leading-relaxed text-muted-foreground will-change-transform"
+                data-type-role="body-xs"
+                className="relative z-10 px-3.5 pt-0 pb-3 text-muted-foreground will-change-transform"
               >
                 {item.answer}
               </div>

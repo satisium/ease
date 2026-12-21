@@ -34,14 +34,14 @@ describe("PresetCatalog & 2-Tier Git Cassette (Step B-2)", () => {
 
     // Pinned Custom curves apex
     expect(screen.getByText("Custom curves")).toBeDefined()
-    expect(screen.getByText("Modal Sheet")).toBeDefined()
-    expect(screen.getByText("Drawer Physics")).toBeDefined()
+    expect(screen.getByText("Modal")).toBeDefined()
+    expect(screen.getByText("Drawer")).toBeDefined()
     expect(screen.getByText("+5")).toBeDefined()
     expect(screen.getByText("+2")).toBeDefined()
 
-    // Engine switcher with exact counts
-    const bezierBtn = screen.getByText(/Bezier \(35\)/i)
-    const springBtn = screen.getByText(/Spring \(26\)/i)
+    // Engine switcher labels
+    const bezierBtn = screen.getByText("Bezier")
+    const springBtn = screen.getByText("Spring")
     expect(bezierBtn).toBeDefined()
     expect(springBtn).toBeDefined()
 
@@ -50,7 +50,7 @@ describe("PresetCatalog & 2-Tier Git Cassette (Step B-2)", () => {
     act(() => {
       fireEvent.change(searchInput, { target: { value: "quart" } })
     })
-    expect(screen.getByText("Ease Out Quart")).toBeDefined()
+    expect(screen.getByText("Quart Out")).toBeDefined()
     expect(screen.queryByText("Linear")).toBeNull()
 
     // Clear search
@@ -63,7 +63,7 @@ describe("PresetCatalog & 2-Tier Git Cassette (Step B-2)", () => {
     act(() => {
       fireEvent.click(popularBtn)
     })
-    expect(screen.getByText("Ease Out Quart")).toBeDefined()
+    expect(screen.getByText("Quart Out")).toBeDefined()
 
     // Switch back to All
     const allBtn = screen.getByText("All")

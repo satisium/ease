@@ -10,7 +10,7 @@
  * - Zero divide-by-zero or NaN output.
  */
 
-import { SpringParams } from "../schema"
+import { type SpringParams } from "../schema"
 import { computeSpringSettleTimeMs, sampleSpringCurve } from "./spring-ode"
 
 /** A 2D point with normalized time and displacement value. */
@@ -49,9 +49,9 @@ export function simplifySpringSamples(
   const anchorIndices: number[] = [0]
 
   for (let i = 1; i < samples.length - 1; i++) {
-    const prev = samples[i - 1].value
-    const curr = samples[i].value
-    const next = samples[i + 1].value
+    const prev = samples[i - 1]!.value
+    const curr = samples[i]!.value
+    const next = samples[i + 1]!.value
 
     // Extrema: slope sign change
     const isPeak = curr > prev && curr >= next
@@ -70,8 +70,8 @@ export function simplifySpringSamples(
       return [startIdx]
     }
 
-    const pStart = samples[startIdx]
-    const pEnd = samples[endIdx]
+    const pStart = samples[startIdx]!
+    const pEnd = samples[endIdx]!
 
     const dt = pEnd.t - pStart.t
     const dy = pEnd.value - pStart.value
@@ -81,7 +81,7 @@ export function simplifySpringSamples(
     let maxIdx = startIdx
 
     for (let i = startIdx + 1; i < endIdx; i++) {
-      const p = samples[i]
+      const p = samples[i]!
       let dist: number
 
       if (lineLenSq < 1e-12) {
@@ -114,7 +114,7 @@ export function simplifySpringSamples(
 
   const selectedIndices: number[] = []
   for (let a = 0; a < anchorIndices.length - 1; a++) {
-    const segment = rdpSegment(anchorIndices[a], anchorIndices[a + 1])
+    const segment = rdpSegment(anchorIndices[a]!, anchorIndices[a + 1]!)
     selectedIndices.push(...segment)
   }
   selectedIndices.push(samples.length - 1)
@@ -124,11 +124,14 @@ export function simplifySpringSamples(
     (x, y) => x - y
   )
 
-  return uniqueIndices.map((idx) => ({
-    t: samples[idx].t,
-    value: samples[idx].value,
-    velocity: samples[idx].velocity,
-  }))
+  return uniqueIndices.map((idx) => {
+    const s = samples[idx]!
+    return {
+      t: s.t,
+      value: s.value,
+      velocity: s.velocity,
+    }
+  })
 }
 
 /** Options for compiling springs into CSS / SVG strings. */
@@ -185,7 +188,7 @@ export function compileSpringToLinearCss(
   const pointStrings: string[] = []
 
   for (let i = 0; i < simplified.length; i++) {
-    const pt = simplified[i]
+    const pt = simplified[i]!
 
     if (i === 0) {
       // First point is always exact 0
@@ -240,8 +243,8 @@ export function compileSpringToSvgPath(
   let pathString = "M0,0"
 
   for (let i = 0; i < simplified.length - 1; i++) {
-    const p0 = simplified[i]
-    const p1 = simplified[i + 1]
+    const p0 = simplified[i]!
+    const p1 = simplified[i + 1]!
 
     const dt = p1.t - p0.t
     const slope0 = (p0.velocity ?? 0) * durationSec

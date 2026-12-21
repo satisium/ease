@@ -3,7 +3,7 @@
  * @description Transition tracks for interactive controls (Tactile Button, Segmented Tabs).
  */
 
-import { TransitionTrackPlugin } from "../../schema"
+import { type TransitionTrackPlugin } from "../../schema"
 import { createChannel } from "./shared"
 
 // ============================================================================

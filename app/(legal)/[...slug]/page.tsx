@@ -57,7 +57,8 @@ function parseInline(text: string): React.ReactNode[] {
       parts.push(
         <code
           key={match.index}
-          className="rounded bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground"
+          data-type-role="mono-sm"
+          className="rounded bg-secondary px-1.5 py-0.5 text-foreground"
         >
           {token.slice(1, -1)}
         </code>
@@ -104,10 +105,7 @@ function renderMarkdownBlocks(content: string): React.ReactNode[] {
     if (currentParagraph.length > 0) {
       const text = currentParagraph.join(" ")
       elements.push(
-        <p
-          key={`p-${elements.length}`}
-          className="my-4 leading-7 text-muted-foreground"
-        >
+        <p key={`p-${elements.length}`} className="my-4 text-muted-foreground">
           {parseInline(text)}
         </p>
       )
@@ -123,9 +121,7 @@ function renderMarkdownBlocks(content: string): React.ReactNode[] {
           className="my-4 ml-6 list-disc space-y-2 text-muted-foreground marker:text-primary"
         >
           {currentList.map((item, idx) => (
-            <li key={idx} className="leading-7">
-              {parseInline(item)}
-            </li>
+            <li key={idx}>{parseInline(item)}</li>
           ))}
         </ul>
       )
@@ -147,7 +143,7 @@ function renderMarkdownBlocks(content: string): React.ReactNode[] {
       elements.push(
         <h1
           key={`h1-${elements.length}`}
-          className="mt-2 mb-6 scroll-m-20 font-heading text-3xl font-bold tracking-tight text-foreground"
+          className="mt-2 mb-6 scroll-m-20 font-heading font-bold text-foreground"
         >
           {line.slice(2)}
         </h1>
@@ -158,7 +154,7 @@ function renderMarkdownBlocks(content: string): React.ReactNode[] {
       elements.push(
         <h2
           key={`h2-${elements.length}`}
-          className="mt-10 mb-4 scroll-m-20 border-b border-border pb-2 font-heading text-xl font-semibold tracking-tight text-foreground"
+          className="mt-10 mb-4 scroll-m-20 border-b border-border pb-2 font-heading font-semibold text-foreground"
         >
           {line.slice(3)}
         </h2>
@@ -169,7 +165,7 @@ function renderMarkdownBlocks(content: string): React.ReactNode[] {
       elements.push(
         <h3
           key={`h3-${elements.length}`}
-          className="mt-8 mb-3 scroll-m-20 font-heading text-lg font-semibold tracking-tight text-foreground"
+          className="mt-8 mb-3 scroll-m-20 font-heading font-semibold text-foreground"
         >
           {line.slice(4)}
         </h3>
@@ -222,7 +218,7 @@ export default async function LegalPage(props: PageProps) {
 
   return (
     <div className="container mx-auto max-w-4xl px-6 py-16 sm:px-8 lg:py-24">
-      <article className="prose max-w-none prose-neutral dark:prose-invert">
+      <article className="prose prose-neutral dark:prose-invert max-w-none">
         {renderMarkdownBlocks(doc.content)}
       </article>
       <LegalFooter />

@@ -288,6 +288,7 @@ export function createLibrarySlice(
       const parsed = parseCurveString(raw)
       if (!parsed) return null
       const defaultBezier = { p1: { x: 0.16, y: 1 }, p2: { x: 0.3, y: 1 } }
+      // motion-engine-ignore: ease preset preview subject
       const defaultSpring = {
         mass: 1,
         stiffness: 400,
