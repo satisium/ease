@@ -40,7 +40,7 @@ export function Step({
       <div className="flex flex-col items-center">
         <span
           data-type-role="mono-sm"
-          className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border bg-muted font-bold text-foreground before:content-[counter(step)]"
+          className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted font-bold text-foreground before:content-[counter(step)]"
         />
         <span
           aria-hidden="true"

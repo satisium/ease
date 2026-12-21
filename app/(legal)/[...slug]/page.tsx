@@ -154,7 +154,7 @@ function renderMarkdownBlocks(content: string): React.ReactNode[] {
       elements.push(
         <h2
           key={`h2-${elements.length}`}
-          className="mt-10 mb-4 scroll-m-20 border-b border-border pb-2 font-heading font-semibold text-foreground"
+          className="mt-10 mb-4 scroll-m-20 pb-2 font-heading font-semibold text-foreground"
         >
           {line.slice(3)}
         </h2>

@@ -368,7 +368,7 @@ export function CodeBlock({
                 exit={{ x: "-100%" }}
                 transition={motionSprings.snappy}
                 className={cn(
-                  "absolute inset-y-0 left-0 z-40 w-full overflow-auto rounded-2xl border-r border-border bg-muted py-2 surface-glass-xl md:hidden",
+                  "absolute inset-y-0 left-0 z-40 w-full overflow-auto rounded-2xl bg-muted py-2 surface-glass-xl md:hidden",
                   scrollbarClasses
                 )}
               >
