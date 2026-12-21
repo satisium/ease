@@ -789,9 +789,7 @@ describe("App Motion Grammar — Step M-1: lib/motion.ts & Shell Slab Standardiz
 
       // Viewport has overflow-hidden and rounded-[14px]
       const dialog = screen.getByRole("dialog")
-      const codeViewport = dialog.querySelector(
-        ".overflow-hidden.rounded-\\[14px\\]"
-      )
+      const codeViewport = dialog.querySelector(".overflow-hidden.rounded-2xl")
       expect(codeViewport).not.toBeNull()
 
       // Switch frameworks: CSS -> Tailwind -> Motion -> GSAP

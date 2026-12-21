@@ -54,7 +54,7 @@ export function DrawerHabitat({ compareItemId }: DrawerHabitatProps = {}) {
   }, [isOpen, close])
 
   return (
-    <div className="relative h-full min-h-full w-full flex-1 overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
+    <div className="relative h-full min-h-full w-full flex-1 overflow-hidden rounded-2xl bg-secondary p-1.5 select-none">
       {/* 1. Drawer Layer (z-10, sits cleanly inside p-1.5, width 32% leaving a 2% gap from 34% clipped edge) */}
       <aside
         ref={drawerRef}
@@ -75,7 +75,7 @@ export function DrawerHabitat({ compareItemId }: DrawerHabitatProps = {}) {
               aria-label={item}
               onClick={close}
               className={cn(
-                "flex w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 py-1.5 text-left font-heading text-xs font-medium transition-colors",
+                "flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-left font-heading text-xs font-medium transition-colors",
                 idx === 0
                   ? "bg-background text-foreground"
                   : "text-muted-foreground hover:bg-background hover:text-foreground"
@@ -91,7 +91,7 @@ export function DrawerHabitat({ compareItemId }: DrawerHabitatProps = {}) {
       <div
         ref={internalRef}
         onClick={isOpen ? close : undefined}
-        className="relative z-20 flex h-full w-full items-center justify-center rounded-[11px] bg-background"
+        className="relative z-20 flex h-full w-full items-center justify-center rounded-xl bg-background"
       >
         {/* Centered trigger with triggerShift binding */}
         <div ref={bindRef("triggerShift")} className="will-change-transform">
@@ -102,7 +102,7 @@ export function DrawerHabitat({ compareItemId }: DrawerHabitatProps = {}) {
               toggle()
             }}
             aria-label={isOpen ? "Close drawer" : "Open drawer"}
-            className="inline-flex h-8.5 cursor-pointer items-center justify-center rounded-[10px] bg-secondary px-4 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
+            className="inline-flex h-8.5 cursor-pointer items-center justify-center rounded-xl bg-secondary px-4 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
           >
             {isOpen ? "Close Drawer" : "Open Drawer"}
             <span className="sr-only">Filters (3)</span>

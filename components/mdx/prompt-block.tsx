@@ -32,7 +32,7 @@ export function PromptBlock({
         <button
           onClick={() => copy(prompt)}
           aria-label="Copy prompt"
-          className="flex size-7 items-center justify-center rounded-[8px] text-muted-foreground transition-colors hover:bg-background hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="flex size-7 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-background hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           <HugeiconsIcon
             icon={copied ? Tick02Icon : Copy01Icon}

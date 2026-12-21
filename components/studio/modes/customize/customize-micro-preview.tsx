@@ -9,7 +9,7 @@
  * - Dynamic sync guarantee: switching to primitives immediately propagates active working draft.
  * - Top Header: Component switcher, Phase toggle, and Channel dropdown (in Component mode) or
  *   Primitives filter pill (in Primitives mode) on the left, alongside Component/Primitives toggle on the right.
- * - Exact Card-in-Card parity: Both Component stage and Primitives share rounded-[12px] bg-background footprint.
+ * - Exact Card-in-Card parity: Both Component stage and Primitives share rounded-xl bg-background footprint.
  * - Satisium Design Language: 0 borders, 0 shadows, 0 opacity modifiers, squircle geometry.
  */
 
@@ -163,7 +163,7 @@ export function CustomizeMicroPreview({
   return (
     <div
       className={cn(
-        "relative flex min-h-0 flex-1 flex-col gap-2 overflow-hidden rounded-[16px] bg-muted p-3 select-none",
+        "relative flex min-h-0 flex-1 flex-col gap-2 overflow-hidden rounded-2xl bg-muted p-3 select-none",
         className
       )}
     >
@@ -180,7 +180,7 @@ export function CustomizeMicroPreview({
                 aria-label="Select interactive component"
                 aria-expanded={isComponentMenuOpen}
                 className={cn(
-                  "flex h-7 cursor-pointer items-center gap-1.5 rounded-[8px] bg-background px-2.5 font-heading text-[11px] font-medium text-foreground transition-colors hover:bg-secondary",
+                  "flex h-7 cursor-pointer items-center gap-1.5 rounded-lg bg-background px-2.5 font-heading text-[11px] font-medium text-foreground transition-colors hover:bg-secondary",
                   SATISIUM_PRESS_CLASS
                 )}
               >
@@ -201,7 +201,7 @@ export function CustomizeMicroPreview({
                     initial="initial"
                     animate="animate"
                     exit={env.NODE_ENV === "test" ? undefined : "exit"}
-                    className="absolute top-full left-0 z-50 mt-1 no-scrollbar flex max-h-[300px] w-48 origin-top-left flex-col gap-0.5 overflow-y-auto rounded-[12px] bg-background p-1 select-none"
+                    className="no-scrollbar absolute top-full left-0 z-50 mt-1 flex max-h-[300px] w-48 origin-top-left flex-col gap-0.5 overflow-y-auto rounded-xl bg-background p-1 select-none"
                   >
                     <span className="sr-only">Components</span>
                     {/* Featured Lab / Primitives block */}
@@ -212,12 +212,12 @@ export function CustomizeMicroPreview({
                       if (!primComp) return null
                       const isSelected = track?.componentId === "primitives"
                       return (
-                        <div className="mb-1.5 rounded-[10px] bg-muted p-1">
+                        <div className="mb-1.5 rounded-xl bg-muted p-1">
                           <div className="flex items-center justify-between px-2 pt-0.5 pb-1">
                             <span className="font-sans text-[10px] font-medium text-muted-foreground">
                               Lab
                             </span>
-                            <span className="rounded-[4px] bg-background px-1.5 py-0.5 font-sans text-[9px] font-medium text-muted-foreground">
+                            <span className="rounded-sm bg-background px-1.5 py-0.5 font-sans text-[9px] font-medium text-muted-foreground">
                               Default
                             </span>
                           </div>
@@ -229,7 +229,7 @@ export function CustomizeMicroPreview({
                               setIsComponentMenuOpen(false)
                             }}
                             className={cn(
-                              "flex w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 py-1.5 text-left transition-colors",
+                              "flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-left transition-colors",
                               isSelected
                                 ? "bg-secondary text-foreground"
                                 : "text-foreground hover:bg-secondary"
@@ -245,7 +245,7 @@ export function CustomizeMicroPreview({
                               </span>
                             </div>
                             <div className="flex items-center gap-1.5">
-                              <span className="rounded-[4px] bg-background px-1.5 py-0.5 font-sans text-[9px] font-medium text-muted-foreground">
+                              <span className="rounded-sm bg-background px-1.5 py-0.5 font-sans text-[9px] font-medium text-muted-foreground">
                                 4-in-1
                               </span>
                               {isSelected && (
@@ -282,7 +282,7 @@ export function CustomizeMicroPreview({
                                 setIsComponentMenuOpen(false)
                               }}
                               className={cn(
-                                "flex w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 py-1.5 text-left font-sans text-xs transition-colors",
+                                "flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-left font-sans text-xs transition-colors",
                                 isSelected
                                   ? "bg-secondary font-medium text-foreground"
                                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -304,7 +304,7 @@ export function CustomizeMicroPreview({
 
             {/* 2. Phase Toggle (In | Out) */}
             {pairedTrackId && (
-              <div className="flex items-center rounded-[8px] bg-background p-0.5">
+              <div className="flex items-center rounded-lg bg-background p-0.5">
                 <button
                   type="button"
                   aria-label="Switch to In phase"
@@ -315,7 +315,7 @@ export function CustomizeMicroPreview({
                     }
                   }}
                   className={cn(
-                    "h-6 cursor-pointer rounded-[6px] px-2 font-sans text-[11px] font-medium transition-colors",
+                    "h-6 cursor-pointer rounded-md px-2 font-sans text-[11px] font-medium transition-colors",
                     SATISIUM_PRESS_CLASS,
                     isInPhase
                       ? "bg-secondary text-foreground"
@@ -334,7 +334,7 @@ export function CustomizeMicroPreview({
                     }
                   }}
                   className={cn(
-                    "h-6 cursor-pointer rounded-[6px] px-2 font-sans text-[11px] font-medium transition-colors",
+                    "h-6 cursor-pointer rounded-md px-2 font-sans text-[11px] font-medium transition-colors",
                     SATISIUM_PRESS_CLASS,
                     !isInPhase
                       ? "bg-secondary text-foreground"
@@ -354,7 +354,7 @@ export function CustomizeMicroPreview({
                 aria-label="Select target channel"
                 aria-expanded={isChannelMenuOpen}
                 className={cn(
-                  "flex h-7 cursor-pointer items-center gap-1.5 rounded-[8px] bg-background px-2.5 font-sans text-[11px] font-medium text-foreground transition-colors hover:bg-secondary",
+                  "flex h-7 cursor-pointer items-center gap-1.5 rounded-lg bg-background px-2.5 font-sans text-[11px] font-medium text-foreground transition-colors hover:bg-secondary",
                   SATISIUM_PRESS_CLASS
                 )}
               >
@@ -375,7 +375,7 @@ export function CustomizeMicroPreview({
                     initial="initial"
                     animate="animate"
                     exit={env.NODE_ENV === "test" ? undefined : "exit"}
-                    className="absolute top-full left-0 z-50 mt-1 flex w-44 origin-top-left flex-col gap-0.5 rounded-[12px] bg-background p-1 select-none"
+                    className="absolute top-full left-0 z-50 mt-1 flex w-44 origin-top-left flex-col gap-0.5 rounded-xl bg-background p-1 select-none"
                   >
                     <span className="px-2 py-1 font-sans text-[10px] text-muted-foreground uppercase">
                       Channels
@@ -393,7 +393,7 @@ export function CustomizeMicroPreview({
                             setIsChannelMenuOpen(false)
                           }}
                           className={cn(
-                            "flex w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 py-1.5 text-left font-sans text-xs transition-colors",
+                            "flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-left font-sans text-xs transition-colors",
                             isSelected
                               ? "bg-secondary font-medium text-foreground"
                               : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -413,7 +413,7 @@ export function CustomizeMicroPreview({
           </div>
         ) : (
           /* Primitives Filter Pill (aligned naturally with the header) */
-          <div className="flex items-center rounded-[10px] bg-background p-0.5">
+          <div className="flex items-center rounded-xl bg-background p-0.5">
             {(["all", "position", "scale", "opacity", "rotate"] as const).map(
               (filter) => (
                 <button
@@ -422,7 +422,7 @@ export function CustomizeMicroPreview({
                   aria-label={`Filter ${filter} primitive`}
                   onClick={() => setPrimitivesFilter(filter)}
                   className={cn(
-                    "h-6 cursor-pointer rounded-[8px] px-2 font-sans text-[11px] font-medium capitalize transition-colors",
+                    "h-6 cursor-pointer rounded-lg px-2 font-sans text-[11px] font-medium capitalize transition-colors",
                     SATISIUM_PRESS_CLASS,
                     primitivesFilter === filter
                       ? "bg-secondary text-foreground"
@@ -438,13 +438,13 @@ export function CustomizeMicroPreview({
 
         {/* Right Side: Mode Toggle (Component | Primitives) */}
         <LayoutGroup id="customize-preview-mode-toggle">
-          <div className="relative flex items-center rounded-[10px] bg-background p-0.5">
+          <div className="relative flex items-center rounded-xl bg-background p-0.5">
             <button
               type="button"
               aria-label="Switch to Component preview"
               onClick={() => handleToggleMode("component")}
               className={cn(
-                "relative z-10 h-7 cursor-pointer rounded-[8px] px-2.5 font-sans text-xs font-medium transition-colors outline-none",
+                "relative z-10 h-7 cursor-pointer rounded-lg px-2.5 font-sans text-xs font-medium transition-colors outline-none",
                 SATISIUM_PRESS_CLASS,
                 customizePreviewMode === "component"
                   ? "text-foreground"
@@ -455,7 +455,7 @@ export function CustomizeMicroPreview({
                 <motion.div
                   layoutId="customize-preview-mode-pill"
                   transition={SATISIUM_SPRING_PILL}
-                  className="absolute inset-0 rounded-[8px] bg-secondary"
+                  className="absolute inset-0 rounded-lg bg-secondary"
                 />
               )}
               <span className="relative z-20">Component</span>
@@ -465,7 +465,7 @@ export function CustomizeMicroPreview({
               aria-label="Switch to Primitives X-Ray preview"
               onClick={() => handleToggleMode("primitives")}
               className={cn(
-                "relative z-10 h-7 cursor-pointer rounded-[8px] px-2.5 font-sans text-xs font-medium transition-colors outline-none",
+                "relative z-10 h-7 cursor-pointer rounded-lg px-2.5 font-sans text-xs font-medium transition-colors outline-none",
                 SATISIUM_PRESS_CLASS,
                 customizePreviewMode === "primitives"
                   ? "text-foreground"
@@ -476,7 +476,7 @@ export function CustomizeMicroPreview({
                 <motion.div
                   layoutId="customize-preview-mode-pill"
                   transition={SATISIUM_SPRING_PILL}
-                  className="absolute inset-0 rounded-[8px] bg-secondary"
+                  className="absolute inset-0 rounded-lg bg-secondary"
                 />
               )}
               <span className="relative z-20">Primitives</span>
@@ -488,7 +488,7 @@ export function CustomizeMicroPreview({
       {/* Main Stage Body (Fills 100% of available space) */}
       <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
         {customizePreviewMode === "component" ? (
-          <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-[12px] bg-background contain-paint">
+          <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-xl bg-background contain-paint">
             <HabitatStage />
           </div>
         ) : (

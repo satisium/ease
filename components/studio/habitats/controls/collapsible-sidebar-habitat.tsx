@@ -77,7 +77,7 @@ export function CollapsibleSidebarHabitat({
   }, [isOpen, close, open])
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
+    <div className="relative flex h-full min-h-full w-full flex-1 overflow-hidden rounded-2xl bg-secondary p-1.5 select-none">
       {/* 1. Slim, Symmetric Sidebar Rail (54px collapsed -> 156px expanded reveal) */}
       <aside
         ref={asideRef}
@@ -86,7 +86,7 @@ export function CollapsibleSidebarHabitat({
       >
         {/* Top Header: 36px icon aligned + gap */}
         <div className="flex h-9 items-center gap-2.5 px-0.5">
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-background font-heading text-xs font-semibold text-foreground">
+          <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-background font-heading text-xs font-semibold text-foreground">
             S
           </div>
           <span
@@ -112,7 +112,7 @@ export function CollapsibleSidebarHabitat({
               type="button"
               onClick={toggle}
               aria-label={item.label}
-              className="flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-[8px] px-1.5 text-left transition-colors hover:bg-background"
+              className="flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-lg px-1.5 text-left transition-colors hover:bg-background"
             >
               <div className="flex size-5 shrink-0 items-center justify-center">
                 <HugeiconsIcon
@@ -140,7 +140,7 @@ export function CollapsibleSidebarHabitat({
             type="button"
             onClick={toggle}
             aria-label="Settings"
-            className="flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-[8px] px-1.5 text-left transition-colors hover:bg-background"
+            className="flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-lg px-1.5 text-left transition-colors hover:bg-background"
           >
             <div className="flex size-5 shrink-0 items-center justify-center">
               <HugeiconsIcon
@@ -165,7 +165,7 @@ export function CollapsibleSidebarHabitat({
       {/* 2. Main Workspace Container (GPU Clip-path over rail) */}
       <div
         ref={workspaceRef}
-        className="relative z-20 flex h-full w-full items-center justify-center rounded-[11px] bg-background will-change-[clip-path]"
+        className="relative z-20 flex h-full w-full items-center justify-center rounded-xl bg-background will-change-[clip-path]"
         style={{
           clipPath: "inset(0px 0px 0px 54.00px round 11px)",
         }}
@@ -181,7 +181,7 @@ export function CollapsibleSidebarHabitat({
             type="button"
             onClick={toggle}
             aria-label={isOpen ? "Collapse sidebar" : "Expand sidebar"}
-            className="inline-flex h-8.5 cursor-pointer items-center gap-2 rounded-[10px] bg-secondary px-3.5 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground active:scale-95"
+            className="inline-flex h-8.5 cursor-pointer items-center gap-2 rounded-xl bg-secondary px-3.5 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground active:scale-95"
           >
             <span
               ref={chevronRef}

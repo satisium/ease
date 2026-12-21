@@ -148,7 +148,7 @@ export function TimelineConsole() {
                 },
               }}
               aria-label="Master Precision Timeline Dock"
-              className="flex w-full shrink-0 flex-col gap-3 rounded-[20px] bg-background p-3.5 px-4 transition-colors select-none"
+              className="flex w-full shrink-0 flex-col gap-3 rounded-3xl bg-background p-3.5 px-4 transition-colors select-none"
             >
               {/* Row 1: Full-Width Satisium Reimagined Slider (120fps Imperative Driver) */}
               <div
@@ -187,7 +187,7 @@ export function TimelineConsole() {
                             isPlaying ? "Pause animation" : "Play animation"
                           }
                           className={cn(
-                            "flex size-7 cursor-pointer items-center justify-center rounded-[8px] bg-foreground text-background",
+                            "flex size-7 cursor-pointer items-center justify-center rounded-lg bg-foreground text-background",
                             SATISIUM_PRESS_CLASS
                           )}
                         >
@@ -245,7 +245,7 @@ export function TimelineConsole() {
                           }}
                           aria-label="Replay from Origin"
                           className={cn(
-                            "flex size-7 cursor-pointer items-center justify-center rounded-[8px] bg-muted text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
+                            "flex size-7 cursor-pointer items-center justify-center rounded-lg bg-muted text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
                             SATISIUM_PRESS_CLASS
                           )}
                         >
@@ -276,7 +276,7 @@ export function TimelineConsole() {
                           }
                           aria-label="Toggle continuous loop"
                           className={cn(
-                            "flex size-7 cursor-pointer items-center justify-center rounded-[8px] transition-colors",
+                            "flex size-7 cursor-pointer items-center justify-center rounded-lg transition-colors",
                             SATISIUM_PRESS_CLASS,
                             isLooping
                               ? "bg-foreground text-background"
@@ -335,7 +335,7 @@ export function TimelineConsole() {
                                 }}
                                 aria-label={`Loop delay breather: ${loopDelayMs}ms. Click to cycle`}
                                 className={cn(
-                                  "flex h-7 cursor-pointer items-center justify-center rounded-[8px] bg-muted px-2 font-sans text-[11px] text-muted-foreground tabular-nums transition-colors hover:bg-secondary hover:text-foreground",
+                                  "flex h-7 cursor-pointer items-center justify-center rounded-lg bg-muted px-2 font-sans text-[11px] text-muted-foreground tabular-nums transition-colors hover:bg-secondary hover:text-foreground",
                                   SATISIUM_PRESS_CLASS
                                 )}
                               >
@@ -363,7 +363,7 @@ export function TimelineConsole() {
                     <motion.div
                       layout
                       transition={SATISIUM_SPRING_PILL}
-                      className="flex h-7 items-center rounded-[8px] bg-muted p-0.5 font-sans text-xs"
+                      className="flex h-7 items-center rounded-lg bg-muted p-0.5 font-sans text-xs"
                     >
                       {([1, 0.5, 0.25] as const).map((s) => (
                         <button
@@ -372,7 +372,7 @@ export function TimelineConsole() {
                           onClick={() => store.getState().setSpeed(s)}
                           aria-label={`Set playback speed to ${s}x`}
                           className={cn(
-                            "relative z-10 cursor-pointer rounded-[6px] px-2 py-0.5 font-sans text-[11px] tabular-nums transition-colors outline-none",
+                            "relative z-10 cursor-pointer rounded-md px-2 py-0.5 font-sans text-[11px] tabular-nums transition-colors outline-none",
                             SATISIUM_PRESS_CLASS,
                             speed === s
                               ? "font-semibold text-foreground"
@@ -383,7 +383,7 @@ export function TimelineConsole() {
                             <motion.div
                               layoutId="timeline-speed-pill"
                               transition={SATISIUM_SPRING_PILL}
-                              className="absolute inset-0 rounded-[6px] bg-background"
+                              className="absolute inset-0 rounded-md bg-background"
                             />
                           )}
                           <span className="relative z-20">{s}x</span>
@@ -404,7 +404,7 @@ export function TimelineConsole() {
                             <motion.div
                               layout
                               transition={SATISIUM_SPRING_PILL}
-                              className="flex h-7 items-center rounded-[8px] bg-muted p-0.5 font-sans text-xs"
+                              className="flex h-7 items-center rounded-lg bg-muted p-0.5 font-sans text-xs"
                             >
                               {(
                                 [
@@ -433,7 +433,7 @@ export function TimelineConsole() {
                                     aria-label={opt.aria}
                                     aria-pressed={isActive}
                                     className={cn(
-                                      "relative z-10 cursor-pointer rounded-[6px] px-2 py-0.5 font-sans text-[11px] transition-colors outline-none",
+                                      "relative z-10 cursor-pointer rounded-md px-2 py-0.5 font-sans text-[11px] transition-colors outline-none",
                                       SATISIUM_PRESS_CLASS,
                                       isActive
                                         ? "font-semibold text-foreground"
@@ -444,7 +444,7 @@ export function TimelineConsole() {
                                       <motion.div
                                         layoutId="timeline-scope-pill"
                                         transition={SATISIUM_SPRING_PILL}
-                                        className="absolute inset-0 rounded-[6px] bg-background"
+                                        className="absolute inset-0 rounded-md bg-background"
                                       />
                                     )}
                                     <span className="relative z-20">
@@ -509,7 +509,7 @@ export function TimelineConsole() {
                               }
                               aria-label={`Spring mode: ${focusedChannel.springMode}. Click to toggle`}
                               className={cn(
-                                "flex h-7 cursor-pointer items-center justify-center rounded-[8px] bg-muted px-2 font-sans text-[10px] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
+                                "flex h-7 cursor-pointer items-center justify-center rounded-lg bg-muted px-2 font-sans text-[10px] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
                                 SATISIUM_PRESS_CLASS
                               )}
                             >
@@ -541,7 +541,7 @@ export function TimelineConsole() {
                           isPinned ? "Unpin active curve" : "Pin active curve"
                         }
                         className={cn(
-                          "flex size-7 cursor-pointer items-center justify-center rounded-[8px] transition-colors",
+                          "flex size-7 cursor-pointer items-center justify-center rounded-lg transition-colors",
                           SATISIUM_PRESS_CLASS,
                           isPinned
                             ? "bg-foreground text-background"
@@ -564,7 +564,7 @@ export function TimelineConsole() {
                         onClick={resetFocusedTrack}
                         aria-label="Reset track channels to defaults"
                         className={cn(
-                          "flex size-7 cursor-pointer items-center justify-center rounded-[8px] bg-muted text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
+                          "flex size-7 cursor-pointer items-center justify-center rounded-lg bg-muted text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
                           SATISIUM_PRESS_CLASS
                         )}
                       >
@@ -589,7 +589,7 @@ export function TimelineConsole() {
                         }
                         aria-label="Toggle reduced motion accessibility simulation"
                         className={cn(
-                          "flex size-7 cursor-pointer items-center justify-center rounded-[8px] transition-colors",
+                          "flex size-7 cursor-pointer items-center justify-center rounded-lg transition-colors",
                           SATISIUM_PRESS_CLASS,
                           isReducedMotion
                             ? "bg-foreground text-background"
@@ -643,7 +643,7 @@ export function TimelineConsole() {
                           }
                           setIsEditingDuration(false)
                         }}
-                        className="h-6 w-[48px] rounded-[6px] bg-secondary px-1 text-center font-sans text-xs text-foreground tabular-nums focus:outline-none"
+                        className="h-6 w-[48px] rounded-md bg-secondary px-1 text-center font-sans text-xs text-foreground tabular-nums focus:outline-none"
                       />
                     ) : (
                       <button
@@ -651,7 +651,7 @@ export function TimelineConsole() {
                         onClick={() => setIsEditingDuration(true)}
                         title="Click to edit duration (Enter to commit)"
                         aria-label={`Total duration ${totalDurationMs}ms. Click to edit`}
-                        className="inline-flex w-[48px] items-center justify-center rounded-[6px] bg-muted py-0.5 font-sans text-xs font-medium text-muted-foreground tabular-nums transition-colors hover:bg-secondary hover:text-foreground"
+                        className="inline-flex w-[48px] items-center justify-center rounded-md bg-muted py-0.5 font-sans text-xs font-medium text-muted-foreground tabular-nums transition-colors hover:bg-secondary hover:text-foreground"
                       >
                         {totalDurationMs}ms
                       </button>

@@ -397,7 +397,7 @@ describe("In-Process Habitats & usePairedHabitat (Step B-3A)", () => {
 
       // Internal container receives concentric clipPath inset(0px 34.00% 0px 0px round 11px)
       const internalContainer = container.querySelector(
-        ".rounded-\\[11px\\]"
+        ".rounded-xl"
       ) as HTMLElement
       expect(internalContainer).not.toBeNull()
       expect(internalContainer.style.clipPath).toBe(
@@ -512,7 +512,7 @@ describe("In-Process Habitats & usePairedHabitat (Step B-3A)", () => {
 
       // Internal container receives concentric clipPath inset(0px 0px 42.00% 0px round 11px)
       const internalContainer = container.querySelector(
-        ".rounded-\\[11px\\]"
+        ".rounded-xl"
       ) as HTMLElement
       expect(internalContainer).not.toBeNull()
       expect(internalContainer.style.clipPath).toBe(

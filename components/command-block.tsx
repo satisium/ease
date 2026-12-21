@@ -239,7 +239,7 @@ export function CommandBlock({
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 4, scale: 0.95 }}
                     transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    className="absolute top-full right-0 z-50 mt-1.5 w-32 overflow-hidden rounded-md bg-popover p-2 backdrop-blur-md"
+                    className="absolute top-full right-0 z-50 mt-1.5 w-32 overflow-hidden rounded-md bg-popover p-2 surface-glass-md"
                   >
                     {(Object.keys(PM_CONFIG) as PackageManager[]).map((pm) => {
                       const Icon = PM_CONFIG[pm].icon

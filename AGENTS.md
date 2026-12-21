@@ -8,8 +8,17 @@
 ## Commands
 
 - `pnpm install` — Install dependencies.
-- `pnpm lint && pnpm typecheck && pnpm knip && pnpm test && pnpm build && pnpm doctor && pnpm doctor:invariants` — Full CI verification (Zero-Key Boot compatible).
+- `pnpm lint && pnpm typecheck && pnpm knip && pnpm test && pnpm build && pnpm doctor && pnpm doctor:invariants && pnpm verify:surface` — Full CI verification (Zero-Key Boot compatible).
 - `pnpm e2e` — Run Playwright smoke and accessibility checks.
+
+## Design System Contract (`DS v2.0` — `studios` tier)
+
+- Compiled detached sockets live under `styles/{surface,color,type,motion}/*` plus `styles/typeset.css` and `styles/app-chrome.css` (do NOT hand-edit compiled outputs).
+- AI design skills live under `.agents/skills/{color,design-contract,motion,surface,typography,ui-port}/`.
+- Surface contract (`pnpm verify:surface`) enforces derived `rounded-*` (`--radius: 0.5rem`), `surface-drop-*`, `surface-glass-*`, and `surface-z-*` tokens with `borders.default: "none"`.
+- Color polarity (`ADR-017`): `primary` / `primary-foreground` / `ring` are strictly monochrome; `brand` is Umbrella Vermillion; `brand-group` is Violet.
+- Typeset v1.0 (`styles/typeset.css`) replaces `@tailwindcss/typography` (`prose` → `.typeset`).
+- Root layout (`app/`, `components/`, `lib/`, `core/`), `radix-maia` (`components.json`), and `.husky/` are preserved per `ADR-010`.
 
 ## Repo Boundaries
 

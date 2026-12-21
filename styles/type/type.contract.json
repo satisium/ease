@@ -1,0 +1,53 @@
+{
+  "contractVersion": 1,
+  "ignorePaths": [
+    "**/emails/**",
+    "**/opengraph-image.*",
+    "**/*.test.*",
+    "design-system/**",
+    "styles/type/type.generated.*",
+    "src/styles/type/type.generated.*",
+    "styles/typeset.css",
+    "src/styles/typeset.css",
+    "styles/app-chrome.css",
+    "src/styles/app-chrome.css"
+  ],
+  "quarantine": [".typeset"],
+  "scopes": {
+    "app": {
+      "exclusiveRoles": ["control", "kpi", "mono-xs", "nano", "panel-title"],
+      "paths": ["app/**", "components/**"]
+    },
+    "docs": {
+      "exclusiveRoles": ["nav-item", "nav-section", "toc-item"],
+      "paths": [
+        "app/docs/**",
+        "components/docs/**",
+        "components/mdx/**",
+        "components/mdx-components.tsx"
+      ]
+    },
+    "landing": {
+      "exclusiveRoles": ["display", "display-sm", "heroDisplay", "lead"],
+      "paths": [
+        "app/(marketing)/**",
+        "app/page.tsx",
+        "components/home/**",
+        "components/landing/**"
+      ]
+    }
+  },
+  "sharedRoles": [
+    "title-sm",
+    "body-sm",
+    "body-xs",
+    "mono-sm",
+    "label",
+    "caption",
+    "eyebrow",
+    "title-md"
+  ],
+  "socket": "type",
+  "specVersion": "1.9",
+  "tailwindV4Enabled": true
+}

@@ -103,8 +103,8 @@ export function ProgressWizardHabitat({
   const currentStep = WIZARD_STEPS[stepIndex]
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      <div className="relative flex h-full w-full items-center justify-center rounded-[11px] bg-background p-6">
+    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-secondary p-1.5 select-none">
+      <div className="relative flex h-full w-full items-center justify-center rounded-xl bg-background p-6">
         <div className="flex w-full max-w-[300px] flex-col gap-4">
           {/* Header Progress Counter */}
           <div className="flex flex-col gap-2">
@@ -130,7 +130,7 @@ export function ProgressWizardHabitat({
           </div>
 
           {/* Continuous 3-Card Viewport */}
-          <div className="w-full overflow-hidden rounded-[12px]">
+          <div className="w-full overflow-hidden rounded-xl">
             <div
               ref={trackRef}
               style={{
@@ -140,7 +140,7 @@ export function ProgressWizardHabitat({
             >
               {WIZARD_STEPS.map((step) => (
                 <div key={step.id} className="w-full shrink-0 px-0.5">
-                  <div className="flex h-[88px] flex-col justify-between rounded-[12px] bg-secondary p-3.5">
+                  <div className="flex h-[88px] flex-col justify-between rounded-xl bg-secondary p-3.5">
                     <div>
                       <h4 className="font-heading text-xs font-semibold text-foreground">
                         {step.title}
@@ -168,7 +168,7 @@ export function ProgressWizardHabitat({
               onClick={handleBack}
               disabled={stepIndex === 0}
               aria-label="Previous wizard step"
-              className="inline-flex h-8 cursor-pointer items-center justify-center rounded-[8px] bg-secondary px-3 font-heading text-xs font-medium text-foreground transition-opacity hover:opacity-90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex h-8 cursor-pointer items-center justify-center rounded-lg bg-secondary px-3 font-heading text-xs font-medium text-foreground transition-opacity hover:opacity-90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
             >
               Back
             </button>
@@ -176,7 +176,7 @@ export function ProgressWizardHabitat({
               type="button"
               onClick={handleNext}
               aria-label="Next wizard step"
-              className="inline-flex h-8 cursor-pointer items-center justify-center rounded-[8px] bg-foreground px-3.5 font-heading text-xs font-medium text-background transition-opacity hover:opacity-90 active:scale-95"
+              className="inline-flex h-8 cursor-pointer items-center justify-center rounded-lg bg-foreground px-3.5 font-heading text-xs font-medium text-background transition-opacity hover:opacity-90 active:scale-95"
             >
               {stepIndex === 2 ? "Finish" : "Continue"}
             </button>

@@ -97,7 +97,7 @@ export function CompareTheater({ className }: CompareTheaterProps) {
   return (
     <div
       className={cn(
-        "flex min-h-0 flex-1 flex-col gap-2 rounded-[20px] bg-background p-2 select-none",
+        "flex min-h-0 flex-1 flex-col gap-2 rounded-3xl bg-background p-2 select-none",
         className
       )}
     >
@@ -112,7 +112,7 @@ export function CompareTheater({ className }: CompareTheaterProps) {
               type="button"
               onClick={stageActiveCurveToCompare}
               aria-label="Queue active curve to compare"
-              className="inline-flex h-8 cursor-pointer items-center justify-center rounded-[8px] bg-foreground px-3 font-heading text-xs font-medium text-background transition-opacity hover:opacity-90 active:scale-95"
+              className="inline-flex h-8 cursor-pointer items-center justify-center rounded-lg bg-foreground px-3 font-heading text-xs font-medium text-background transition-opacity hover:opacity-90 active:scale-95"
             >
               + Queue Current
             </button>

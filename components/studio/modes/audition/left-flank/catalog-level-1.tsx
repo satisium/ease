@@ -142,7 +142,7 @@ export function CatalogLevel1() {
           onClick={backToPresets}
           aria-label="Back to preset library"
           className={cn(
-            "group flex cursor-pointer items-center gap-1.5 rounded-[8px] bg-secondary px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted",
+            "group flex cursor-pointer items-center gap-1.5 rounded-lg bg-secondary px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted",
             SATISIUM_PRESS_CLASS
           )}
         >
@@ -160,12 +160,12 @@ export function CatalogLevel1() {
               onClick={() => deleteCurve(curve.id)}
               aria-label={`Delete ${curve.name}`}
               title={`Delete ${curve.name}`}
-              className="flex size-6 cursor-pointer items-center justify-center rounded-[6px] bg-secondary text-muted-foreground transition-colors hover:text-destructive"
+              className="flex size-6 cursor-pointer items-center justify-center rounded-md bg-secondary text-muted-foreground transition-colors hover:text-destructive"
             >
               <HugeiconsIcon icon={Delete02Icon} className="size-3.5" />
             </button>
           )}
-          <span className="rounded-[6px] bg-secondary px-2 py-0.5 font-sans text-[11px] font-medium text-muted-foreground tabular-nums">
+          <span className="rounded-md bg-secondary px-2 py-0.5 font-sans text-[11px] font-medium text-muted-foreground tabular-nums">
             {Math.round(telemetry.settlingTimeMs)}ms
           </span>
         </div>
@@ -197,7 +197,7 @@ export function CatalogLevel1() {
                   if (e.key === "Escape") setIsEditingTitle(false)
                 }}
                 onBlur={handleSaveTitle}
-                className="h-6 w-full rounded-[6px] bg-muted px-2 font-heading text-sm font-semibold text-foreground focus:outline-none"
+                className="h-6 w-full rounded-md bg-muted px-2 font-heading text-sm font-semibold text-foreground focus:outline-none"
               />
             ) : (
               <div className="group/title flex items-center gap-1.5">
@@ -249,7 +249,7 @@ export function CatalogLevel1() {
 
         {/* Unified Parameter & Telemetry Slab (Preview Mode only) */}
         {mode !== "customize" && (
-          <div className="flex flex-col gap-2 rounded-[12px] bg-secondary p-3">
+          <div className="flex flex-col gap-2 rounded-xl bg-secondary p-3">
             {/* Parameters: Spring (3-col) or Bézier (2-col Anchors) */}
             {curve.engine === "spring" ? (
               <div className="grid grid-cols-3 divide-x divide-muted font-sans text-xs">
@@ -345,7 +345,7 @@ export function CatalogLevel1() {
                 {curve.useCases.map((uc) => (
                   <span
                     key={uc}
-                    className="rounded-[6px] bg-secondary px-2 py-0.5 font-sans text-[11px] text-muted-foreground"
+                    className="rounded-md bg-secondary px-2 py-0.5 font-sans text-[11px] text-muted-foreground"
                   >
                     {uc}
                   </span>
@@ -362,7 +362,7 @@ export function CatalogLevel1() {
                 <span className="font-heading text-xs font-semibold text-foreground">
                   Variants
                 </span>
-                <span className="rounded-[6px] bg-secondary px-1.5 py-0.5 font-sans text-[10px] text-muted-foreground">
+                <span className="rounded-md bg-secondary px-1.5 py-0.5 font-sans text-[10px] text-muted-foreground">
                   {curve.variants?.length ?? 0}
                 </span>
               </div>
@@ -373,7 +373,7 @@ export function CatalogLevel1() {
                   onClick={() => stageVariantsToCompare(curve.id)}
                   aria-label="Compare Variants"
                   className={cn(
-                    "cursor-pointer rounded-[6px] bg-secondary px-2 py-0.5 font-sans text-[10px] font-medium text-foreground transition-colors hover:bg-muted",
+                    "cursor-pointer rounded-md bg-secondary px-2 py-0.5 font-sans text-[10px] font-medium text-foreground transition-colors hover:bg-muted",
                     SATISIUM_PRESS_CLASS
                   )}
                 >
@@ -404,14 +404,14 @@ export function CatalogLevel1() {
                         onDoubleClick={() => drillIntoCurve(v.id)}
                         title={`${v.name} · Click to select · Double-click to inspect`}
                         className={cn(
-                          "group relative flex w-full cursor-pointer flex-col items-center rounded-[12px] p-1 transition-all",
+                          "group relative flex w-full cursor-pointer flex-col items-center rounded-xl p-1 transition-all",
                           SATISIUM_PRESS_CLASS,
                           isSelected
                             ? "bg-foreground text-background"
                             : "bg-muted text-muted-foreground hover:bg-secondary hover:text-foreground"
                         )}
                       >
-                        <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[9px] bg-background p-2">
+                        <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg bg-background p-2">
                           <MiniGraph
                             mode={v.engine}
                             bezier={v.bezier}
@@ -441,7 +441,7 @@ export function CatalogLevel1() {
                         }}
                         aria-label={`Delete ${v.name}`}
                         title={`Delete ${v.name}`}
-                        className="absolute top-2 left-2 z-10 flex size-4.5 cursor-pointer items-center justify-center rounded-[5px] bg-background text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground"
+                        className="absolute top-2 left-2 z-10 flex size-4.5 cursor-pointer items-center justify-center rounded-sm bg-background text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground"
                       >
                         <HugeiconsIcon
                           icon={Delete02Icon}
@@ -458,7 +458,7 @@ export function CatalogLevel1() {
                         }}
                         aria-label={`Promote ${v.name} to root`}
                         title={`Promote ${v.name} to root`}
-                        className="absolute top-2 right-2 z-10 flex size-4.5 cursor-pointer items-center justify-center rounded-[5px] bg-background text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground"
+                        className="absolute top-2 right-2 z-10 flex size-4.5 cursor-pointer items-center justify-center rounded-sm bg-background text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground"
                       >
                         <HugeiconsIcon
                           icon={ArrowUpRight01Icon}
@@ -478,11 +478,11 @@ export function CatalogLevel1() {
                   aria-label="Add variant to root curve"
                   title="Add variant"
                   className={cn(
-                    "group flex w-full cursor-pointer flex-col items-center rounded-[12px] bg-muted p-1 text-muted-foreground transition-all hover:bg-secondary hover:text-foreground",
+                    "group flex w-full cursor-pointer flex-col items-center rounded-xl bg-muted p-1 text-muted-foreground transition-all hover:bg-secondary hover:text-foreground",
                     SATISIUM_PRESS_CLASS
                   )}
                 >
-                  <div className="relative flex aspect-square w-full items-center justify-center rounded-[9px] bg-background p-2">
+                  <div className="relative flex aspect-square w-full items-center justify-center rounded-lg bg-background p-2">
                     <HugeiconsIcon
                       icon={PlusSignIcon}
                       className="size-5 text-muted-foreground group-hover:text-foreground"
@@ -514,7 +514,7 @@ export function CatalogLevel1() {
             curve.isCustom ? "Fork as New Curve" : "Fork to Custom Curves"
           }
           className={cn(
-            "flex h-8 w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-secondary px-3.5 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted",
+            "flex h-8 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-secondary px-3.5 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted",
             SATISIUM_PRESS_CLASS
           )}
         >

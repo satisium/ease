@@ -29,7 +29,7 @@ export function ErrorState({
       )}
     >
       <div className="flex flex-col gap-1.5">
-        <h3 className="font-heading text-h6 font-bold text-foreground">
+        <h3 className="text-h6 font-heading font-bold text-foreground">
           {title}
         </h3>
         {description ? (
@@ -43,7 +43,7 @@ export function ErrorState({
         {reset ? (
           <button
             onClick={reset}
-            className="rounded-[12px] bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className="rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             Try again
           </button>

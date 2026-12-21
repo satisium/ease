@@ -83,7 +83,7 @@ export const ActionButton = React.forwardRef<
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0, opacity: 0 }}
               transition={{ type: "spring", stiffness: 500, damping: 30 }}
-              className="col-start-1 row-start-1 flex items-center gap-1.5 text-emerald-500 dark:text-emerald-400"
+              className="col-start-1 row-start-1 flex items-center gap-1.5 text-status-success"
             >
               {successIcon && (
                 <span className="inline-flex shrink-0">{successIcon}</span>
@@ -116,7 +116,7 @@ export const ActionButton = React.forwardRef<
     )
 
     const baseClasses = cn(
-      "group cursor-pointer overflow-hidden rounded-[12px] border border-border bg-muted text-xs drop-shadow-2xl ease-out hover:bg-background dark:drop-shadow-none",
+      "group cursor-pointer overflow-hidden rounded-xl border border-border bg-muted text-xs surface-drop-2xl ease-out hover:bg-background",
       className
     )
 

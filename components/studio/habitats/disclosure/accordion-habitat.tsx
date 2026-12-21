@@ -141,8 +141,8 @@ export function AccordionHabitat({
   )
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      <div className="relative flex h-full w-full items-center justify-center rounded-[11px] bg-background p-6">
+    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-secondary p-1.5 select-none">
+      <div className="relative flex h-full w-full items-center justify-center rounded-xl bg-background p-6">
         <div
           ref={containerRef}
           className="relative h-[188px] w-full max-w-[336px]"
@@ -159,7 +159,7 @@ export function AccordionHabitat({
                 style={{
                   clipPath: `inset(0px 0px ${ANSWER_H}px 0px round 11px)`,
                 }}
-                className="absolute inset-0 rounded-[11px] bg-secondary will-change-[clip-path]"
+                className="absolute inset-0 rounded-xl bg-secondary will-change-[clip-path]"
               />
 
               <button

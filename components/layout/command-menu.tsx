@@ -85,7 +85,7 @@ export const CommandMenuTrigger = React.forwardRef<
         ref={ref}
         aria-label="Open command menu"
         className={cn(
-          "flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-background text-muted-foreground transition-all duration-300 hover:scale-105 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none active:scale-95",
+          "flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-background text-muted-foreground transition-all duration-300 hover:scale-105 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none active:scale-95",
           className
         )}
         onClick={handleClick}
@@ -101,7 +101,7 @@ export const CommandMenuTrigger = React.forwardRef<
       ref={ref}
       aria-label="Open command menu"
       className={cn(
-        "group flex w-full items-center gap-2 rounded-[12px] bg-background px-3 py-2.5 text-sm font-medium text-muted-foreground transition-all duration-300 hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none",
+        "group flex w-full items-center gap-2 rounded-xl bg-background px-3 py-2.5 text-sm font-medium text-muted-foreground transition-all duration-300 hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none",
         className
       )}
       onClick={handleClick}
@@ -581,7 +581,7 @@ export function CommandMenuDialog() {
           </div>
 
           {/* FLIPPED FOOTER LAYOUT */}
-          <div className="flex items-center justify-between rounded-2xl bg-muted px-4 py-3 text-xs text-muted-foreground backdrop-blur-xl">
+          <div className="flex items-center justify-between rounded-2xl bg-muted px-4 py-3 text-xs text-muted-foreground surface-glass-xl">
             {/* LEFT SIDE: Clean ⌘K Indicator */}
             <div className="flex items-center">
               <kbd className="inline-flex h-5 shrink-0 items-center gap-1 rounded border border-border bg-background px-1.5 font-mono text-[10px] font-medium text-muted-foreground">

@@ -69,7 +69,7 @@ export function SponsorAdSlab({
     <section
       aria-label="Sponsor & Partner Placement"
       className={cn(
-        "flex shrink-0 flex-col gap-2 rounded-[16px] bg-background p-4 transition-colors select-none",
+        "flex shrink-0 flex-col gap-2 rounded-2xl bg-background p-4 transition-colors select-none",
         className
       )}
     >
@@ -92,9 +92,10 @@ export function SponsorAdSlab({
 
         {/* Quiet GitHub star pill: only rendered if stars > 0 */}
         {variant === "open-source" && stars !== null && stars > 0 && (
-          <span className="inline-flex items-center gap-1 rounded-[6px] bg-secondary px-1.5 py-0.5 font-sans text-[10px] font-medium text-foreground tabular-nums">
+          <span className="inline-flex items-center gap-1 rounded-md bg-secondary px-1.5 py-0.5 font-sans text-[10px] font-medium text-foreground tabular-nums">
             <HugeiconsIcon
               icon={StarIcon}
+              // color-engine-ignore: GitHub Star gold brand mark
               className="size-2.5 fill-[#e3b341] text-[#e3b341] [&_path]:fill-[#e3b341]"
             />
             {stars}
@@ -122,7 +123,7 @@ export function SponsorAdSlab({
               rel="noopener noreferrer"
               aria-label="Star Satisium Ease on GitHub"
               className={cn(
-                "inline-flex h-8 w-fit cursor-pointer items-center justify-center gap-1.5 rounded-[8px] bg-secondary px-3 font-heading text-[11px] font-medium text-foreground transition-colors hover:bg-muted",
+                "inline-flex h-8 w-fit cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-secondary px-3 font-heading text-[11px] font-medium text-foreground transition-colors hover:bg-muted",
                 SATISIUM_PRESS_CLASS
               )}
             >
@@ -135,10 +136,11 @@ export function SponsorAdSlab({
               rel="noopener noreferrer"
               aria-label="Join Satisium Discord community"
               className={cn(
-                "inline-flex h-8 w-fit cursor-pointer items-center justify-center gap-1.5 rounded-[8px] bg-muted px-2.5 font-heading text-[11px] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
+                "inline-flex h-8 w-fit cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-muted px-2.5 font-heading text-[11px] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
                 SATISIUM_PRESS_CLASS
               )}
             >
+              {/* color-engine-ignore: Discord official brand mark */}
               <SiDiscord className="size-3.5 fill-[#5865F2] text-[#5865F2]" />
               <span>Discord</span>
             </a>
@@ -149,7 +151,7 @@ export function SponsorAdSlab({
               aria-label="Follow Satishkumar on X"
               title="Follow @iamsatish4564 on X"
               className={cn(
-                "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] bg-muted text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
+                "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-muted text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
                 SATISIUM_PRESS_CLASS
               )}
             >
@@ -165,7 +167,7 @@ export function SponsorAdSlab({
             rel="noopener noreferrer"
             aria-label="Rent this space to sponsor Satisium Ease"
             className={cn(
-              "inline-flex h-8 w-fit cursor-pointer items-center justify-center rounded-[8px] bg-secondary px-3 font-heading text-[11px] font-medium text-foreground transition-colors hover:bg-muted",
+              "inline-flex h-8 w-fit cursor-pointer items-center justify-center rounded-lg bg-secondary px-3 font-heading text-[11px] font-medium text-foreground transition-colors hover:bg-muted",
               SATISIUM_PRESS_CLASS
             )}
           >
@@ -180,7 +182,7 @@ export function SponsorAdSlab({
             rel="noopener noreferrer"
             aria-label="Explore Satisium UI component library"
             className={cn(
-              "inline-flex h-8 w-fit cursor-pointer items-center justify-center rounded-[8px] bg-secondary px-3 font-heading text-[11px] font-medium text-foreground transition-colors hover:bg-muted",
+              "inline-flex h-8 w-fit cursor-pointer items-center justify-center rounded-lg bg-secondary px-3 font-heading text-[11px] font-medium text-foreground transition-colors hover:bg-muted",
               SATISIUM_PRESS_CLASS
             )}
           >

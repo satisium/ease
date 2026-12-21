@@ -41,7 +41,7 @@ export function CopyMdxButton({ rawMdx, className }: CopyMdxButtonProps) {
             >
               <HugeiconsIcon
                 icon={CheckmarkBadge03Icon}
-                className="size-3.5 text-emerald-500"
+                className="size-3.5 text-status-success"
                 aria-hidden="true"
               />
             </motion.div>
@@ -65,7 +65,7 @@ export function CopyMdxButton({ rawMdx, className }: CopyMdxButtonProps) {
       <span
         className={cn(
           "transition-colors",
-          copied ? "text-emerald-500" : "text-foreground"
+          copied ? "text-status-success" : "text-foreground"
         )}
       >
         {copied ? "Copied!" : "Copy MDX"}

@@ -118,21 +118,21 @@ export function CommandPaletteHabitat({
   }, [isVisible, filteredCommands, handleClose])
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[11px] bg-background p-4">
+    <div className="relative flex h-full min-h-full w-full flex-1 overflow-hidden rounded-2xl bg-secondary p-1.5 select-none">
+      <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-xl bg-background p-4">
         {/* 1. Calm Resting Trigger: Only centered search trigger button */}
         <div className="relative z-10 flex flex-col items-center justify-center">
           <button
             type="button"
             onClick={handleOpen}
             aria-label="Open command palette"
-            className="flex h-9 w-[256px] cursor-pointer items-center justify-between rounded-[10px] bg-secondary px-3 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="flex h-9 w-[256px] cursor-pointer items-center justify-between rounded-xl bg-secondary px-3 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             <div className="flex items-center gap-2">
               <HugeiconsIcon icon={Search01Icon} className="size-3.5" />
               <span className="font-sans text-xs">Search commands...</span>
             </div>
-            <span className="rounded-[6px] bg-background px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground tabular-nums">
+            <span className="rounded-md bg-background px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground tabular-nums">
               ⌘ K
             </span>
           </button>
@@ -148,7 +148,7 @@ export function CommandPaletteHabitat({
             <div
               ref={bindRef("backdrop")}
               onClick={handleClose}
-              className="absolute inset-0 cursor-pointer bg-black"
+              className="absolute inset-0 cursor-pointer bg-scrim-heavy"
             />
 
             {/* Satisium Borderless Squircle Command Card (Pure 120fps GPU transform + opacity) */}
@@ -157,10 +157,10 @@ export function CommandPaletteHabitat({
               role="dialog"
               aria-modal="true"
               aria-label="Command Palette"
-              className="relative z-50 w-full max-w-[388px] rounded-[16px] bg-muted p-2 will-change-transform"
+              className="relative z-50 w-full max-w-[388px] rounded-2xl bg-muted p-2 will-change-transform"
             >
               {/* Top Search Bar (autoFocus removed to prevent Frame-1 paint hitch) */}
-              <div className="flex h-9.5 items-center gap-2 rounded-[10px] bg-background px-3">
+              <div className="flex h-9.5 items-center gap-2 rounded-xl bg-background px-3">
                 <HugeiconsIcon
                   icon={Search01Icon}
                   className="size-3.5 shrink-0 text-muted-foreground"
@@ -180,7 +180,7 @@ export function CommandPaletteHabitat({
                   type="button"
                   onClick={handleClose}
                   aria-label="Close command palette"
-                  className="cursor-pointer rounded-[6px] bg-secondary px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+                  className="cursor-pointer rounded-md bg-secondary px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground transition-colors hover:text-foreground"
                 >
                   Esc
                 </button>
@@ -204,14 +204,14 @@ export function CommandPaletteHabitat({
                         onMouseEnter={() => setSelectedIndex(idx)}
                         aria-label={cmd.label}
                         aria-selected={isSelected}
-                        className={`flex w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 py-2 text-left transition-colors ${
+                        className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-left transition-colors ${
                           isSelected
                             ? "bg-secondary text-foreground"
                             : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                         }`}
                       >
                         <div className="flex items-center gap-2.5">
-                          <div className="flex size-6 shrink-0 items-center justify-center rounded-[6px] bg-background text-muted-foreground">
+                          <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-background text-muted-foreground">
                             <HugeiconsIcon
                               icon={cmd.icon}
                               className="size-3.5"
@@ -221,7 +221,7 @@ export function CommandPaletteHabitat({
                             {cmd.label}
                           </span>
                         </div>
-                        <span className="rounded-[4px] bg-background px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground tabular-nums">
+                        <span className="rounded-sm bg-background px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground tabular-nums">
                           {cmd.shortcut}
                         </span>
                       </button>

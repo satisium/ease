@@ -11,7 +11,7 @@ export function Kbd({
   return (
     <kbd
       className={cn(
-        "inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-[6px] border border-border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground",
+        "inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-md border border-border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground",
         className
       )}
       {...props}

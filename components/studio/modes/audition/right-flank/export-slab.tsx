@@ -6,8 +6,8 @@
  *
  * Invariants:
  * - Standalone full-width squircle utility row (flex items-center gap-2).
- * - Export button: flex-1 rounded-[16px] bg-background h-10 min-w-0.
- * - Theme toggle: size-10 rounded-[16px] bg-background shrink-0.
+ * - Export button: flex-1 rounded-2xl bg-background h-10 min-w-0.
+ * - Theme toggle: size-10 rounded-2xl bg-background shrink-0.
  * - Zero border/border-border, zero shadow-*, zero font-mono (font-sans text-[10px] for kbd).
  */
 
@@ -56,12 +56,12 @@ export function ExportSlab({ className }: ExportSlabProps) {
         onClick={() => setExportOpen(true)}
         aria-label="Export kinetic curve code"
         className={cn(
-          "flex h-10 min-w-0 flex-1 cursor-pointer items-center justify-between rounded-[16px] bg-background px-4 font-heading text-xs font-medium text-foreground transition-colors hover:bg-secondary active:scale-[0.99]",
+          "flex h-10 min-w-0 flex-1 cursor-pointer items-center justify-between rounded-2xl bg-background px-4 font-heading text-xs font-medium text-foreground transition-colors hover:bg-secondary active:scale-[0.99]",
           SATISIUM_PRESS_CLASS
         )}
       >
         <span>Export</span>
-        <kbd className="rounded-[6px] bg-muted px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground">
+        <kbd className="rounded-md bg-muted px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground">
           ⌘E
         </kbd>
       </button>
@@ -74,7 +74,7 @@ export function ExportSlab({ className }: ExportSlabProps) {
               onClick={toggleTheme}
               aria-label="Toggle Color Theme"
               className={cn(
-                "flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-[16px] bg-background text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground active:scale-[0.97]",
+                "flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-2xl bg-background text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground active:scale-[0.97]",
                 SATISIUM_PRESS_CLASS
               )}
             >

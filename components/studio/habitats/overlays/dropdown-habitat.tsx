@@ -99,8 +99,8 @@ export function DropdownHabitat({ compareItemId }: DropdownHabitatProps = {}) {
   }, [isOpen, close])
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[11px] bg-background p-4">
+    <div className="relative flex h-full min-h-full w-full flex-1 overflow-hidden rounded-2xl bg-secondary p-1.5 select-none">
+      <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl bg-background p-4">
         <div
           ref={containerRef}
           className="relative inline-flex flex-col items-start"
@@ -111,7 +111,7 @@ export function DropdownHabitat({ compareItemId }: DropdownHabitatProps = {}) {
             onClick={() => (isOpen ? close() : open())}
             aria-label="Toggle actions menu"
             aria-expanded={isOpen}
-            className="inline-flex h-8.5 cursor-pointer items-center gap-2 rounded-[9px] bg-secondary px-3.5 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
+            className="inline-flex h-8.5 cursor-pointer items-center gap-2 rounded-lg bg-secondary px-3.5 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
           >
             <span>Actions</span>
             <HugeiconsIcon
@@ -128,7 +128,7 @@ export function DropdownHabitat({ compareItemId }: DropdownHabitatProps = {}) {
               ref={setMenuRef}
               role="menu"
               aria-label="Context actions"
-              className="absolute top-full left-0 z-40 mt-1.5 w-48 origin-top-left rounded-[12px] bg-secondary p-1 will-change-transform"
+              className="absolute top-full left-0 z-40 mt-1.5 w-48 origin-top-left rounded-xl bg-secondary p-1 will-change-transform"
             >
               <div className="flex flex-col gap-0.5">
                 {ACTION_ITEMS.map((item) => (
@@ -138,7 +138,7 @@ export function DropdownHabitat({ compareItemId }: DropdownHabitatProps = {}) {
                     role="menuitem"
                     aria-label={item.label}
                     onClick={close}
-                    className="flex w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 py-1.5 text-left transition-colors hover:bg-background"
+                    className="flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-left transition-colors hover:bg-background"
                   >
                     <div className="flex items-center gap-2">
                       <HugeiconsIcon

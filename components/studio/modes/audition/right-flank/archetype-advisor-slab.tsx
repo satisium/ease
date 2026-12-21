@@ -127,7 +127,7 @@ export function ArchetypeAdvisorSlab({ className }: { className?: string }) {
       <section
         aria-label="Motion Guide"
         className={cn(
-          "no-scrollbar flex min-h-0 flex-1 flex-col gap-3 rounded-[20px] bg-background p-4 transition-colors select-none",
+          "no-scrollbar flex min-h-0 flex-1 flex-col gap-3 rounded-3xl bg-background p-4 transition-colors select-none",
           className
         )}
       >
@@ -137,7 +137,7 @@ export function ArchetypeAdvisorSlab({ className }: { className?: string }) {
             Motion Guide · {channel.label}
           </span>
           {channel.semanticContext?.roleTitle && (
-            <span className="rounded-[6px] bg-secondary px-2 py-0.5 font-sans text-[10px] font-medium text-muted-foreground">
+            <span className="rounded-md bg-secondary px-2 py-0.5 font-sans text-[10px] font-medium text-muted-foreground">
               {channel.semanticContext.roleTitle}
             </span>
           )}
@@ -187,7 +187,7 @@ export function ArchetypeAdvisorSlab({ className }: { className?: string }) {
                         onClick={() => handleSelectPreset(preset.id)}
                         aria-label={`Apply ${preset.name} preset`}
                         className={cn(
-                          "flex h-8 cursor-pointer items-center justify-center rounded-[8px] px-1 font-sans text-xs transition-colors active:scale-95",
+                          "flex h-8 cursor-pointer items-center justify-center rounded-lg px-1 font-sans text-xs transition-colors active:scale-95",
                           isSelected
                             ? "bg-background font-medium text-foreground"
                             : "bg-muted font-normal text-muted-foreground hover:bg-secondary hover:text-foreground"
@@ -237,7 +237,7 @@ export function ArchetypeAdvisorSlab({ className }: { className?: string }) {
                           onClick={() => handleSelectPreset(preset.id)}
                           aria-label={`Apply ${pairedTrack.phaseLabel ?? "Exit"} preset: ${preset.name}`}
                           className={cn(
-                            "flex h-8 cursor-pointer items-center justify-center rounded-[8px] px-1 font-sans text-xs transition-colors active:scale-95",
+                            "flex h-8 cursor-pointer items-center justify-center rounded-lg px-1 font-sans text-xs transition-colors active:scale-95",
                             isSelected
                               ? "bg-background font-medium text-foreground"
                               : "bg-muted font-normal text-muted-foreground hover:bg-secondary hover:text-foreground"

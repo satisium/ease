@@ -1,0 +1,339 @@
+/* ============================================================================
+ * SURFACE CONTRACT MANIFEST (Surface Compiler v2.0 — Do Not Edit)
+ * Layer:     @layer surface (Pure W3C CSS — zero host coupling)
+ * Anchor:    --radius: 0.5rem (2xl, 3xl, lg, md, sm, xl) | shape: superellipse(1.35)
+ * Elevation: drop (darkMode: none) | zeroDefaultShadows: true
+ * Borders:   default: none (severity: warning, width: 1px)
+ * Opt-In:    glass: lg/md/sm/xl/xs | layers: base/modal/overlay/popover/raised/skip/sticky/toast/tooltip | roles: dialog/popover/sheet/tooltip | custom: fold
+ * Scopes:    app | docs | landing
+ * Rules:     Use derived rounded-* and registered .surface-* utilities.
+ *            Avoid rounded-[*], shadow-[*], dead shadow-*, z-[*], or dark:drop-shadow-none.
+ * ============================================================================ */
+
+@layer surface;
+
+@layer surface {
+  /* Single Radius Anchor & Derived Geometry Steps */
+  :root {
+    --radius: 0.5rem;
+    --surface-radius-2xl: calc(var(--radius) + 8px);
+    --surface-radius-3xl: calc(var(--radius) + 14px);
+    --surface-radius-lg: var(--radius);
+    --surface-radius-md: calc(var(--radius) - 2px);
+    --surface-radius-sm: calc(var(--radius) - 4px);
+    --surface-radius-xl: calc(var(--radius) + 4px);
+  }
+
+  /* Mode-Aware Drop-Shadow Elevation (tracks color-scheme across 1..N modes) */
+  @supports (color: light-dark(black, white)) {
+    :root {
+      --surface-drop-2xl: drop-shadow(
+        0 25px 25px light-dark(oklch(0 0 0 / 0.15), transparent)
+      );
+      --surface-drop-lg: drop-shadow(
+        0 4px 4px light-dark(oklch(0 0 0 / 0.15), transparent)
+      );
+      --surface-drop-md: drop-shadow(
+        0 3px 3px light-dark(oklch(0 0 0 / 0.12), transparent)
+      );
+      --surface-drop-sm: drop-shadow(
+        0 1px 2px light-dark(oklch(0 0 0 / 0.15), transparent)
+      );
+      --surface-drop-xl: drop-shadow(
+        0 9px 7px light-dark(oklch(0 0 0 / 0.1), transparent)
+      );
+      --surface-drop-xs: drop-shadow(
+        0 1px 1px light-dark(oklch(0 0 0 / 0.05), transparent)
+      );
+    }
+  }
+
+  @supports not (color: light-dark(black, white)) {
+    :root {
+      --surface-drop-2xl: drop-shadow(0 25px 25px oklch(0 0 0 / 0.15));
+      --surface-drop-lg: drop-shadow(0 4px 4px oklch(0 0 0 / 0.15));
+      --surface-drop-md: drop-shadow(0 3px 3px oklch(0 0 0 / 0.12));
+      --surface-drop-sm: drop-shadow(0 1px 2px oklch(0 0 0 / 0.15));
+      --surface-drop-xl: drop-shadow(0 9px 7px oklch(0 0 0 / 0.1));
+      --surface-drop-xs: drop-shadow(0 1px 1px oklch(0 0 0 / 0.05));
+    }
+
+    .dark,
+    [data-theme="dark"],
+    [data-color-mode="dark"] {
+      --surface-drop-2xl: none;
+      --surface-drop-lg: none;
+      --surface-drop-md: none;
+      --surface-drop-sm: none;
+      --surface-drop-xl: none;
+      --surface-drop-xs: none;
+    }
+  }
+
+  /* Self-Contained Drop Utilities (overridden when host utility adapter is loaded) */
+  .surface-drop-2xl {
+    filter: var(--surface-drop-2xl);
+  }
+  .surface-drop-lg {
+    filter: var(--surface-drop-lg);
+  }
+  .surface-drop-md {
+    filter: var(--surface-drop-md);
+  }
+  .surface-drop-sm {
+    filter: var(--surface-drop-sm);
+  }
+  .surface-drop-xl {
+    filter: var(--surface-drop-xl);
+  }
+  .surface-drop-xs {
+    filter: var(--surface-drop-xs);
+  }
+
+  /* Custom Named Optical Shadows */
+  :root {
+    --surface-shadow-fold:
+      0 -12px 32px -4px oklch(0 0 0 / 0.22),
+      0 -4px 12px -2px oklch(0 0 0 / 0.12), inset 0 -2px 3px oklch(0 0 0 / 0.15);
+  }
+
+  .dark,
+  [data-theme="dark"],
+  [data-color-mode="dark"] {
+    --surface-shadow-fold:
+      0 -16px 40px -4px oklch(0 0 0 / 0.65),
+      0 -6px 16px -2px oklch(0 0 0 / 0.45), inset 0 -2px 3px oklch(0 0 0 / 0.25);
+  }
+
+  /* Opt-In Glass Backdrop Blur Scale */
+  :root {
+    --surface-blur-lg: 24px;
+    --surface-blur-md: 12px;
+    --surface-blur-sm: 8px;
+    --surface-blur-xl: 64px;
+    --surface-blur-xs: 4px;
+  }
+  .surface-glass-lg {
+    backdrop-filter: blur(var(--surface-blur-lg));
+    -webkit-backdrop-filter: blur(var(--surface-blur-lg));
+  }
+  .surface-glass-md {
+    backdrop-filter: blur(var(--surface-blur-md));
+    -webkit-backdrop-filter: blur(var(--surface-blur-md));
+  }
+  .surface-glass-sm {
+    backdrop-filter: blur(var(--surface-blur-sm));
+    -webkit-backdrop-filter: blur(var(--surface-blur-sm));
+  }
+  .surface-glass-xl {
+    backdrop-filter: blur(var(--surface-blur-xl));
+    -webkit-backdrop-filter: blur(var(--surface-blur-xl));
+  }
+  .surface-glass-xs {
+    backdrop-filter: blur(var(--surface-blur-xs));
+    -webkit-backdrop-filter: blur(var(--surface-blur-xs));
+  }
+
+  /* Opt-In Progressive Edge-Fade Masks */
+  .progressive-blur-top {
+    background: linear-gradient(
+      to bottom,
+      var(--background) 0%,
+      var(--background) 20%,
+      color-mix(in oklch, var(--background) 70%, transparent) 60%,
+      transparent 100%
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
+  }
+  .progressive-blur-bottom {
+    background: linear-gradient(
+      to top,
+      var(--background) 0%,
+      var(--background) 25%,
+      color-mix(in oklch, var(--background) 80%, transparent) 55%,
+      color-mix(in oklch, var(--background) 35%, transparent) 80%,
+      transparent 100%
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    mask-image: linear-gradient(to top, black 40%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, black 40%, transparent 100%);
+  }
+  .progressive-blur-left {
+    background: linear-gradient(
+      to right,
+      var(--background) 0%,
+      var(--background) 20%,
+      color-mix(in oklch, var(--background) 70%, transparent) 60%,
+      transparent 100%
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    mask-image: linear-gradient(to right, black 35%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, black 35%, transparent 100%);
+  }
+  .progressive-blur-right {
+    background: linear-gradient(
+      to left,
+      var(--background) 0%,
+      var(--background) 25%,
+      color-mix(in oklch, var(--background) 80%, transparent) 55%,
+      color-mix(in oklch, var(--background) 35%, transparent) 80%,
+      transparent 100%
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    mask-image: linear-gradient(to left, black 40%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, black 40%, transparent 100%);
+  }
+  .progressive-blur-top-muted {
+    background: linear-gradient(
+      to bottom,
+      var(--muted) 0%,
+      var(--muted) 20%,
+      color-mix(in oklch, var(--muted) 70%, transparent) 60%,
+      transparent 100%
+    );
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
+  }
+  .progressive-blur-bottom-muted {
+    background: linear-gradient(
+      to top,
+      var(--muted) 0%,
+      var(--muted) 25%,
+      color-mix(in oklch, var(--muted) 80%, transparent) 55%,
+      color-mix(in oklch, var(--muted) 35%, transparent) 80%,
+      transparent 100%
+    );
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    mask-image: linear-gradient(to top, black 40%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, black 40%, transparent 100%);
+  }
+  .progressive-blur-left-muted {
+    background: linear-gradient(
+      to right,
+      var(--muted) 0%,
+      var(--muted) 20%,
+      color-mix(in oklch, var(--muted) 70%, transparent) 60%,
+      transparent 100%
+    );
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    mask-image: linear-gradient(to right, black 35%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, black 35%, transparent 100%);
+  }
+  .progressive-blur-right-muted {
+    background: linear-gradient(
+      to left,
+      var(--muted) 0%,
+      var(--muted) 25%,
+      color-mix(in oklch, var(--muted) 80%, transparent) 55%,
+      color-mix(in oklch, var(--muted) 35%, transparent) 80%,
+      transparent 100%
+    );
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    mask-image: linear-gradient(to left, black 40%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, black 40%, transparent 100%);
+  }
+
+  /* Opt-In Stacking Layers */
+  :root {
+    --surface-z-base: 0;
+    --surface-z-modal: 60;
+    --surface-z-overlay: 40;
+    --surface-z-popover: 50;
+    --surface-z-raised: 10;
+    --surface-z-skip: 100;
+    --surface-z-sticky: 20;
+    --surface-z-toast: 70;
+    --surface-z-tooltip: 80;
+  }
+  .surface-z-base {
+    z-index: var(--surface-z-base);
+  }
+  .surface-z-modal {
+    z-index: var(--surface-z-modal);
+  }
+  .surface-z-overlay {
+    z-index: var(--surface-z-overlay);
+  }
+  .surface-z-popover {
+    z-index: var(--surface-z-popover);
+  }
+  .surface-z-raised {
+    z-index: var(--surface-z-raised);
+  }
+  .surface-z-skip {
+    z-index: var(--surface-z-skip);
+  }
+  .surface-z-sticky {
+    z-index: var(--surface-z-sticky);
+  }
+  .surface-z-toast {
+    z-index: var(--surface-z-toast);
+  }
+  .surface-z-tooltip {
+    z-index: var(--surface-z-tooltip);
+  }
+
+  /* Opt-In Native Scrollbar Chrome */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: var(--surface-radius-sm);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: var(--surface-radius-sm);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--muted-foreground);
+  }
+
+  /* Opt-In Semantic Surface Roles */
+  [data-surface-role="dialog"] {
+    border-radius: var(--surface-radius-2xl);
+    filter: var(--surface-drop-2xl);
+    backdrop-filter: blur(var(--surface-blur-xs));
+    -webkit-backdrop-filter: blur(var(--surface-blur-xs));
+  }
+  [data-surface-role="popover"] {
+    border-radius: var(--surface-radius-xl);
+    filter: var(--surface-drop-xl);
+  }
+  [data-surface-role="sheet"] {
+    border-radius: var(--surface-radius-2xl);
+    filter: var(--surface-drop-2xl);
+    backdrop-filter: blur(var(--surface-blur-xs));
+    -webkit-backdrop-filter: blur(var(--surface-blur-xs));
+  }
+  [data-surface-role="tooltip"] {
+    border-radius: var(--surface-radius-md);
+    filter: var(--surface-drop-md);
+  }
+
+  @supports (corner-shape: superellipse(1.35)) {
+    :where([class*="rounded-"]:not(.rounded-none, .rounded-full)) {
+      corner-shape: superellipse(1.35);
+    }
+  }
+}

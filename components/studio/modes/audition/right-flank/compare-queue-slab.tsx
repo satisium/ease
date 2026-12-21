@@ -110,7 +110,7 @@ export function CompareQueueSlab({ className }: { className?: string }) {
     <section
       aria-label="Compare Queue"
       className={cn(
-        "flex h-[200px] shrink-0 flex-col rounded-[20px] bg-background p-4 transition-colors select-none",
+        "flex h-[200px] shrink-0 flex-col rounded-3xl bg-background p-4 transition-colors select-none",
         className
       )}
     >
@@ -120,11 +120,11 @@ export function CompareQueueSlab({ className }: { className?: string }) {
           <span className="font-heading text-xs font-semibold text-foreground">
             Compare Queue
           </span>
-          <span className="rounded-[5px] bg-secondary px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground">
+          <span className="rounded-sm bg-secondary px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground">
             <AnimatedNumber value={compareQueue.length} suffix=" Staged" />
           </span>
           {mode === "compare" && (
-            <span className="rounded-[5px] bg-foreground px-1.5 py-0.5 font-sans text-[10px] font-medium text-background">
+            <span className="rounded-sm bg-foreground px-1.5 py-0.5 font-sans text-[10px] font-medium text-background">
               <AnimatedNumber value={visibleCount} suffix=" Active" />
             </span>
           )}
@@ -241,7 +241,7 @@ export function CompareQueueSlab({ className }: { className?: string }) {
               : "Queue current curve for comparison"
           }
           className={cn(
-            "inline-flex h-8 flex-1 cursor-pointer items-center justify-center rounded-[8px] bg-secondary px-3.5 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted",
+            "inline-flex h-8 flex-1 cursor-pointer items-center justify-center rounded-lg bg-secondary px-3.5 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted",
             SATISIUM_PRESS_CLASS
           )}
         >
@@ -256,7 +256,7 @@ export function CompareQueueSlab({ className }: { className?: string }) {
             onClick={exitCompare}
             aria-label="Exit compare duel mode"
             className={cn(
-              "inline-flex h-8 cursor-pointer items-center justify-center rounded-[8px] bg-secondary px-3.5 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted",
+              "inline-flex h-8 cursor-pointer items-center justify-center rounded-lg bg-secondary px-3.5 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted",
               SATISIUM_PRESS_CLASS
             )}
           >
@@ -269,7 +269,7 @@ export function CompareQueueSlab({ className }: { className?: string }) {
             onClick={enterCompare}
             aria-label="Enter compare duel mode"
             className={cn(
-              "inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-[8px] px-3.5 font-heading text-xs font-medium transition-colors",
+              "inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3.5 font-heading text-xs font-medium transition-colors",
               SATISIUM_PRESS_CLASS,
               compareQueue.length >= 2
                 ? "bg-foreground text-background hover:opacity-90"

@@ -85,8 +85,8 @@ export function HeroRevealHabitat({
   }, [compareItemId, store, triggerLive])
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      <div className="relative flex h-full w-full items-center justify-center rounded-[11px] bg-background p-6">
+    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-secondary p-1.5 select-none">
+      <div className="relative flex h-full w-full items-center justify-center rounded-xl bg-background p-6">
         <div className="flex max-w-[360px] flex-col items-center text-center">
           {/* Line 1 Mask */}
           <div className="overflow-hidden leading-[1.12]">
@@ -124,7 +124,7 @@ export function HeroRevealHabitat({
             type="button"
             onClick={handleTrigger}
             aria-label="Replay hero reveal"
-            className="mt-5 inline-flex h-8.5 cursor-pointer items-center justify-center rounded-[9px] bg-secondary px-3.5 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
+            className="mt-5 inline-flex h-8.5 cursor-pointer items-center justify-center rounded-lg bg-secondary px-3.5 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
           >
             Replay Reveal
           </button>

@@ -114,7 +114,7 @@ export function CompareTile({ item, isFastest = false }: CompareTileProps) {
   )
 
   return (
-    <div className="flex min-h-0 flex-col gap-2 rounded-[16px] bg-muted p-2.5 select-none">
+    <div className="flex min-h-0 flex-col gap-2 rounded-2xl bg-muted p-2.5 select-none">
       {/* Header */}
       <div className="flex shrink-0 items-center justify-between gap-2 px-0.5">
         {/* Left: Curve name, t95 arrival pill, Fastest pill */}
@@ -122,11 +122,11 @@ export function CompareTile({ item, isFastest = false }: CompareTileProps) {
           <span className="truncate font-heading text-xs font-semibold text-foreground">
             {item.curve.name}
           </span>
-          <span className="rounded-[6px] bg-background px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground tabular-nums">
+          <span className="rounded-md bg-background px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground tabular-nums">
             {t95}ms
           </span>
           {isFastest && (
-            <span className="rounded-[6px] bg-foreground px-1.5 py-0.5 text-[10px] font-medium text-background">
+            <span className="rounded-md bg-foreground px-1.5 py-0.5 text-[10px] font-medium text-background">
               Fastest
             </span>
           )}
@@ -142,7 +142,7 @@ export function CompareTile({ item, isFastest = false }: CompareTileProps) {
               aria-label={`Override target for ${item.curve.name}`}
               aria-expanded={isOverrideOpen}
               className={cn(
-                "inline-flex h-6 cursor-pointer items-center gap-1 rounded-[6px] bg-background px-2 text-[10px] font-medium text-muted-foreground transition-colors hover:text-foreground",
+                "inline-flex h-6 cursor-pointer items-center gap-1 rounded-md bg-background px-2 text-[10px] font-medium text-muted-foreground transition-colors hover:text-foreground",
                 SATISIUM_PRESS_CLASS
               )}
             >
@@ -163,7 +163,7 @@ export function CompareTile({ item, isFastest = false }: CompareTileProps) {
                   initial="initial"
                   animate="animate"
                   exit={env.NODE_ENV === "test" ? undefined : "exit"}
-                  className="absolute top-full right-0 z-50 mt-1 flex w-44 origin-top-right flex-col gap-0.5 rounded-[12px] bg-card p-1 select-none"
+                  className="absolute top-full right-0 z-50 mt-1 flex w-44 origin-top-right flex-col gap-0.5 rounded-xl bg-card p-1 select-none"
                 >
                   <button
                     type="button"
@@ -172,7 +172,7 @@ export function CompareTile({ item, isFastest = false }: CompareTileProps) {
                       setIsOverrideOpen(false)
                     }}
                     className={cn(
-                      "flex w-full cursor-pointer items-center justify-between rounded-[6px] px-2 py-1 text-left font-sans text-xs transition-colors",
+                      "flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1 text-left font-sans text-xs transition-colors",
                       !isOverridden
                         ? "bg-secondary font-medium text-foreground"
                         : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -205,7 +205,7 @@ export function CompareTile({ item, isFastest = false }: CompareTileProps) {
                           setIsOverrideOpen(false)
                         }}
                         className={cn(
-                          "flex w-full cursor-pointer items-center justify-between rounded-[6px] px-2 py-1 text-left font-sans text-xs transition-colors",
+                          "flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1 text-left font-sans text-xs transition-colors",
                           isSelected
                             ? "bg-secondary font-medium text-foreground"
                             : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -227,7 +227,7 @@ export function CompareTile({ item, isFastest = false }: CompareTileProps) {
             onClick={() => applyCompareWinner(item.id)}
             aria-label="Use curve as active winner"
             className={cn(
-              "inline-flex h-6 cursor-pointer items-center justify-center rounded-[6px] bg-secondary px-2 font-heading text-[10px] font-medium text-foreground transition-colors hover:bg-foreground hover:text-background",
+              "inline-flex h-6 cursor-pointer items-center justify-center rounded-md bg-secondary px-2 font-heading text-[10px] font-medium text-foreground transition-colors hover:bg-foreground hover:text-background",
               SATISIUM_PRESS_CLASS
             )}
           >
@@ -237,7 +237,7 @@ export function CompareTile({ item, isFastest = false }: CompareTileProps) {
       </div>
 
       {/* Contained Stage Card */}
-      <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-[12px] bg-background contain-paint">
+      <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-xl bg-background contain-paint">
         <HabitatStage compareItemId={item.id} />
       </div>
     </div>

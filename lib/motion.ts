@@ -1,47 +1,75 @@
 import type { Transition, Variants } from "motion/react"
 
-/** Mirrors the CSS tokens in globals.css (--duration-*). Change both together. */
+import {
+  getMotionPresets,
+  getMotionTransitions,
+  motionCurves,
+  motionPanelTransitions,
+  motionPresets,
+  motionSprings,
+  motionTransitions,
+  staggerDelay,
+  withReducedBlur,
+} from "@/styles/motion/motion.generated"
+
+export {
+  getMotionPresets,
+  getMotionTransitions,
+  motionCurves,
+  motionPanelTransitions,
+  motionPresets,
+  motionSprings,
+  motionTransitions,
+  staggerDelay,
+  withReducedBlur,
+}
+export type {
+  MotionPresetOptions,
+  MotionScope,
+  MotionSide,
+  MotionStyleMap,
+} from "@/styles/motion/motion.generated"
+
+/** Shell geometry constants shared across Satisium surfaces. */
+export const SATISIUM_SHELL_HEADER_HEIGHT = 56
+export const SATISIUM_SHELL_RAIL_WIDTH = 240
+export const SATISIUM_SHELL_MAX_WIDTH = 1280
+
+/** Timing constants aligned with Motion Engine v1.7 (studios tier). */
 export const DURATION = {
-  fast: 0.15,
-  normal: 0.25,
-  slow: 0.35,
+  fast: motionTransitions.instant.enter.duration,
+  normal: motionTransitions.micro.enter.duration,
+  slow: motionPanelTransitions.flank.duration,
   display: 0.6,
 } as const
 
-/** Mirrors --ease-* (as cubic-bezier tuples for Motion/GSAP). */
+/** Cubic-bezier tuples derived from Motion Engine v1.7 curves. */
 export const EASE: Record<
   "outExpo" | "inOut" | "snap" | "springOut" | "cinematic",
   [number, number, number, number]
 > = {
-  outExpo: [0.16, 1, 0.3, 1],
-  inOut: [0.4, 0, 0.2, 1],
+  outExpo: [...motionCurves.out],
+  inOut: [...motionCurves.inOut],
   snap: [0.2, 1, 0.2, 1],
   springOut: [0.3, 1.5, 0.5, 1],
-  /** Cinematic Filmic Curve: zero jerk from rest, majestic acceleration, and ultra-silky asymptotic coast. */
-  cinematic: [0.65, 0, 0.076, 1],
+  /** Cinematic Filmic Curve derived from motionCurves.cinematic. */
+  cinematic: [...motionCurves.cinematic],
 }
 
-/** Named springs. Never inline these numbers in a component. */
+/** Named springs for Ease studio UI (backed by motionSprings where canonical). */
 export const SPRING: Record<
   "card" | "snappy" | "pill" | "soft" | "gentle" | "fluid",
   Transition
 > = {
-  /** Docs card + rail — the signature spatial motion. */
-  card: { type: "spring", stiffness: 380, damping: 38, mass: 0.8 },
-  /** ActionButton success swap, toolbars. */
-  snappy: { type: "spring", stiffness: 500, damping: 30 },
-  /** Active indicators (`layoutId` pills). */
-  pill: { type: "spring", stiffness: 350, damping: 30 },
-  /** Gentle entrances. */
-  soft: { type: "spring", stiffness: 260, damping: 30 },
-  /** Floating badges, video expanders. */
-  gentle: { type: "spring", stiffness: 120, damping: 14 },
-  /** Fluid kinetic scrub with physical mass, trailing lag, and momentum coast. */
-  fluid: { type: "spring", stiffness: 85, damping: 24, mass: 1.4 },
+  card: { type: "spring", stiffness: 380, damping: 38, mass: 0.8 }, // motion-engine-ignore: legacy Ease card spring
+  snappy: motionSprings.snappy,
+  pill: motionSprings.snappy,
+  soft: motionSprings.smooth,
+  gentle: { type: "spring", stiffness: 120, damping: 14 }, // motion-engine-ignore: legacy Ease gentle badge spring
+  fluid: { type: "spring", stiffness: 85, damping: 24, mass: 1.4 }, // motion-engine-ignore: legacy Ease kinetic scrub spring
 }
 
-/** Standard presets. Reduced motion is handled globally by <MotionConfig reducedMotion="user">
- *  (main spec §21.1), so components never branch on the OS setting themselves. */
+/** Standard presets. Reduced motion is handled globally by <MotionConfig reducedMotion="user">. */
 export const FADE_IN: Variants = {
   initial: { opacity: 0 },
   animate: { opacity: 1 },
@@ -54,21 +82,15 @@ export const SLIDE_UP: Variants = {
   exit: { opacity: 0, y: 8 },
 }
 
-/** Parent for staggered lists: <motion.ul variants={{ transition: { staggerChildren: 0.03 } }}> */
-export const STAGGER_CHILDREN = 0.03
+export const STAGGER_CHILDREN = 0.025
 
-/** Canonical Satisium Shell Motion Grammar ("Quiet Precision") */
-export const SATISIUM_EASE_DECEL = [0.16, 1, 0.3, 1] as const
+/** Canonical Satisium Shell Motion Grammar ("Quiet Precision") backed by Motion Engine v1.7 */
+export const SATISIUM_EASE_DECEL = motionCurves.out
 export const SATISIUM_EASE_QUINT = [0.22, 1, 0.36, 1] as const
 export const SATISIUM_EASE_ACCEL = [0.4, 0, 1, 1] as const
-export const SATISIUM_IOS_SHEET_EASE = [0.32, 0.72, 0, 1] as const
+export const SATISIUM_IOS_SHEET_EASE = motionCurves.sheet
 
-export const SATISIUM_SPRING_PILL = {
-  type: "spring",
-  stiffness: 460,
-  damping: 34,
-  mass: 0.8,
-} as const
+export const SATISIUM_SPRING_PILL = motionSprings.snappy
 
 export const SATISIUM_CASSETTE_TRANSITION = {
   duration: 0.34,
@@ -80,20 +102,11 @@ export const SATISIUM_STAGE_MORPH_TRANSITION = {
   ease: SATISIUM_EASE_QUINT,
 } as const
 
-export const SATISIUM_FLANK_SLIDE_TRANSITION = {
-  duration: 0.38,
-  ease: SATISIUM_IOS_SHEET_EASE,
-} as const
+export const SATISIUM_FLANK_SLIDE_TRANSITION = motionPanelTransitions.flank
 
-export const SATISIUM_LEFT_COLLAPSE_TRANSITION = {
-  duration: 0.42,
-  ease: SATISIUM_IOS_SHEET_EASE,
-} as const
+export const SATISIUM_LEFT_COLLAPSE_TRANSITION = motionPanelTransitions.collapse
 
-export const SATISIUM_STAGE_SLIDE_TRANSITION = {
-  duration: 0.46,
-  ease: SATISIUM_IOS_SHEET_EASE,
-} as const
+export const SATISIUM_STAGE_SLIDE_TRANSITION = motionPanelTransitions.stage
 
 export const SATISIUM_CARD_POP_VARIANTS = {
   initial: { opacity: 0, scale: 0.88, filter: "blur(4px)" },
@@ -135,4 +148,4 @@ export const SATISIUM_MODAL_TRANSITION = {
 } as const
 
 export const SATISIUM_PRESS_CLASS =
-  "transition-transform duration-100 ease-out active:scale-[0.97]"
+  "transition-transform motion-instant active:scale-[0.97]"

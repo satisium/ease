@@ -269,7 +269,7 @@ export function ExportDialog() {
     <Dialog open={isExportOpen} onOpenChange={setExportOpen}>
       <DialogContent
         showCloseButton
-        className="w-full gap-4 rounded-[20px] border-none bg-background p-5 shadow-none sm:max-w-[640px]"
+        className="w-full gap-4 rounded-3xl border-none bg-background p-5 shadow-none sm:max-w-[640px]"
       >
         <DialogHeader className="gap-1 text-left">
           <DialogTitle className="font-heading text-sm font-semibold text-foreground">
@@ -279,12 +279,12 @@ export function ExportDialog() {
             <span className="font-heading text-sm font-semibold text-foreground">
               {activeCurve.name}
             </span>
-            <span className="rounded-[6px] bg-secondary px-2 py-0.5 font-sans text-[11px] font-medium text-muted-foreground tabular-nums">
+            <span className="rounded-md bg-secondary px-2 py-0.5 font-sans text-[11px] font-medium text-muted-foreground tabular-nums">
               {activeCurve.engine === "spring" ? "Spring" : "Cubic Bézier"} ·{" "}
               {Math.round(effectiveDurationMs)}ms
             </span>
             {isUnsavedDraft && (
-              <span className="rounded-[6px] bg-foreground px-2 py-0.5 font-sans text-[10px] font-medium text-background">
+              <span className="rounded-md bg-foreground px-2 py-0.5 font-sans text-[10px] font-medium text-background">
                 Unsaved Draft *
               </span>
             )}
@@ -301,7 +301,7 @@ export function ExportDialog() {
               <div
                 role="tablist"
                 aria-label="Compare contender selection"
-                className="flex flex-wrap items-center gap-1 rounded-[10px] bg-muted p-0.5"
+                className="flex flex-wrap items-center gap-1 rounded-xl bg-muted p-0.5"
               >
                 {visibleCompareItems.map((item) => {
                   const isSelected = item.id === selectedCompareItem?.id
@@ -314,7 +314,7 @@ export function ExportDialog() {
                       aria-label={`Export contender ${item.curve.name}`}
                       onClick={() => handleCompareSelect(item.id)}
                       className={cn(
-                        "relative z-10 flex h-7 cursor-pointer items-center rounded-[8px] px-2.5 font-sans text-xs transition-colors outline-none",
+                        "relative z-10 flex h-7 cursor-pointer items-center rounded-lg px-2.5 font-sans text-xs transition-colors outline-none",
                         SATISIUM_PRESS_CLASS,
                         isSelected
                           ? "font-semibold text-foreground"
@@ -325,7 +325,7 @@ export function ExportDialog() {
                         <motion.div
                           layoutId="export-compare-pill"
                           transition={SATISIUM_SPRING_PILL}
-                          className="absolute inset-0 rounded-[8px] bg-background"
+                          className="absolute inset-0 rounded-lg bg-background"
                         />
                       )}
                       <span className="relative z-20">{item.curve.name}</span>
@@ -344,7 +344,7 @@ export function ExportDialog() {
             <div
               role="tablist"
               aria-label="Export framework selection"
-              className="flex items-center rounded-[10px] bg-muted p-0.5"
+              className="flex items-center rounded-xl bg-muted p-0.5"
             >
               {EXPORTERS.map((exp) => {
                 const isSelected = preferredExporter === exp.id
@@ -357,7 +357,7 @@ export function ExportDialog() {
                     aria-label={`${exp.label} export`}
                     onClick={() => handleFrameworkChange(exp.id)}
                     className={cn(
-                      "relative z-10 flex h-7 cursor-pointer items-center rounded-[8px] px-2.5 font-sans text-xs transition-colors outline-none",
+                      "relative z-10 flex h-7 cursor-pointer items-center rounded-lg px-2.5 font-sans text-xs transition-colors outline-none",
                       SATISIUM_PRESS_CLASS,
                       isSelected
                         ? "font-semibold text-foreground"
@@ -368,7 +368,7 @@ export function ExportDialog() {
                       <motion.div
                         layoutId="export-framework-pill"
                         transition={SATISIUM_SPRING_PILL}
-                        className="absolute inset-0 rounded-[8px] bg-background"
+                        className="absolute inset-0 rounded-lg bg-background"
                       />
                     )}
                     <span className="relative z-20">{exp.label}</span>
@@ -383,7 +383,7 @@ export function ExportDialog() {
             <div
               role="tablist"
               aria-label="Export scope selection"
-              className="flex items-center rounded-[10px] bg-muted p-0.5"
+              className="flex items-center rounded-xl bg-muted p-0.5"
             >
               <button
                 type="button"
@@ -392,7 +392,7 @@ export function ExportDialog() {
                 aria-label="Export ease timing curve only"
                 onClick={() => handleScopeChange("ease")}
                 className={cn(
-                  "relative z-10 flex h-7 cursor-pointer items-center rounded-[8px] px-2.5 font-sans text-xs transition-colors outline-none",
+                  "relative z-10 flex h-7 cursor-pointer items-center rounded-lg px-2.5 font-sans text-xs transition-colors outline-none",
                   SATISIUM_PRESS_CLASS,
                   exportScope === "ease"
                     ? "font-semibold text-foreground"
@@ -403,7 +403,7 @@ export function ExportDialog() {
                   <motion.div
                     layoutId="export-scope-pill"
                     transition={SATISIUM_SPRING_PILL}
-                    className="absolute inset-0 rounded-[8px] bg-background"
+                    className="absolute inset-0 rounded-lg bg-background"
                   />
                 )}
                 <span className="relative z-20">Ease Only</span>
@@ -415,7 +415,7 @@ export function ExportDialog() {
                 aria-label="Export full component snippet"
                 onClick={() => handleScopeChange("snippet")}
                 className={cn(
-                  "relative z-10 flex h-7 cursor-pointer items-center rounded-[8px] px-2.5 font-sans text-xs transition-colors outline-none",
+                  "relative z-10 flex h-7 cursor-pointer items-center rounded-lg px-2.5 font-sans text-xs transition-colors outline-none",
                   SATISIUM_PRESS_CLASS,
                   exportScope === "snippet"
                     ? "font-semibold text-foreground"
@@ -426,7 +426,7 @@ export function ExportDialog() {
                   <motion.div
                     layoutId="export-scope-pill"
                     transition={SATISIUM_SPRING_PILL}
-                    className="absolute inset-0 rounded-[8px] bg-background"
+                    className="absolute inset-0 rounded-lg bg-background"
                   />
                 )}
                 <span className="relative z-20">Snippet</span>
@@ -436,7 +436,7 @@ export function ExportDialog() {
         </div>
 
         {/* Generated Code Area (Borderless Squircle Viewport) */}
-        <div className="relative max-h-[360px] min-h-[160px] overflow-hidden rounded-[14px] bg-muted p-4">
+        <div className="relative max-h-[360px] min-h-[160px] overflow-hidden rounded-2xl bg-muted p-4">
           {/* Active Edge Progressive Blur Vignettes during Code Slide */}
           {isCodeSliding && (
             <>
@@ -507,7 +507,7 @@ export function ExportDialog() {
             onClick={handleCopyUrl}
             aria-label="Copy shareable URL to clipboard"
             className={cn(
-              "relative inline-flex h-8 cursor-pointer items-center justify-center overflow-hidden rounded-[8px] bg-secondary px-3.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-muted",
+              "relative inline-flex h-8 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-secondary px-3.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-muted",
               SATISIUM_PRESS_CLASS
             )}
           >
@@ -549,7 +549,7 @@ export function ExportDialog() {
             onClick={handleCopyCode}
             aria-label="Copy generated code to clipboard"
             className={cn(
-              "relative inline-flex h-8 cursor-pointer items-center justify-center overflow-hidden rounded-[8px] bg-foreground px-4 font-sans text-xs font-medium text-background transition-colors hover:opacity-90",
+              "relative inline-flex h-8 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-foreground px-4 font-sans text-xs font-medium text-background transition-colors hover:opacity-90",
               SATISIUM_PRESS_CLASS
             )}
           >

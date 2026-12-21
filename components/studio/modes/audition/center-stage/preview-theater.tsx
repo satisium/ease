@@ -89,10 +89,10 @@ export function PreviewTheater() {
     <TooltipProvider delayDuration={150}>
       <section
         aria-label="Component Preview Theater"
-        className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-[20px] bg-background p-2 transition-colors select-none"
+        className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl bg-background p-2 transition-colors select-none"
       >
         {/* Stage Container */}
-        <div className="relative flex h-full w-full overflow-hidden rounded-[16px]">
+        <div className="relative flex h-full w-full overflow-hidden rounded-2xl">
           {/* Workbench Cutting-Mat Substrate */}
           <PreviewBackground />
 
@@ -100,7 +100,7 @@ export function PreviewTheater() {
           <div
             role="tablist"
             aria-label="Preview viewport modes"
-            className="absolute top-3 right-3 z-30 flex items-center rounded-[10px] bg-background p-0.5 select-none"
+            className="absolute top-3 right-3 z-30 flex items-center rounded-xl bg-background p-0.5 select-none"
           >
             {[
               { mode: "desktop" as const, icon: LaptopIcon, label: "Desktop" },
@@ -125,7 +125,7 @@ export function PreviewTheater() {
                         setViewport(item.mode)
                       }}
                       className={cn(
-                        "relative flex size-7 cursor-pointer items-center justify-center rounded-[8px] transition-colors outline-none",
+                        "relative flex size-7 cursor-pointer items-center justify-center rounded-lg transition-colors outline-none",
                         isActive
                           ? "bg-muted font-medium text-foreground"
                           : "text-muted-foreground hover:text-foreground"
@@ -202,7 +202,7 @@ export function PreviewTheater() {
                       : "Reveal Timeline Scrubber"
                   }
                   className={cn(
-                    "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[10px] transition-colors outline-none",
+                    "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-xl transition-colors outline-none",
                     isTimelineOpen
                       ? "bg-foreground text-background"
                       : "bg-background text-muted-foreground hover:bg-muted hover:text-foreground"

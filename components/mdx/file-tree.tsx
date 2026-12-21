@@ -80,7 +80,7 @@ export function FileTree({ files, className }: FileTreeProps) {
   return (
     <div
       className={cn(
-        "my-6 overflow-x-auto rounded-3xl border border-border bg-card p-4 shadow-sm",
+        "my-6 overflow-x-auto rounded-3xl border border-border bg-card p-4",
         className
       )}
     >

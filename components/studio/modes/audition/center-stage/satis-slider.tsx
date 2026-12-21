@@ -53,8 +53,8 @@ export interface NormalizedTick {
 
 const SIZE_CONFIGS = {
   sm: {
-    container: "h-8 rounded-[8px] text-[11px]",
-    fillRadius: "rounded-[8px]",
+    container: "h-8 rounded-lg text-[11px]",
+    fillRadius: "rounded-lg",
     handle: "h-4 w-1 rounded-full",
     handleActive: "h-4.5 w-1.5",
     handleOffset: "right-1.5",
@@ -62,11 +62,11 @@ const SIZE_CONFIGS = {
     naturalLeft: 12,
     naturalRight: 12,
     inputWidth: "w-12 h-5 text-[11px]",
-    chipSize: "h-8 w-14 rounded-[8px] text-[11px]",
+    chipSize: "h-8 w-14 rounded-lg text-[11px]",
   },
   default: {
-    container: "h-11 rounded-[12px] text-xs",
-    fillRadius: "rounded-[12px]",
+    container: "h-11 rounded-xl text-xs",
+    fillRadius: "rounded-xl",
     handle: "h-5 w-1.5 rounded-full",
     handleActive: "h-6 w-2",
     handleOffset: "right-2",
@@ -74,11 +74,11 @@ const SIZE_CONFIGS = {
     naturalLeft: 16,
     naturalRight: 16,
     inputWidth: "w-16 h-6 text-xs",
-    chipSize: "h-11 w-16 rounded-[12px] text-xs",
+    chipSize: "h-11 w-16 rounded-xl text-xs",
   },
   lg: {
-    container: "h-14 rounded-[16px] text-sm",
-    fillRadius: "rounded-[16px]",
+    container: "h-14 rounded-2xl text-sm",
+    fillRadius: "rounded-2xl",
     handle: "h-6.5 w-2 rounded-full",
     handleActive: "h-7.5 w-2.5",
     handleOffset: "right-2.5",
@@ -86,7 +86,7 @@ const SIZE_CONFIGS = {
     naturalLeft: 20,
     naturalRight: 20,
     inputWidth: "w-20 h-7 text-sm",
-    chipSize: "h-14 w-20 rounded-[16px] text-sm",
+    chipSize: "h-14 w-20 rounded-2xl text-sm",
   },
 }
 
@@ -719,7 +719,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
                   "pointer-events-none absolute inset-y-0 left-0 overflow-hidden",
                   fillVariant === "subdued"
                     ? "bg-border"
-                    : "bg-foreground shadow-[4px_0_14px_color-mix(in_oklab,var(--foreground)_18%,transparent)] dark:shadow-[4px_0_18px_color-mix(in_oklab,var(--foreground)_25%,transparent)]",
+                    : "bg-foreground surface-drop-md",
                   sizeConfig.fillRadius
                 )}
                 style={{
@@ -869,7 +869,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
                           e.stopPropagation()
                         }}
                         className={cn(
-                          "rounded-md bg-background px-1.5 text-right font-semibold text-foreground shadow-sm ring-2 ring-ring focus:outline-none",
+                          "rounded-md bg-background px-1.5 text-right font-semibold text-foreground ring-2 ring-ring focus:outline-none",
                           sizeConfig.inputWidth
                         )}
                       />

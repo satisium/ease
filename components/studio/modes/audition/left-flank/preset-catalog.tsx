@@ -41,7 +41,7 @@ export function PresetCatalog() {
   }, [])
 
   return (
-    <div className="relative h-full min-h-0 w-full flex-1 overflow-hidden rounded-[20px] bg-background select-none">
+    <div className="relative h-full min-h-0 w-full flex-1 overflow-hidden rounded-3xl bg-background select-none">
       {/* LEVEL 0: ROOT CATALOG BLOCK */}
       <motion.section
         aria-label="Preset Catalog"
@@ -55,7 +55,7 @@ export function PresetCatalog() {
         onAnimationStart={handleAnimationStart}
         onAnimationComplete={handleAnimationComplete}
         className={cn(
-          "absolute inset-0 flex flex-col rounded-[20px] bg-background p-2.5 will-change-transform select-none",
+          "absolute inset-0 flex flex-col rounded-3xl bg-background p-2.5 will-change-transform select-none",
           navStack.level === 0 ? "pointer-events-auto" : "pointer-events-none"
         )}
       >
@@ -73,7 +73,7 @@ export function PresetCatalog() {
         }}
         transition={SATISIUM_FLANK_SLIDE_TRANSITION}
         className={cn(
-          "absolute inset-0 flex flex-col rounded-[20px] bg-background p-2.5 will-change-transform select-none",
+          "absolute inset-0 flex flex-col rounded-3xl bg-background p-2.5 will-change-transform select-none",
           navStack.level === 1 ? "pointer-events-auto" : "pointer-events-none"
         )}
       >

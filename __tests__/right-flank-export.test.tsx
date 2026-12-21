@@ -285,7 +285,7 @@ describe("Right Flank & Export Dialog (Step B-4A)", () => {
         name: /Export kinetic curve code/i,
       })
       expect(exportBtn.className).toContain("justify-between")
-      expect(exportBtn.className).toContain("rounded-[16px]")
+      expect(exportBtn.className).toContain("rounded-2xl")
       fireEvent.click(exportBtn)
 
       expect(screen.getByTestId("probe-export-open").textContent).toBe("true")
@@ -294,7 +294,7 @@ describe("Right Flank & Export Dialog (Step B-4A)", () => {
       // Dialog container has sm:max-w-[640px] and rounded-[20px]
       const dialogContent = screen.getByRole("dialog")
       expect(dialogContent.className).toContain("sm:max-w-[640px]")
-      expect(dialogContent.className).toContain("rounded-[20px]")
+      expect(dialogContent.className).toContain("rounded-3xl")
 
       // Subtitle contains engine label
       expect(dialogContent.textContent).toMatch(/Cubic Bézier|Spring Physics/)

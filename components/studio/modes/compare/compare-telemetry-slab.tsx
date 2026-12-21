@@ -65,7 +65,7 @@ export function CompareTelemetrySlab({ className }: CompareTelemetrySlabProps) {
     <section
       aria-label="Duel Telemetry"
       className={cn(
-        "no-scrollbar flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto rounded-[20px] bg-background p-4 select-none",
+        "no-scrollbar flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto rounded-3xl bg-background p-4 select-none",
         className
       )}
     >
@@ -75,7 +75,7 @@ export function CompareTelemetrySlab({ className }: CompareTelemetrySlabProps) {
           Duel Telemetry
         </span>
         {evaluation && (
-          <span className="rounded-[6px] bg-secondary px-2 py-0.5 font-sans text-[10px] font-medium text-muted-foreground tabular-nums">
+          <span className="rounded-md bg-secondary px-2 py-0.5 font-sans text-[10px] font-medium text-muted-foreground tabular-nums">
             <AnimatedNumber
               value={evaluation.settleDeltaMs}
               prefix="Δ "
@@ -101,7 +101,7 @@ export function CompareTelemetrySlab({ className }: CompareTelemetrySlabProps) {
               <div
                 key={tile.tileId}
                 className={cn(
-                  "flex flex-col gap-2 rounded-[12px] p-3 transition-colors",
+                  "flex flex-col gap-2 rounded-xl p-3 transition-colors",
                   isWinner ? "bg-secondary" : "bg-muted"
                 )}
               >
@@ -117,7 +117,7 @@ export function CompareTelemetrySlab({ className }: CompareTelemetrySlabProps) {
                   </div>
 
                   {isWinner ? (
-                    <span className="rounded-[6px] bg-foreground px-1.5 py-0.5 font-sans text-[10px] font-medium text-background">
+                    <span className="rounded-md bg-foreground px-1.5 py-0.5 font-sans text-[10px] font-medium text-background">
                       Fastest
                     </span>
                   ) : (
@@ -125,7 +125,7 @@ export function CompareTelemetrySlab({ className }: CompareTelemetrySlabProps) {
                       type="button"
                       onClick={() => applyCompareWinner(tile.tileId)}
                       aria-label={`Use ${tile.curve.name} as active winner`}
-                      className="cursor-pointer rounded-[6px] bg-background px-2 py-0.5 font-sans text-[10px] font-medium text-foreground transition-colors hover:bg-foreground hover:text-background active:scale-95"
+                      className="cursor-pointer rounded-md bg-background px-2 py-0.5 font-sans text-[10px] font-medium text-foreground transition-colors hover:bg-foreground hover:text-background active:scale-95"
                     >
                       Use
                     </button>

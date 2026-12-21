@@ -11,10 +11,10 @@ export function Toaster() {
       toastOptions={{
         classNames: {
           toast:
-            "rounded-2xl border border-border bg-card text-foreground shadow-lg",
+            "rounded-2xl border border-border bg-card text-foreground surface-drop-lg",
           description: "text-muted-foreground",
-          actionButton: "rounded-[10px] bg-primary text-primary-foreground",
-          cancelButton: "rounded-[10px] bg-muted text-muted-foreground",
+          actionButton: "rounded-xl bg-primary text-primary-foreground",
+          cancelButton: "rounded-xl bg-muted text-muted-foreground",
         },
       }}
     />

@@ -200,7 +200,7 @@ export function AuditionToolbar() {
   const isEntranceActive = focusedTrackId === enterTrackId
 
   return (
-    <div className="flex items-center gap-1 rounded-[14px] bg-background p-1 select-none">
+    <div className="flex items-center gap-1 rounded-2xl bg-background p-1 select-none">
       {/* 1. Component Picker Popover Trigger */}
       <div className="relative" ref={menuRef}>
         <button
@@ -212,7 +212,7 @@ export function AuditionToolbar() {
           aria-label="Select interactive component"
           aria-expanded={isComponentMenuOpen}
           className={cn(
-            "flex h-8 cursor-pointer items-center gap-1.5 rounded-[10px] bg-muted px-2.5 font-heading text-xs font-medium text-foreground transition-colors hover:bg-secondary",
+            "flex h-8 cursor-pointer items-center gap-1.5 rounded-xl bg-muted px-2.5 font-heading text-xs font-medium text-foreground transition-colors hover:bg-secondary",
             SATISIUM_PRESS_CLASS
           )}
         >
@@ -232,7 +232,7 @@ export function AuditionToolbar() {
               initial="initial"
               animate="animate"
               exit={env.NODE_ENV === "test" ? undefined : "exit"}
-              className="absolute bottom-full left-0 z-50 mb-2 no-scrollbar flex max-h-[300px] w-48 origin-bottom-left flex-col gap-0.5 overflow-y-auto rounded-[12px] bg-card p-1 select-none"
+              className="no-scrollbar absolute bottom-full left-0 z-50 mb-2 flex max-h-[300px] w-48 origin-bottom-left flex-col gap-0.5 overflow-y-auto rounded-xl bg-card p-1 select-none"
             >
               <span className="sr-only">Components</span>
               {/* Featured Lab / Primitives block */}
@@ -244,12 +244,12 @@ export function AuditionToolbar() {
                 const isSelected = currentPlugin?.componentId === "primitives"
                 const firstTrack = primComp.tracks[0]
                 return (
-                  <div className="mb-1.5 rounded-[10px] bg-muted p-1">
+                  <div className="mb-1.5 rounded-xl bg-muted p-1">
                     <div className="flex items-center justify-between px-2 pt-0.5 pb-1">
                       <span className="font-sans text-[10px] font-medium text-muted-foreground">
                         Lab
                       </span>
-                      <span className="rounded-[4px] bg-background px-1.5 py-0.5 font-sans text-[9px] font-medium text-muted-foreground">
+                      <span className="rounded-sm bg-background px-1.5 py-0.5 font-sans text-[9px] font-medium text-muted-foreground">
                         Default
                       </span>
                     </div>
@@ -263,7 +263,7 @@ export function AuditionToolbar() {
                         setIsComponentMenuOpen(false)
                       }}
                       className={cn(
-                        "flex w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 py-1.5 text-left transition-colors",
+                        "flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-left transition-colors",
                         isSelected
                           ? "bg-background text-foreground"
                           : "text-foreground hover:bg-background"
@@ -279,7 +279,7 @@ export function AuditionToolbar() {
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className="rounded-[4px] bg-background px-1.5 py-0.5 font-sans text-[9px] font-medium text-muted-foreground">
+                        <span className="rounded-sm bg-background px-1.5 py-0.5 font-sans text-[9px] font-medium text-muted-foreground">
                           4-in-1
                         </span>
                         {isSelected && (
@@ -314,7 +314,7 @@ export function AuditionToolbar() {
                           setIsComponentMenuOpen(false)
                         }}
                         className={cn(
-                          "flex w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 py-1.5 text-left font-sans text-xs transition-colors",
+                          "flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-left font-sans text-xs transition-colors",
                           isSelected
                             ? "bg-secondary font-medium text-foreground"
                             : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -343,7 +343,7 @@ export function AuditionToolbar() {
         <div
           role="tablist"
           aria-label="Kinetic phase selection"
-          className="flex items-center rounded-[10px] bg-muted p-0.5"
+          className="flex items-center rounded-xl bg-muted p-0.5"
         >
           <button
             type="button"
@@ -352,7 +352,7 @@ export function AuditionToolbar() {
             aria-label="Entrance phase"
             onClick={() => focusTrack(enterTrackId)}
             className={cn(
-              "flex h-7 cursor-pointer items-center rounded-[8px] px-2 font-sans text-[11px] transition-colors",
+              "flex h-7 cursor-pointer items-center rounded-lg px-2 font-sans text-[11px] transition-colors",
               SATISIUM_PRESS_CLASS,
               isEntranceActive
                 ? "bg-background font-medium text-foreground"
@@ -368,7 +368,7 @@ export function AuditionToolbar() {
             aria-label="Exit phase"
             onClick={() => focusTrack(exitTrackId)}
             className={cn(
-              "flex h-7 cursor-pointer items-center rounded-[8px] px-2 font-sans text-[11px] transition-colors",
+              "flex h-7 cursor-pointer items-center rounded-lg px-2 font-sans text-[11px] transition-colors",
               SATISIUM_PRESS_CLASS,
               !isEntranceActive
                 ? "bg-background font-medium text-foreground"
@@ -391,7 +391,7 @@ export function AuditionToolbar() {
           aria-label="Select kinetic channel"
           aria-expanded={isChannelMenuOpen}
           className={cn(
-            "flex h-8 cursor-pointer items-center gap-1.5 rounded-[10px] bg-muted px-2.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-secondary",
+            "flex h-8 cursor-pointer items-center gap-1.5 rounded-xl bg-muted px-2.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-secondary",
             SATISIUM_PRESS_CLASS
           )}
         >
@@ -412,7 +412,7 @@ export function AuditionToolbar() {
               initial="initial"
               animate="animate"
               exit={env.NODE_ENV === "test" ? undefined : "exit"}
-              className="absolute bottom-full left-0 z-50 mb-2 flex w-56 origin-bottom-left flex-col gap-0.5 rounded-[14px] bg-card p-1.5 select-none"
+              className="absolute bottom-full left-0 z-50 mb-2 flex w-56 origin-bottom-left flex-col gap-0.5 rounded-2xl bg-card p-1.5 select-none"
             >
               <span className="px-2 py-1 font-sans text-[10px] font-semibold text-muted-foreground uppercase">
                 Channels
@@ -433,7 +433,7 @@ export function AuditionToolbar() {
                       setIsChannelMenuOpen(false)
                     }}
                     className={cn(
-                      "flex w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 py-1.5 text-left font-sans text-xs transition-colors",
+                      "flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-left font-sans text-xs transition-colors",
                       isSelected
                         ? "bg-secondary font-medium text-foreground"
                         : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -460,7 +460,7 @@ export function AuditionToolbar() {
             disabled={!isTrackModified}
             aria-label="Reset component to default curves"
             className={cn(
-              "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-muted text-muted-foreground transition-colors outline-none hover:bg-secondary hover:text-foreground",
+              "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-muted text-muted-foreground transition-colors outline-none hover:bg-secondary hover:text-foreground",
               SATISIUM_PRESS_CLASS,
               !isTrackModified &&
                 "cursor-not-allowed opacity-40 hover:bg-muted hover:text-muted-foreground"
@@ -486,7 +486,7 @@ export function AuditionToolbar() {
             onClick={enterCustomize}
             aria-label="Customize curve"
             className={cn(
-              "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-secondary text-foreground transition-colors hover:bg-muted",
+              "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-secondary text-foreground transition-colors hover:bg-muted",
               SATISIUM_PRESS_CLASS
             )}
           >

@@ -222,7 +222,7 @@ export default async function LegalPage(props: PageProps) {
 
   return (
     <div className="container mx-auto max-w-4xl px-6 py-16 sm:px-8 lg:py-24">
-      <article className="prose max-w-none prose-neutral dark:prose-invert">
+      <article className="typeset max-w-none">
         {renderMarkdownBlocks(doc.content)}
       </article>
       <LegalFooter />

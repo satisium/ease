@@ -55,8 +55,8 @@ export function HoverCardHabitat({
   }, [isOpen, close])
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[11px] bg-background p-4">
+    <div className="relative flex h-full min-h-full w-full flex-1 overflow-hidden rounded-2xl bg-secondary p-1.5 select-none">
+      <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl bg-background p-4">
         {/* Anchored hover + click bridge container */}
         <div
           className="relative inline-flex flex-col items-center"
@@ -72,7 +72,7 @@ export function HoverCardHabitat({
             type="button"
             onClick={() => (isOpen ? close() : open())}
             aria-label="Preview profile card"
-            className="inline-flex h-8.5 cursor-pointer items-center rounded-[9px] bg-secondary px-3.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
+            className="inline-flex h-8.5 cursor-pointer items-center rounded-lg bg-secondary px-3.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
           >
             <span>@satisium</span>
           </button>
@@ -84,12 +84,12 @@ export function HoverCardHabitat({
                 ref={setCardRef}
                 role="dialog"
                 aria-label="Satisium profile preview"
-                className="w-[268px] origin-bottom rounded-[14px] bg-secondary p-3.5 will-change-transform"
+                className="w-[268px] origin-bottom rounded-2xl bg-secondary p-3.5 will-change-transform"
               >
                 {/* Top Row: Identity Monogram & Follow Toggle */}
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <div className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-background font-heading text-sm font-semibold text-foreground">
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-background font-heading text-sm font-semibold text-foreground">
                       S
                     </div>
                     <div className="flex min-w-0 flex-col">
@@ -111,7 +111,7 @@ export function HoverCardHabitat({
                     aria-label={
                       isFollowing ? "Unfollow Satisium" : "Follow Satisium"
                     }
-                    className={`h-7 shrink-0 cursor-pointer rounded-[7px] px-2.5 font-sans text-xs font-medium transition-colors ${
+                    className={`h-7 shrink-0 cursor-pointer rounded-md px-2.5 font-sans text-xs font-medium transition-colors ${
                       isFollowing
                         ? "bg-background text-foreground hover:bg-muted"
                         : "bg-foreground text-background"

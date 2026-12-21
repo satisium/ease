@@ -187,8 +187,8 @@ export function TactileTogglesHabitat({
   }, [liked, compareItemId, store, triggerLive])
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      <div className="relative flex h-full w-full items-center justify-center rounded-[11px] bg-background p-4">
+    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-secondary p-1.5 select-none">
+      <div className="relative flex h-full w-full items-center justify-center rounded-xl bg-background p-4">
         {/* Breathing 3-column control group with zero outer wrapper box */}
         <div className="flex items-center justify-center gap-8">
           {/* 1. Auto-save Switch */}
@@ -202,11 +202,11 @@ export function TactileTogglesHabitat({
                 switchOn ? "Disable auto-save switch" : "Enable feature switch"
               }
               onClick={toggleSwitch}
-              className="relative h-6 w-10 cursor-pointer rounded-[8px] bg-secondary p-0.5 will-change-transform"
+              className="relative h-6 w-10 cursor-pointer rounded-lg bg-secondary p-0.5 will-change-transform"
             >
               <span
                 ref={thumbRef}
-                className="block size-5 rounded-[6px] bg-foreground will-change-transform"
+                className="block size-5 rounded-md bg-foreground will-change-transform"
                 style={{
                   transform: "translate3d(0.00px, 0px, 0px)",
                 }}
@@ -226,7 +226,7 @@ export function TactileTogglesHabitat({
               aria-checked={checkOn}
               aria-label={checkOn ? "Uncheck task option" : "Check task option"}
               onClick={toggleCheck}
-              className="flex size-7 cursor-pointer items-center justify-center rounded-[8px] bg-secondary text-foreground will-change-transform"
+              className="flex size-7 cursor-pointer items-center justify-center rounded-lg bg-secondary text-foreground will-change-transform"
               style={{
                 transform: "scale(1.0000)",
               }}
@@ -261,7 +261,7 @@ export function TactileTogglesHabitat({
               aria-pressed={liked}
               aria-label={liked ? "Unlike component" : "Like component"}
               onClick={toggleLike}
-              className="relative flex size-7 cursor-pointer items-center justify-center rounded-[8px] bg-secondary text-foreground"
+              className="relative flex size-7 cursor-pointer items-center justify-center rounded-lg bg-secondary text-foreground"
             >
               <div
                 ref={ringRef}

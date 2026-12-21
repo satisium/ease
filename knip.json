@@ -29,13 +29,13 @@
     "lib/nav.ts",
     "lib/pricing.ts",
     "postcss.config.mjs",
-    "store/index.ts"
+    "store/index.ts",
+    "styles/**"
   ],
   "ignoreDependencies": [
     "@gsap/react",
     "@lhci/cli",
     "@next/third-parties",
-    "@tailwindcss/typography",
     "@testing-library/user-event",
     "fumadocs-core",
     "fumadocs-mdx",

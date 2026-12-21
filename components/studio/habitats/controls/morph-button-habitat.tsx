@@ -194,14 +194,14 @@ export function MorphButtonHabitat({
   }, [playbackState, compareItemId, cancelAutoSettle, applyMorphVisuals, store])
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[11px] bg-background p-4">
+    <div className="relative flex h-full min-h-full w-full flex-1 overflow-hidden rounded-2xl bg-secondary p-1.5 select-none">
+      <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl bg-background p-4">
         <button
           ref={btnRef}
           type="button"
           onClick={handleClick}
           aria-label="Deploy changes status button"
-          className="relative inline-flex h-10 cursor-pointer items-center justify-center overflow-hidden rounded-[12px] bg-foreground font-heading text-xs font-medium text-background will-change-transform select-none active:scale-98"
+          className="relative inline-flex h-10 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-foreground font-heading text-xs font-medium text-background will-change-transform select-none active:scale-98"
           style={{ width: "138px" }}
         >
           {/* Stage 1: Deploy Changes */}

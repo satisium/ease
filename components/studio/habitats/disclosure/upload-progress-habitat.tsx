@@ -52,15 +52,15 @@ export function UploadProgressHabitat({
   }, [compareItemId, store, triggerLive])
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      <div className="relative flex h-full w-full items-center justify-center rounded-[11px] bg-background p-6">
+    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-secondary p-1.5 select-none">
+      <div className="relative flex h-full w-full items-center justify-center rounded-xl bg-background p-6">
         <div className="flex w-full max-w-[296px] flex-col items-center gap-3.5">
           {/* File Card */}
-          <div className="w-full rounded-[12px] bg-secondary p-3.5">
+          <div className="w-full rounded-xl bg-secondary p-3.5">
             {/* Top row */}
             <div className="flex items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-2.5">
-                <div className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-background text-foreground">
+                <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-background text-foreground">
                   <HugeiconsIcon
                     icon={Upload01Icon}
                     className="size-4 shrink-0"
@@ -102,7 +102,7 @@ export function UploadProgressHabitat({
             type="button"
             onClick={handleTrigger}
             aria-label="Start upload progress"
-            className="inline-flex h-8.5 cursor-pointer items-center justify-center rounded-[9px] bg-foreground px-3.5 font-heading text-xs font-medium text-background transition-opacity hover:opacity-90 active:scale-95"
+            className="inline-flex h-8.5 cursor-pointer items-center justify-center rounded-lg bg-foreground px-3.5 font-heading text-xs font-medium text-background transition-opacity hover:opacity-90 active:scale-95"
           >
             Start Upload
           </button>

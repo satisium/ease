@@ -471,7 +471,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
     <div
       aria-label="Curve Editor Canvas"
       className={cn(
-        "relative flex min-h-0 flex-1 flex-col gap-2.5 overflow-hidden rounded-[16px] bg-muted p-3 select-none",
+        "relative flex min-h-0 flex-1 flex-col gap-2.5 overflow-hidden rounded-2xl bg-muted p-3 select-none",
         className
       )}
     >
@@ -487,7 +487,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                   animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
                   exit={{ opacity: 0, scale: 0.88, filter: "blur(3px)" }}
                   transition={{ duration: 0.16, ease: SATISIUM_EASE_DECEL }}
-                  className="rounded-[6px] bg-background px-2 py-0.5 font-sans text-[10px] font-medium text-foreground tabular-nums"
+                  className="rounded-md bg-background px-2 py-0.5 font-sans text-[10px] font-medium text-foreground tabular-nums"
                 >
                   Draft *
                 </motion.span>
@@ -502,7 +502,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
               aria-label="Toggle auto-replay on release"
               onClick={() => setAutoReplay((prev) => !prev)}
               className={cn(
-                "h-7 cursor-pointer rounded-[8px] px-2.5 font-sans text-[11px] font-medium transition-colors",
+                "h-7 cursor-pointer rounded-lg px-2.5 font-sans text-[11px] font-medium transition-colors",
                 autoReplay
                   ? "bg-foreground text-background"
                   : "bg-background text-muted-foreground hover:text-foreground"
@@ -516,7 +516,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
               aria-label="Toggle velocity slope curve"
               onClick={() => setShowVelocity((prev) => !prev)}
               className={cn(
-                "h-7 cursor-pointer rounded-[8px] px-2.5 font-sans text-[11px] font-medium transition-colors",
+                "h-7 cursor-pointer rounded-lg px-2.5 font-sans text-[11px] font-medium transition-colors",
                 showVelocity
                   ? "bg-foreground text-background"
                   : "bg-background text-muted-foreground hover:text-foreground"
@@ -529,11 +529,11 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
 
         {/* Centered 1:1 SVG Coordinate Box */}
         <div className="relative z-10 my-auto flex min-h-0 flex-1 items-center justify-center p-1">
-          <div className="relative mx-auto flex aspect-square max-h-full w-full max-w-[380px] items-center justify-center rounded-[12px] bg-background p-4">
+          <div className="relative mx-auto flex aspect-square max-h-full w-full max-w-[380px] items-center justify-center rounded-xl bg-background p-4">
             {/* Velocity & Progress Legend */}
             {isTest ? (
               showVelocity && (
-                <div className="pointer-events-none absolute top-2 right-2 flex items-center gap-2 rounded-[6px] bg-secondary px-2 py-1 font-sans text-[9px] text-muted-foreground tabular-nums">
+                <div className="pointer-events-none absolute top-2 right-2 flex items-center gap-2 rounded-md bg-secondary px-2 py-1 font-sans text-[9px] text-muted-foreground tabular-nums">
                   <div className="flex items-center gap-1">
                     <span className="inline-block h-0.5 w-2.5 bg-foreground" />
                     <span className="text-foreground">Progress</span>
@@ -552,7 +552,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                     animate={{ opacity: 1, filter: "blur(0px)" }}
                     exit={{ opacity: 0, filter: "blur(2px)" }}
                     transition={{ duration: 0.18, ease: SATISIUM_EASE_DECEL }}
-                    className="pointer-events-none absolute top-2 right-2 flex items-center gap-2 rounded-[6px] bg-secondary px-2 py-1 font-sans text-[9px] text-muted-foreground tabular-nums"
+                    className="pointer-events-none absolute top-2 right-2 flex items-center gap-2 rounded-md bg-secondary px-2 py-1 font-sans text-[9px] text-muted-foreground tabular-nums"
                   >
                     <div className="flex items-center gap-1">
                       <span className="inline-block h-0.5 w-2.5 bg-foreground" />
@@ -888,11 +888,11 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
       </div>
 
       {/* BOTTOM ~1/3: Controls & Working Tree Dock */}
-      <div className="flex shrink-0 flex-col gap-2 rounded-[12px] bg-background p-2.5">
+      <div className="flex shrink-0 flex-col gap-2 rounded-xl bg-background p-2.5">
         {/* Row 1: Engine Switcher + Mirror/Critical + Import toggle */}
         <div className="flex items-center justify-between gap-1.5">
           <LayoutGroup id="customize-engine-group">
-            <div className="flex items-center rounded-[8px] bg-muted p-0.5">
+            <div className="flex items-center rounded-lg bg-muted p-0.5">
               <button
                 type="button"
                 aria-label="Switch to Bezier engine"
@@ -900,7 +900,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                   handleUpdate({ engine: "bezier" as MotionEngine })
                 }
                 className={cn(
-                  "relative z-10 h-6 cursor-pointer rounded-[6px] px-2.5 font-heading text-xs font-medium transition-colors outline-none",
+                  "relative z-10 h-6 cursor-pointer rounded-md px-2.5 font-heading text-xs font-medium transition-colors outline-none",
                   SATISIUM_PRESS_CLASS,
                   curve.engine === "bezier"
                     ? "font-semibold text-foreground"
@@ -911,7 +911,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                   <motion.div
                     layoutId="customize-engine-pill"
                     transition={SATISIUM_SPRING_PILL}
-                    className="absolute inset-0 rounded-[6px] bg-background"
+                    className="absolute inset-0 rounded-md bg-background"
                   />
                 )}
                 <span className="relative z-20">Bezier</span>
@@ -923,7 +923,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                   handleUpdate({ engine: "spring" as MotionEngine })
                 }
                 className={cn(
-                  "relative z-10 h-6 cursor-pointer rounded-[6px] px-2.5 font-heading text-xs font-medium transition-colors outline-none",
+                  "relative z-10 h-6 cursor-pointer rounded-md px-2.5 font-heading text-xs font-medium transition-colors outline-none",
                   SATISIUM_PRESS_CLASS,
                   curve.engine === "spring"
                     ? "font-semibold text-foreground"
@@ -934,7 +934,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                   <motion.div
                     layoutId="customize-engine-pill"
                     transition={SATISIUM_SPRING_PILL}
-                    className="absolute inset-0 rounded-[6px] bg-background"
+                    className="absolute inset-0 rounded-md bg-background"
                   />
                 )}
                 <span className="relative z-20">Spring</span>
@@ -948,7 +948,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                 type="button"
                 aria-label="Mirror curve to exit"
                 onClick={handleMirrorToExit}
-                className="h-7 cursor-pointer rounded-[8px] bg-secondary px-2.5 font-sans text-[11px] font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
+                className="h-7 cursor-pointer rounded-lg bg-secondary px-2.5 font-sans text-[11px] font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
               >
                 Mirror to Exit
               </button>
@@ -957,7 +957,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                 type="button"
                 aria-label="Snap to critical damping"
                 onClick={handleSnapCritical}
-                className="h-7 cursor-pointer rounded-[8px] bg-secondary px-2.5 font-sans text-[11px] font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
+                className="h-7 cursor-pointer rounded-lg bg-secondary px-2.5 font-sans text-[11px] font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
               >
                 Critical (ζ = 1)
               </button>
@@ -968,7 +968,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
               aria-label="Toggle curve import"
               onClick={() => setShowImport((prev) => !prev)}
               className={cn(
-                "h-7 cursor-pointer rounded-[8px] px-2.5 font-sans text-[11px] font-medium transition-colors active:scale-95",
+                "h-7 cursor-pointer rounded-lg px-2.5 font-sans text-[11px] font-medium transition-colors active:scale-95",
                 showImport
                   ? "bg-foreground text-background"
                   : "bg-secondary text-foreground hover:bg-muted"
@@ -982,7 +982,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
         {/* Collapsible Import Row */}
         {isTest ? (
           showImport && (
-            <div className="flex items-center gap-1.5 rounded-[8px] bg-muted p-1">
+            <div className="flex items-center gap-1.5 rounded-lg bg-muted p-1">
               <input
                 type="text"
                 aria-label="Curve import definition"
@@ -990,13 +990,13 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                 value={importRaw}
                 onChange={(e) => setImportRaw(e.target.value)}
                 onKeyDown={handleImportKeyDown}
-                className="h-6 min-w-0 flex-1 rounded-[6px] bg-background px-2 font-sans text-xs text-foreground outline-none focus:bg-secondary"
+                className="h-6 min-w-0 flex-1 rounded-md bg-background px-2 font-sans text-xs text-foreground outline-none focus:bg-secondary"
               />
               <button
                 type="button"
                 aria-label="Apply imported curve"
                 onClick={handleApplyImport}
-                className="h-6 shrink-0 cursor-pointer rounded-[6px] bg-foreground px-2 font-sans text-xs font-medium text-background transition-colors active:scale-95"
+                className="h-6 shrink-0 cursor-pointer rounded-md bg-foreground px-2 font-sans text-xs font-medium text-background transition-colors active:scale-95"
               >
                 Apply
               </button>
@@ -1012,7 +1012,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                 transition={{ duration: 0.18, ease: SATISIUM_EASE_DECEL }}
                 className="overflow-hidden"
               >
-                <div className="flex items-center gap-1.5 rounded-[8px] bg-muted p-1">
+                <div className="flex items-center gap-1.5 rounded-lg bg-muted p-1">
                   <input
                     type="text"
                     aria-label="Curve import definition"
@@ -1020,13 +1020,13 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                     value={importRaw}
                     onChange={(e) => setImportRaw(e.target.value)}
                     onKeyDown={handleImportKeyDown}
-                    className="h-6 min-w-0 flex-1 rounded-[6px] bg-background px-2 font-sans text-xs text-foreground outline-none focus:bg-secondary"
+                    className="h-6 min-w-0 flex-1 rounded-md bg-background px-2 font-sans text-xs text-foreground outline-none focus:bg-secondary"
                   />
                   <button
                     type="button"
                     aria-label="Apply imported curve"
                     onClick={handleApplyImport}
-                    className="h-6 shrink-0 cursor-pointer rounded-[6px] bg-foreground px-2 font-sans text-xs font-medium text-background transition-colors active:scale-95"
+                    className="h-6 shrink-0 cursor-pointer rounded-md bg-foreground px-2 font-sans text-xs font-medium text-background transition-colors active:scale-95"
                   >
                     Apply
                   </button>
@@ -1039,7 +1039,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
         {/* Row 2: Parameters */}
         {curve.engine === "bezier" ? (
           <div className="grid grid-cols-2 gap-2">
-            <div className="flex items-center justify-between gap-1.5 rounded-[8px] bg-muted px-2.5 py-1.5">
+            <div className="flex items-center justify-between gap-1.5 rounded-lg bg-muted px-2.5 py-1.5">
               <span className="font-heading text-[11px] font-semibold text-foreground">
                 P1
               </span>
@@ -1068,7 +1068,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                       })
                     }
                   }}
-                  className="h-6 w-12 rounded-[6px] bg-secondary text-center font-sans text-xs text-foreground tabular-nums outline-none focus:bg-background"
+                  className="h-6 w-12 rounded-md bg-secondary text-center font-sans text-xs text-foreground tabular-nums outline-none focus:bg-background"
                 />
               </div>
               <div className="flex items-center gap-1">
@@ -1091,12 +1091,12 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                       })
                     }
                   }}
-                  className="h-6 w-12 rounded-[6px] bg-secondary text-center font-sans text-xs text-foreground tabular-nums outline-none focus:bg-background"
+                  className="h-6 w-12 rounded-md bg-secondary text-center font-sans text-xs text-foreground tabular-nums outline-none focus:bg-background"
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-1.5 rounded-[8px] bg-muted px-2.5 py-1.5">
+            <div className="flex items-center justify-between gap-1.5 rounded-lg bg-muted px-2.5 py-1.5">
               <span className="font-heading text-[11px] font-semibold text-foreground">
                 P2
               </span>
@@ -1125,7 +1125,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                       })
                     }
                   }}
-                  className="h-6 w-12 rounded-[6px] bg-secondary text-center font-sans text-xs text-foreground tabular-nums outline-none focus:bg-background"
+                  className="h-6 w-12 rounded-md bg-secondary text-center font-sans text-xs text-foreground tabular-nums outline-none focus:bg-background"
                 />
               </div>
               <div className="flex items-center gap-1">
@@ -1148,21 +1148,21 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                       })
                     }
                   }}
-                  className="h-6 w-12 rounded-[6px] bg-secondary text-center font-sans text-xs text-foreground tabular-nums outline-none focus:bg-background"
+                  className="h-6 w-12 rounded-md bg-secondary text-center font-sans text-xs text-foreground tabular-nums outline-none focus:bg-background"
                 />
               </div>
             </div>
           </div>
         ) : (
-          <div className="flex items-center justify-between gap-1.5 rounded-[8px] bg-muted px-2 py-1.5">
+          <div className="flex items-center justify-between gap-1.5 rounded-lg bg-muted px-2 py-1.5">
             <LayoutGroup id="customize-spring-mode-group">
-              <div className="flex items-center rounded-[6px] bg-background p-0.5">
+              <div className="flex items-center rounded-md bg-background p-0.5">
                 <button
                   type="button"
                   aria-label="Switch to Simple spring mode"
                   onClick={() => setSpringInputMode("simple")}
                   className={cn(
-                    "relative z-10 h-5 cursor-pointer rounded-[5px] px-2 font-sans text-[10px] font-medium transition-colors outline-none",
+                    "relative z-10 h-5 cursor-pointer rounded-sm px-2 font-sans text-[10px] font-medium transition-colors outline-none",
                     SATISIUM_PRESS_CLASS,
                     springInputMode === "simple"
                       ? "font-semibold text-foreground"
@@ -1173,7 +1173,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                     <motion.div
                       layoutId="customize-spring-mode-pill"
                       transition={SATISIUM_SPRING_PILL}
-                      className="absolute inset-0 rounded-[5px] bg-secondary"
+                      className="absolute inset-0 rounded-sm bg-secondary"
                     />
                   )}
                   <span className="relative z-20">Simple</span>
@@ -1183,7 +1183,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                   aria-label="Switch to Physics spring mode"
                   onClick={() => setSpringInputMode("physics")}
                   className={cn(
-                    "relative z-10 h-5 cursor-pointer rounded-[5px] px-2 font-sans text-[10px] font-medium transition-colors outline-none",
+                    "relative z-10 h-5 cursor-pointer rounded-sm px-2 font-sans text-[10px] font-medium transition-colors outline-none",
                     SATISIUM_PRESS_CLASS,
                     springInputMode === "physics"
                       ? "font-semibold text-foreground"
@@ -1194,7 +1194,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                     <motion.div
                       layoutId="customize-spring-mode-pill"
                       transition={SATISIUM_SPRING_PILL}
-                      className="absolute inset-0 rounded-[5px] bg-secondary"
+                      className="absolute inset-0 rounded-sm bg-secondary"
                     />
                   )}
                   <span className="relative z-20">Physics</span>
@@ -1233,7 +1233,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                         handleUpdate({ spring: nextSpring })
                       }
                     }}
-                    className="h-6 w-14 rounded-[6px] bg-secondary text-center font-sans text-xs text-foreground tabular-nums outline-none focus:bg-background"
+                    className="h-6 w-14 rounded-md bg-secondary text-center font-sans text-xs text-foreground tabular-nums outline-none focus:bg-background"
                   />
                   <span className="font-sans text-[9px] text-muted-foreground tabular-nums">
                     ms
@@ -1264,7 +1264,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                         handleUpdate({ spring: nextSpring })
                       }
                     }}
-                    className="h-6 w-14 rounded-[6px] bg-secondary text-center font-sans text-xs text-foreground tabular-nums outline-none focus:bg-background"
+                    className="h-6 w-14 rounded-md bg-secondary text-center font-sans text-xs text-foreground tabular-nums outline-none focus:bg-background"
                   />
                 </div>
               </div>
@@ -1292,7 +1292,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                         })
                       }
                     }}
-                    className="h-6 w-11 rounded-[6px] bg-secondary text-center font-sans text-xs text-foreground tabular-nums outline-none focus:bg-background"
+                    className="h-6 w-11 rounded-md bg-secondary text-center font-sans text-xs text-foreground tabular-nums outline-none focus:bg-background"
                   />
                 </div>
 
@@ -1318,7 +1318,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                         })
                       }
                     }}
-                    className="h-6 w-12 rounded-[6px] bg-secondary text-center font-sans text-xs text-foreground tabular-nums outline-none focus:bg-background"
+                    className="h-6 w-12 rounded-md bg-secondary text-center font-sans text-xs text-foreground tabular-nums outline-none focus:bg-background"
                   />
                 </div>
 
@@ -1344,7 +1344,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                         })
                       }
                     }}
-                    className="h-6 w-12 rounded-[6px] bg-secondary text-center font-sans text-xs text-foreground tabular-nums outline-none focus:bg-background"
+                    className="h-6 w-12 rounded-md bg-secondary text-center font-sans text-xs text-foreground tabular-nums outline-none focus:bg-background"
                   />
                 </div>
               </div>
@@ -1361,7 +1361,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                   type="button"
                   aria-label="Revert uncommitted draft"
                   onClick={revertActiveDraft}
-                  className="h-7 cursor-pointer rounded-[8px] bg-muted px-2.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-secondary active:scale-95"
+                  className="h-7 cursor-pointer rounded-lg bg-muted px-2.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-secondary active:scale-95"
                 >
                   Revert
                 </button>
@@ -1370,7 +1370,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                     type="button"
                     aria-label="Commit draft changes to curve"
                     onClick={commitActiveDraft}
-                    className="h-7 cursor-pointer rounded-[8px] bg-secondary px-2.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
+                    className="h-7 cursor-pointer rounded-lg bg-secondary px-2.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
                   >
                     Commit
                   </button>
@@ -1385,7 +1385,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                 type="button"
                 aria-label="Save draft as new custom curve"
                 onClick={() => forkActiveDraftToRoot()}
-                className="h-7 cursor-pointer rounded-[8px] bg-foreground px-2.5 font-heading text-xs font-medium text-background transition-colors active:scale-95"
+                className="h-7 cursor-pointer rounded-lg bg-foreground px-2.5 font-heading text-xs font-medium text-background transition-colors active:scale-95"
               >
                 Save Custom
               </button>
@@ -1394,7 +1394,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
                 type="button"
                 aria-label="Fork draft as variant branch"
                 onClick={handleForkVariant}
-                className="h-7 cursor-pointer rounded-[8px] bg-secondary px-2.5 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
+                className="h-7 cursor-pointer rounded-lg bg-secondary px-2.5 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
               >
                 + Fork Variant
               </button>
@@ -1404,7 +1404,7 @@ export function CurveEditorCanvas({ className }: CurveEditorCanvasProps) {
               type="button"
               aria-label="Back to Audition mode"
               onClick={exitCustomize}
-              className="h-7 cursor-pointer rounded-[8px] bg-secondary px-2.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
+              className="h-7 cursor-pointer rounded-lg bg-secondary px-2.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
             >
               Done
             </button>

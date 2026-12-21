@@ -27,6 +27,7 @@ export const getIconForFile = (filename: string, isActive: boolean) => {
         <ReactIcon
           className={cn(
             baseClasses,
+            // color-engine-ignore: React official logo color
             isActive ? "text-[#61DAFB]" : "text-muted-foreground"
           )}
         />
@@ -36,6 +37,7 @@ export const getIconForFile = (filename: string, isActive: boolean) => {
         <TSIcon
           className={cn(
             baseClasses,
+            // color-engine-ignore: TypeScript official logo color
             isActive ? "text-[#3178C6]" : "text-muted-foreground"
           )}
         />
@@ -91,7 +93,7 @@ export const SidebarTree = ({
             {isActive && (
               <motion.div
                 layoutId={`${layoutIdPrefix}-active-file`}
-                className="absolute inset-0 -inset-x-2 z-0 ml-5 rounded-[8px] bg-foreground drop-shadow-2xl dark:drop-shadow-none"
+                className="absolute inset-0 -inset-x-2 z-0 ml-5 rounded-lg bg-foreground surface-drop-2xl"
                 transition={{ type: "spring", stiffness: 400, damping: 30 }}
               />
             )}

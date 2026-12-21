@@ -83,7 +83,7 @@ export function BottomSheetHabitat({
   }, [isOpen, close])
 
   return (
-    <div className="relative h-full min-h-full w-full flex-1 overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
+    <div className="relative h-full min-h-full w-full flex-1 overflow-hidden rounded-2xl bg-secondary p-1.5 select-none">
       {/* 1. Bottom Sheet Layer (z-10, sits inside p-1.5, height 40% leaving a 2% gap below 42% clipped edge) */}
       <div
         ref={sheetRef}
@@ -100,10 +100,10 @@ export function BottomSheetHabitat({
               tabIndex={isOpen ? 0 : -1}
               aria-label={row.label}
               onClick={close}
-              className="flex w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 py-1.5 text-left transition-colors hover:bg-background"
+              className="flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-left transition-colors hover:bg-background"
             >
               <div className="flex items-center gap-2.5">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-[6px] bg-background text-foreground">
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-background text-foreground">
                   <HugeiconsIcon icon={row.icon} className="size-3.5" />
                 </span>
                 <span className="font-sans text-xs font-medium text-foreground">
@@ -125,7 +125,7 @@ export function BottomSheetHabitat({
       <div
         ref={internalRef}
         onClick={isOpen ? close : undefined}
-        className="relative z-20 flex h-full w-full items-center justify-center rounded-[11px] bg-background"
+        className="relative z-20 flex h-full w-full items-center justify-center rounded-xl bg-background"
       >
         <div ref={bindRef("triggerShift")} className="will-change-transform">
           <button
@@ -135,7 +135,7 @@ export function BottomSheetHabitat({
               toggle()
             }}
             aria-label={isOpen ? "Close bottom sheet" : "Open bottom sheet"}
-            className="inline-flex h-8.5 cursor-pointer items-center justify-center rounded-[10px] bg-secondary px-4 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
+            className="inline-flex h-8.5 cursor-pointer items-center justify-center rounded-xl bg-secondary px-4 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
           >
             {isOpen ? "Close Sheet" : "Open Sheet"}
           </button>

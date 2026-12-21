@@ -5,7 +5,7 @@
  * @description Borderless 3-mode segmented switcher (Preview 1, Customize 2, Compare 3) for the Right Flank.
  *
  * Invariants:
- * - Direct squircle segmented pill strip (rounded-[14px] bg-background p-1 flex items-center select-none shrink-0).
+ * - Direct squircle segmented pill strip (rounded-2xl bg-background p-1 flex items-center select-none shrink-0).
  * - Zero border/border-border, zero shadow-*, zero opacity hacks, zero font-mono (font-sans tabular-nums only).
  * - Smooth spring pill motion via LayoutGroup + layoutId="studio-mode-pill".
  * - Compare tab disables cleanly with tooltip when fewer than 2 curves are staged.
@@ -66,7 +66,7 @@ export function ModeSwitcherSlab({ className }: ModeSwitcherSlabProps) {
         role="tablist"
         aria-label="Studio Modes"
         className={cn(
-          "flex shrink-0 items-center rounded-[16px] bg-background p-1 select-none",
+          "flex shrink-0 items-center rounded-2xl bg-background p-1 select-none",
           className
         )}
       >
@@ -79,7 +79,7 @@ export function ModeSwitcherSlab({ className }: ModeSwitcherSlabProps) {
             aria-label="Switch to Preview mode"
             onClick={() => handleSelectMode("preview")}
             className={cn(
-              "relative flex h-8 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[12px] px-2 font-heading text-xs transition-colors",
+              "relative flex h-8 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-2 font-heading text-xs transition-colors",
               mode === "preview"
                 ? "font-medium text-foreground"
                 : "text-muted-foreground hover:text-foreground"
@@ -89,11 +89,11 @@ export function ModeSwitcherSlab({ className }: ModeSwitcherSlabProps) {
               <motion.div
                 layoutId="studio-mode-pill"
                 transition={SATISIUM_SPRING_PILL}
-                className="absolute inset-0 rounded-[12px] bg-secondary"
+                className="absolute inset-0 rounded-xl bg-secondary"
               />
             )}
             <span className="relative z-10">Preview</span>
-            <kbd className="relative z-10 rounded-[6px] bg-muted px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground">
+            <kbd className="relative z-10 rounded-md bg-muted px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground">
               1
             </kbd>
           </button>
@@ -106,7 +106,7 @@ export function ModeSwitcherSlab({ className }: ModeSwitcherSlabProps) {
             aria-label="Switch to Customize mode"
             onClick={() => handleSelectMode("customize")}
             className={cn(
-              "relative flex h-8 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[12px] px-2 font-heading text-xs transition-colors",
+              "relative flex h-8 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-2 font-heading text-xs transition-colors",
               mode === "customize"
                 ? "font-medium text-foreground"
                 : "text-muted-foreground hover:text-foreground"
@@ -116,11 +116,11 @@ export function ModeSwitcherSlab({ className }: ModeSwitcherSlabProps) {
               <motion.div
                 layoutId="studio-mode-pill"
                 transition={SATISIUM_SPRING_PILL}
-                className="absolute inset-0 rounded-[12px] bg-secondary"
+                className="absolute inset-0 rounded-xl bg-secondary"
               />
             )}
             <span className="relative z-10">Customize</span>
-            <kbd className="relative z-10 rounded-[6px] bg-muted px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground">
+            <kbd className="relative z-10 rounded-md bg-muted px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground">
               2
             </kbd>
           </button>
@@ -134,7 +134,7 @@ export function ModeSwitcherSlab({ className }: ModeSwitcherSlabProps) {
               aria-label="Switch to Compare mode"
               onClick={() => handleSelectMode("compare")}
               className={cn(
-                "relative flex h-8 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[12px] px-2 font-heading text-xs transition-colors",
+                "relative flex h-8 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-2 font-heading text-xs transition-colors",
                 mode === "compare"
                   ? "font-medium text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -144,11 +144,11 @@ export function ModeSwitcherSlab({ className }: ModeSwitcherSlabProps) {
                 <motion.div
                   layoutId="studio-mode-pill"
                   transition={SATISIUM_SPRING_PILL}
-                  className="absolute inset-0 rounded-[12px] bg-secondary"
+                  className="absolute inset-0 rounded-xl bg-secondary"
                 />
               )}
               <span className="relative z-10">Compare</span>
-              <kbd className="relative z-10 rounded-[6px] bg-muted px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground">
+              <kbd className="relative z-10 rounded-md bg-muted px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground">
                 3
               </kbd>
             </button>
@@ -162,10 +162,10 @@ export function ModeSwitcherSlab({ className }: ModeSwitcherSlabProps) {
                     disabled
                     aria-selected={false}
                     aria-label="Switch to Compare mode (disabled)"
-                    className="relative flex h-8 w-full cursor-not-allowed items-center justify-center gap-1.5 rounded-[12px] px-2 font-heading text-xs text-muted-foreground select-none"
+                    className="relative flex h-8 w-full cursor-not-allowed items-center justify-center gap-1.5 rounded-xl px-2 font-heading text-xs text-muted-foreground select-none"
                   >
                     <span>Compare</span>
-                    <kbd className="rounded-[6px] bg-muted px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground">
+                    <kbd className="rounded-md bg-muted px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground">
                       3
                     </kbd>
                   </button>

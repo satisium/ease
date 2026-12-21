@@ -101,8 +101,8 @@ export function WalletDeckHabitat({
   }, [compareItemId, store, triggerLive])
 
   return (
-    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-[16px] bg-secondary p-1.5 select-none">
-      <div className="relative flex h-full w-full items-center justify-center rounded-[11px] bg-background p-6">
+    <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-secondary p-1.5 select-none">
+      <div className="relative flex h-full w-full items-center justify-center rounded-xl bg-background p-6">
         <div className="flex flex-col items-center gap-5">
           {/* Deck Container */}
           <div ref={deckContainerRef} className="relative h-[168px] w-[252px]">
@@ -122,7 +122,7 @@ export function WalletDeckHabitat({
                           ? "translate3d(0px, 10px, 0px) scale(0.94)"
                           : "translate3d(0px, 20px, 0px) scale(0.88)",
                   }}
-                  className={`absolute top-0 left-0 flex h-[146px] w-[252px] cursor-pointer flex-col justify-between rounded-[14px] p-4 will-change-transform ${card.bgClass}`}
+                  className={`absolute top-0 left-0 flex h-[146px] w-[252px] cursor-pointer flex-col justify-between rounded-2xl p-4 will-change-transform ${card.bgClass}`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-heading text-xs font-semibold tracking-wider uppercase opacity-80">
@@ -170,7 +170,7 @@ export function WalletDeckHabitat({
               type="button"
               onClick={handleNext}
               aria-label="Next card slide"
-              className="inline-flex h-8 cursor-pointer items-center justify-center rounded-[9px] bg-secondary px-3 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
+              className="inline-flex h-8 cursor-pointer items-center justify-center rounded-lg bg-secondary px-3 font-heading text-xs font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
             >
               Next Card
             </button>

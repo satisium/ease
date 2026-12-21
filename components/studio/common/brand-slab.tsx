@@ -18,9 +18,9 @@ export function BrandSlab() {
       {/* BRAND CHASSIS: DUAL-BOX (BOX-IN-BOX) WITH CONCAVE INVERSE FILLETS */}
       <div className="flex flex-col items-end">
         {/* The Outer Box Chassis: Ultra-thin subtle brand razor bezel */}
-        <div className="flex w-full flex-col rounded-[14px] bg-brand p-0.5 transition-colors">
+        <div className="flex w-full flex-col rounded-2xl bg-brand p-0.5 transition-colors">
           {/* The Inner Box Slab: Elevated height with prominent brand lockup */}
-          <div className="flex h-12 w-full items-center justify-between rounded-[12px] bg-background px-3.5 transition-colors">
+          <div className="flex h-12 w-full items-center justify-between rounded-xl bg-background px-3.5 transition-colors">
             <div className="flex items-center gap-2.5">
               <SatisiumLogo
                 size={28}
@@ -38,7 +38,7 @@ export function BrandSlab() {
         </div>
 
         {/* Satisium Folded Architectural Index Tab with Continuous Inverse Fillets */}
-        <div className="relative -mt-px mr-3.5 inline-flex h-6 items-center justify-center rounded-b-[7px] bg-brand px-3 text-brand-foreground select-none">
+        <div className="relative -mt-px mr-3.5 inline-flex h-6 items-center justify-center rounded-b-md bg-brand px-3 text-brand-foreground select-none">
           {/* Left Concave Inverse Fillet */}
           <svg
             className="pointer-events-none absolute top-0 right-full h-2 w-2"

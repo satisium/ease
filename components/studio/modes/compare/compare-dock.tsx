@@ -130,7 +130,7 @@ export function CompareDock() {
           ?.label ?? "All")
 
   return (
-    <div className="mx-auto flex shrink-0 flex-wrap items-center justify-center gap-1.5 rounded-[14px] bg-muted p-1 select-none">
+    <div className="mx-auto flex shrink-0 flex-wrap items-center justify-center gap-1.5 rounded-2xl bg-muted p-1 select-none">
       {/* 1. Component Picker */}
       <div className="relative" ref={compMenuRef}>
         <button
@@ -142,7 +142,7 @@ export function CompareDock() {
           aria-label="Select global comparison component"
           aria-expanded={isComponentMenuOpen}
           className={cn(
-            "flex h-7 cursor-pointer items-center gap-1.5 rounded-[8px] bg-background px-2.5 font-heading text-xs font-medium text-foreground transition-colors hover:bg-secondary",
+            "flex h-7 cursor-pointer items-center gap-1.5 rounded-lg bg-background px-2.5 font-heading text-xs font-medium text-foreground transition-colors hover:bg-secondary",
             SATISIUM_PRESS_CLASS
           )}
         >
@@ -163,7 +163,7 @@ export function CompareDock() {
               initial="initial"
               animate="animate"
               exit={env.NODE_ENV === "test" ? undefined : "exit"}
-              className="absolute bottom-full left-0 z-50 mb-2 no-scrollbar flex max-h-[300px] w-48 origin-bottom-left flex-col gap-0.5 overflow-y-auto rounded-[12px] bg-card p-1 select-none"
+              className="no-scrollbar absolute bottom-full left-0 z-50 mb-2 flex max-h-[300px] w-48 origin-bottom-left flex-col gap-0.5 overflow-y-auto rounded-xl bg-card p-1 select-none"
             >
               <span className="sr-only">Components</span>
               {/* Featured Lab / Primitives block */}
@@ -175,12 +175,12 @@ export function CompareDock() {
                 const isSelected = currentGroup?.componentId === "primitives"
                 const firstTrack = primComp.tracks[0]
                 return (
-                  <div className="mb-1.5 rounded-[10px] bg-muted p-1">
+                  <div className="mb-1.5 rounded-xl bg-muted p-1">
                     <div className="flex items-center justify-between px-2 pt-0.5 pb-1">
                       <span className="font-sans text-[10px] font-medium text-muted-foreground">
                         Lab
                       </span>
-                      <span className="rounded-[4px] bg-background px-1.5 py-0.5 font-sans text-[9px] font-medium text-muted-foreground">
+                      <span className="rounded-sm bg-background px-1.5 py-0.5 font-sans text-[9px] font-medium text-muted-foreground">
                         Default
                       </span>
                     </div>
@@ -197,7 +197,7 @@ export function CompareDock() {
                         setIsComponentMenuOpen(false)
                       }}
                       className={cn(
-                        "flex w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 py-1.5 text-left transition-colors",
+                        "flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-left transition-colors",
                         isSelected
                           ? "bg-background text-foreground"
                           : "text-foreground hover:bg-background"
@@ -213,7 +213,7 @@ export function CompareDock() {
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className="rounded-[4px] bg-background px-1.5 py-0.5 font-sans text-[9px] font-medium text-muted-foreground">
+                        <span className="rounded-sm bg-background px-1.5 py-0.5 font-sans text-[9px] font-medium text-muted-foreground">
                           4-in-1
                         </span>
                         {isSelected && (
@@ -251,7 +251,7 @@ export function CompareDock() {
                           setIsComponentMenuOpen(false)
                         }}
                         className={cn(
-                          "flex w-full cursor-pointer items-center justify-between rounded-[6px] px-2 py-1 text-left font-sans text-xs transition-colors",
+                          "flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1 text-left font-sans text-xs transition-colors",
                           isSelected
                             ? "bg-secondary font-medium text-foreground"
                             : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -281,7 +281,7 @@ export function CompareDock() {
           <div
             role="tablist"
             aria-label="Kinetic phase selection"
-            className="flex items-center rounded-[8px] bg-background p-0.5"
+            className="flex items-center rounded-lg bg-background p-0.5"
           >
             <button
               type="button"
@@ -290,7 +290,7 @@ export function CompareDock() {
               aria-label="Entrance phase"
               onClick={() => setGlobalCompareTarget({ trackId: enterTrackId })}
               className={cn(
-                "relative z-10 flex h-6 cursor-pointer items-center rounded-[6px] px-2 font-sans text-xs transition-colors outline-none",
+                "relative z-10 flex h-6 cursor-pointer items-center rounded-md px-2 font-sans text-xs transition-colors outline-none",
                 SATISIUM_PRESS_CLASS,
                 isEntranceActive
                   ? "font-semibold text-foreground"
@@ -301,7 +301,7 @@ export function CompareDock() {
                 <motion.div
                   layoutId="compare-phase-pill"
                   transition={SATISIUM_SPRING_PILL}
-                  className="absolute inset-0 rounded-[6px] bg-secondary"
+                  className="absolute inset-0 rounded-md bg-secondary"
                 />
               )}
               <span className="relative z-20">In</span>
@@ -313,7 +313,7 @@ export function CompareDock() {
               aria-label="Exit phase"
               onClick={() => setGlobalCompareTarget({ trackId: exitTrackId })}
               className={cn(
-                "relative z-10 flex h-6 cursor-pointer items-center rounded-[6px] px-2 font-sans text-xs transition-colors outline-none",
+                "relative z-10 flex h-6 cursor-pointer items-center rounded-md px-2 font-sans text-xs transition-colors outline-none",
                 SATISIUM_PRESS_CLASS,
                 !isEntranceActive
                   ? "font-semibold text-foreground"
@@ -324,7 +324,7 @@ export function CompareDock() {
                 <motion.div
                   layoutId="compare-phase-pill"
                   transition={SATISIUM_SPRING_PILL}
-                  className="absolute inset-0 rounded-[6px] bg-secondary"
+                  className="absolute inset-0 rounded-md bg-secondary"
                 />
               )}
               <span className="relative z-20">Out</span>
@@ -344,7 +344,7 @@ export function CompareDock() {
           aria-label="Select comparison channel"
           aria-expanded={isChannelMenuOpen}
           className={cn(
-            "flex h-7 cursor-pointer items-center gap-1.5 rounded-[8px] bg-background px-2.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-secondary",
+            "flex h-7 cursor-pointer items-center gap-1.5 rounded-lg bg-background px-2.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-secondary",
             SATISIUM_PRESS_CLASS
           )}
         >
@@ -365,7 +365,7 @@ export function CompareDock() {
               initial="initial"
               animate="animate"
               exit={env.NODE_ENV === "test" ? undefined : "exit"}
-              className="absolute bottom-full left-0 z-50 mb-2 flex w-44 origin-bottom-left flex-col gap-0.5 rounded-[12px] bg-card p-1 select-none"
+              className="absolute bottom-full left-0 z-50 mb-2 flex w-44 origin-bottom-left flex-col gap-0.5 rounded-xl bg-card p-1 select-none"
             >
               <span className="px-2 py-0.5 font-sans text-[10px] text-muted-foreground uppercase">
                 Channels
@@ -377,7 +377,7 @@ export function CompareDock() {
                   setIsChannelMenuOpen(false)
                 }}
                 className={cn(
-                  "flex w-full cursor-pointer items-center justify-between rounded-[6px] px-2 py-1 text-left font-sans text-xs transition-colors",
+                  "flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1 text-left font-sans text-xs transition-colors",
                   globalCompareTarget.channelId === "all"
                     ? "bg-secondary font-medium text-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -404,7 +404,7 @@ export function CompareDock() {
                       setIsChannelMenuOpen(false)
                     }}
                     className={cn(
-                      "flex w-full cursor-pointer items-center justify-between rounded-[6px] px-2 py-1 text-left font-sans text-xs transition-colors",
+                      "flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1 text-left font-sans text-xs transition-colors",
                       isSelected
                         ? "bg-secondary font-medium text-foreground"
                         : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -435,12 +435,12 @@ export function CompareDock() {
         onClick={() => playScoped()}
         aria-label="Trigger all compare tiles"
         className={cn(
-          "flex h-7 cursor-pointer items-center gap-1.5 rounded-[8px] bg-foreground px-3 font-heading text-xs font-medium text-background transition-opacity hover:opacity-90",
+          "flex h-7 cursor-pointer items-center gap-1.5 rounded-lg bg-foreground px-3 font-heading text-xs font-medium text-background transition-opacity hover:opacity-90",
           SATISIUM_PRESS_CLASS
         )}
       >
         <span>Trigger All</span>
-        <span className="rounded-[4px] bg-muted px-1 py-0.5 font-sans text-[9px] text-foreground tabular-nums">
+        <span className="rounded-sm bg-muted px-1 py-0.5 font-sans text-[9px] text-foreground tabular-nums">
           Space
         </span>
       </button>
@@ -451,12 +451,12 @@ export function CompareDock() {
         onClick={() => interruptActive()}
         aria-label="Interrupt mid-flight transition"
         className={cn(
-          "flex h-7 cursor-pointer items-center gap-1.5 rounded-[8px] bg-background px-2.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-secondary",
+          "flex h-7 cursor-pointer items-center gap-1.5 rounded-lg bg-background px-2.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-secondary",
           SATISIUM_PRESS_CLASS
         )}
       >
         <span>Interrupt</span>
-        <span className="rounded-[4px] bg-muted px-1 py-0.5 font-sans text-[9px] text-muted-foreground">
+        <span className="rounded-sm bg-muted px-1 py-0.5 font-sans text-[9px] text-muted-foreground">
           I
         </span>
       </button>
@@ -467,12 +467,12 @@ export function CompareDock() {
         onClick={() => exitCompare()}
         aria-label="Exit compare mode"
         className={cn(
-          "flex h-7 cursor-pointer items-center gap-1.5 rounded-[8px] bg-secondary px-2.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-background",
+          "flex h-7 cursor-pointer items-center gap-1.5 rounded-lg bg-secondary px-2.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-background",
           SATISIUM_PRESS_CLASS
         )}
       >
         <span>Done</span>
-        <span className="rounded-[4px] bg-muted px-1 py-0.5 font-sans text-[9px] text-muted-foreground">
+        <span className="rounded-sm bg-muted px-1 py-0.5 font-sans text-[9px] text-muted-foreground">
           Esc
         </span>
       </button>
