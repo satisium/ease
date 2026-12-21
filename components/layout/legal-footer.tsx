@@ -2,7 +2,7 @@ import { LEGAL } from "@/lib/legal"
 
 export function LegalFooter() {
   return (
-    <footer className="mt-16 border-t border-border pt-8 text-caption text-muted-foreground">
+    <footer className="text-caption mt-16 pt-8 text-muted-foreground">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <p>
           Last updated: <time dateTime={LEGAL.updated}>{LEGAL.updated}</time>{" "}

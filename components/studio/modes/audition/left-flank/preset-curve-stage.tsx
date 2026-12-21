@@ -235,6 +235,7 @@ export function PresetCurveStage({ curve, className }: PresetCurveStageProps) {
             className="relative flex h-10 w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-background"
           >
             {/* 100% Settle Ghost Target Outline */}
+            {/* // surface-engine-ignore: kinetic settle target outline */}
             <div className="absolute size-5 rounded-md border border-dashed border-border" />
 
             {/* Kinetic Squircle */}

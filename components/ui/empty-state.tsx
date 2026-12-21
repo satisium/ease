@@ -26,8 +26,7 @@ export function EmptyState({
     <div
       className={cn(
         "flex flex-col items-center justify-center gap-4 px-6 py-16 text-center",
-        variant === "dashed" &&
-          "rounded-2xl border border-dashed border-border",
+        variant === "dashed" && "rounded-2xl bg-muted",
         className
       )}
     >
