@@ -346,7 +346,7 @@ export function CatalogLevel1() {
               </div>
             )}
 
-            <div className="border-t border-muted" />
+            <div className="border-muted" />
 
             {/* Kinetic Telemetry Rows */}
             <div data-type-role="body-xs" className="flex flex-col gap-1.5">
@@ -565,7 +565,7 @@ export function CatalogLevel1() {
       </div>
 
       {/* TIER 3: PINNED BOTTOM ACTION CTA */}
-      <div className="shrink-0 border-t border-muted bg-background pt-2">
+      <div className="shrink-0 border-muted bg-background pt-2">
         <button
           type="button"
           onClick={() => {

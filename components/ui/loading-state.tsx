@@ -34,7 +34,7 @@ export function Spinner({ className }: { className?: string }) {
       role="status"
       aria-label="Loading"
       className={cn(
-        "inline-block size-4 animate-spin rounded-full border-2 border-border border-t-primary motion-reduce:animate-none",
+        "inline-block size-4 animate-spin rounded-full border-border border-t-primary motion-reduce:animate-none",
         className
       )}
     />

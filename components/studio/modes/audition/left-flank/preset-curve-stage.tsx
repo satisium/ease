@@ -235,7 +235,7 @@ export function PresetCurveStage({ curve, className }: PresetCurveStageProps) {
             className="relative flex h-10 w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-background"
           >
             {/* 100% Settle Ghost Target Outline */}
-            <div className="absolute size-5 rounded-md border border-dashed border-border" />
+            <div className="absolute size-5 rounded-md border-dashed border-border" />
 
             {/* Kinetic Squircle */}
             <div

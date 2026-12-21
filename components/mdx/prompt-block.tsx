@@ -20,7 +20,7 @@ export function PromptBlock({
 
   return (
     <div className={cn("mt-6 overflow-hidden rounded-2xl bg-muted", className)}>
-      <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2">
+      <div className="flex items-center justify-between gap-3 border-border px-4 py-2">
         <span
           data-type-role="eyebrow"
           className="font-bold text-muted-foreground"

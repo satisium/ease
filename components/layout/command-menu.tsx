@@ -112,7 +112,7 @@ export const CommandMenuTrigger = React.forwardRef<
       <span className="flex-1 truncate text-left">Search Anything...</span>
       <kbd
         data-type-role="mono-xs"
-        className="pointer-events-none inline-flex h-5 shrink-0 items-center gap-1 rounded border border-border bg-background px-1.5 font-medium text-muted-foreground transition-colors group-hover:text-foreground"
+        className="pointer-events-none inline-flex h-5 shrink-0 items-center gap-1 rounded border-border bg-background px-1.5 font-medium text-muted-foreground transition-colors group-hover:text-foreground"
       >
         <span data-type-role="body-xs">⌘</span>K
       </kbd>
@@ -606,7 +606,7 @@ export function CommandMenuDialog() {
             <div className="flex items-center">
               <kbd
                 data-type-role="mono-xs"
-                className="inline-flex h-5 shrink-0 items-center gap-1 rounded border border-border bg-background px-1.5 font-medium text-muted-foreground"
+                className="inline-flex h-5 shrink-0 items-center gap-1 rounded border-border bg-background px-1.5 font-medium text-muted-foreground"
               >
                 <span data-type-role="body-xs">⌘</span>K
               </kbd>

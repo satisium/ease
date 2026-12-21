@@ -20,10 +20,7 @@ function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn(
-        "not-last:border-b not-last:border-border data-open:bg-secondary",
-        className
-      )}
+      className={cn("not-last:border-border data-open:bg-secondary", className)}
       {...props}
     />
   )
