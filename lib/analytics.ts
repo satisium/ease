@@ -66,22 +66,6 @@ export function updateGa4Consent(analyticsGranted: boolean): void {
   })
 }
 
-export function track(
-  event: string,
-  properties?: Record<string, string | number | boolean | null | undefined>,
-  options?: { ga?: boolean }
-): void {
-  if (typeof window === "undefined" || !isAnalyticsEnabled()) return
-
-  if (posthog.__loaded) {
-    posthog.capture(event, properties)
-  }
-
-  if (options?.ga === true) {
-    window.gtag?.("event", event, properties ?? {})
-  }
-}
-
 export function captureError(
   error: unknown,
   context?: Record<string, unknown>
