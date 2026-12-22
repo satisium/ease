@@ -465,7 +465,7 @@ export function CatalogLevel1() {
                         className={cn(
                           "group relative flex w-full cursor-pointer flex-col items-center rounded-xl p-1 motion-micro",
                           isSelected
-                            ? "tactile-sheen-subtle bg-secondary text-foreground"
+                            ? "tactile-sheen-subtle bg-secondary text-foreground ring-2 ring-foreground"
                             : "bg-muted text-muted-foreground hover:bg-secondary hover:text-foreground"
                         )}
                       >

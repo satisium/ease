@@ -234,4 +234,57 @@ describe("PresetCatalog & 2-Tier Git Cassette (Step B-2)", () => {
       stateAfterDelete.customCurves.some((c) => c.id === "drawer-physics")
     ).toBe(false)
   })
+
+  it("gives the selected tile a foreground contrast ring in all three curve grids", () => {
+    let storeApi: ReturnType<typeof useEaseStoreApi> | undefined
+
+    function Harness() {
+      storeApi = useEaseStoreApi()
+      return <PresetCatalog />
+    }
+
+    const expectSelectedRing = (element: HTMLElement, selected: boolean) => {
+      expect(element.classList.contains("ring-2")).toBe(selected)
+      expect(element.classList.contains("ring-foreground")).toBe(selected)
+    }
+
+    render(
+      <EaseStoreProvider>
+        <Harness />
+      </EaseStoreProvider>
+    )
+
+    // Library presets grid
+    const quart = screen.getByTitle(/Ease Out Quart · Click to select/i)
+    const linear = screen.getByTitle(/Linear · Click to select/i)
+    act(() => {
+      fireEvent.click(quart)
+    })
+    expectSelectedRing(quart, true)
+    expectSelectedRing(linear, false)
+
+    // Custom curves grid
+    const modal = screen.getByTitle(/Modal Sheet · Click to select/i)
+    act(() => {
+      fireEvent.click(modal)
+    })
+    expectSelectedRing(modal, true)
+    expectSelectedRing(quart, false)
+
+    // Level 1 curve variants grid
+    act(() => {
+      storeApi!.getState().drillIntoCurve("drawer-physics")
+    })
+    const cushioned = screen.getByTitle(
+      /Cushioned · Click to select · Double-click to inspect/i
+    )
+    const energetic = screen.getByTitle(
+      /Energetic · Click to select · Double-click to inspect/i
+    )
+    act(() => {
+      fireEvent.click(cushioned)
+    })
+    expectSelectedRing(cushioned, true)
+    expectSelectedRing(energetic, false)
+  })
 })

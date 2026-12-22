@@ -286,7 +286,7 @@ export function CatalogLevel0() {
                       className={cn(
                         "relative flex w-full cursor-pointer flex-col items-center rounded-xl p-0.5 motion-micro",
                         isActive
-                          ? "tactile-sheen-subtle bg-secondary text-foreground"
+                          ? "tactile-sheen-subtle bg-secondary text-foreground ring-2 ring-foreground"
                           : "bg-muted text-muted-foreground hover:bg-secondary hover:text-foreground"
                       )}
                     >
@@ -397,7 +397,7 @@ export function CatalogLevel0() {
                       className={cn(
                         "relative flex w-full cursor-pointer flex-col items-center rounded-xl p-0.5 motion-micro",
                         isSelected
-                          ? "tactile-sheen-subtle bg-secondary text-foreground"
+                          ? "tactile-sheen-subtle bg-secondary text-foreground ring-2 ring-foreground"
                           : "bg-muted text-muted-foreground hover:bg-secondary hover:text-foreground"
                       )}
                     >
