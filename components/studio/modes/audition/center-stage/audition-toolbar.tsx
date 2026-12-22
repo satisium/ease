@@ -237,7 +237,7 @@ export function AuditionToolbar() {
               initial="initial"
               animate="animate"
               exit={env.NODE_ENV === "test" ? undefined : "exit"}
-              className="absolute bottom-full left-0 z-50 mb-2 no-scrollbar flex max-h-[300px] w-48 origin-bottom-left flex-col gap-0.5 overflow-y-auto rounded-xl bg-popover p-1 surface-drop-xl select-none"
+              className="absolute bottom-full left-0 surface-z-popover mb-2 no-scrollbar flex max-h-72 w-48 origin-bottom-left flex-col gap-0.5 overflow-y-auto rounded-xl bg-popover p-1 surface-drop-xl select-none"
             >
               <span className="sr-only">Components</span>
               {/* Featured Lab / Primitives block */}
@@ -437,7 +437,7 @@ export function AuditionToolbar() {
               initial="initial"
               animate="animate"
               exit={env.NODE_ENV === "test" ? undefined : "exit"}
-              className="absolute bottom-full left-0 z-50 mb-2 flex w-56 origin-bottom-left flex-col gap-0.5 rounded-xl bg-popover p-1.5 surface-drop-xl select-none"
+              className="absolute bottom-full left-0 surface-z-popover mb-2 flex w-72 origin-bottom-left flex-col gap-0.5 rounded-xl bg-popover p-1.5 surface-drop-xl select-none"
             >
               <span
                 data-type-role="nano"
@@ -462,16 +462,18 @@ export function AuditionToolbar() {
                     }}
                     data-type-role="control"
                     className={cn(
-                      "flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-left motion-instant",
+                      "flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-2.5 py-1.5 text-left motion-instant",
                       isSelected
                         ? "bg-secondary font-medium text-foreground"
                         : "text-muted-foreground hover:bg-muted hover:text-foreground"
                     )}
                   >
-                    <span>{displayLabel}</span>
+                    <span className="shrink-0 whitespace-nowrap">
+                      {displayLabel}
+                    </span>
                     <span
                       data-type-role="body-xs"
-                      className="text-muted-foreground tabular-nums"
+                      className="min-w-0 truncate text-right whitespace-nowrap text-muted-foreground tabular-nums"
                     >
                       {ch.curve.name} · {ch.durationMs}ms
                     </span>
