@@ -286,8 +286,8 @@ export function CatalogLevel0() {
                       className={cn(
                         "relative flex w-full cursor-pointer flex-col items-center rounded-xl p-0.5 motion-micro",
                         isActive
-                          ? "tactile-sheen-subtle bg-secondary text-foreground"
-                          : "bg-muted text-muted-foreground hover:bg-secondary hover:text-foreground"
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-secondary text-muted-foreground hover:bg-accent hover:text-foreground"
                       )}
                     >
                       {/* Inner Mini Graph Box */}
@@ -333,7 +333,7 @@ export function CatalogLevel0() {
                       }}
                       aria-label={`Open ${item.name} slide`}
                       title={`Open ${item.name} slide`}
-                      className="absolute top-1.5 right-1.5 z-10 flex size-4 cursor-pointer items-center justify-center rounded-sm bg-background text-muted-foreground opacity-0 motion-instant group-hover:opacity-100 hover:text-foreground"
+                      className="absolute top-1.5 right-1.5 surface-z-raised flex size-4 cursor-pointer items-center justify-center rounded-sm bg-background text-muted-foreground opacity-0 motion-instant group-hover:opacity-100 hover:text-foreground"
                     >
                       <HugeiconsIcon
                         icon={ArrowUpRight01Icon}
@@ -397,8 +397,8 @@ export function CatalogLevel0() {
                       className={cn(
                         "relative flex w-full cursor-pointer flex-col items-center rounded-xl p-0.5 motion-micro",
                         isSelected
-                          ? "tactile-sheen-subtle bg-secondary text-foreground"
-                          : "bg-muted text-muted-foreground hover:bg-secondary hover:text-foreground"
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-secondary text-muted-foreground hover:bg-accent hover:text-foreground"
                       )}
                     >
                       {/* Inner Mini Graph Box */}
@@ -445,7 +445,7 @@ export function CatalogLevel0() {
                       }}
                       aria-label={`Delete ${curve.name}`}
                       title={`Delete ${curve.name}`}
-                      className="absolute top-1.5 left-1.5 z-10 flex size-4 cursor-pointer items-center justify-center rounded-sm bg-background text-muted-foreground opacity-0 motion-instant group-hover:opacity-100 hover:text-foreground"
+                      className="absolute top-1.5 left-1.5 surface-z-raised flex size-4 cursor-pointer items-center justify-center rounded-sm bg-background text-muted-foreground opacity-0 motion-instant group-hover:opacity-100 hover:text-foreground"
                     >
                       <HugeiconsIcon icon={Delete02Icon} className="size-2.5" />
                     </button>
@@ -459,7 +459,7 @@ export function CatalogLevel0() {
                       }}
                       aria-label={`Open ${curve.name} studio`}
                       title="Open Ease Studio"
-                      className="absolute top-1.5 right-1.5 z-10 flex size-4 cursor-pointer items-center justify-center rounded-sm bg-background text-muted-foreground opacity-0 motion-instant group-hover:opacity-100 hover:text-foreground"
+                      className="absolute top-1.5 right-1.5 surface-z-raised flex size-4 cursor-pointer items-center justify-center rounded-sm bg-background text-muted-foreground opacity-0 motion-instant group-hover:opacity-100 hover:text-foreground"
                     >
                       <HugeiconsIcon
                         icon={ArrowUpRight01Icon}
@@ -484,7 +484,7 @@ export function CatalogLevel0() {
               onClick={() => handleEngineChange("bezier")}
               data-type-role="panel-title"
               className={cn(
-                "relative z-10 h-full flex-1 cursor-pointer rounded-md text-center font-medium motion-instant outline-none",
+                "relative surface-z-raised h-full flex-1 cursor-pointer rounded-md text-center font-medium motion-instant outline-none",
                 activeLibraryTab === "bezier"
                   ? "font-semibold text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -497,14 +497,14 @@ export function CatalogLevel0() {
                   className="absolute inset-0 rounded-md bg-background"
                 />
               )}
-              <span className="relative z-20">Bezier</span>
+              <span className="relative surface-z-sticky">Bezier</span>
             </button>
             <button
               type="button"
               onClick={() => handleEngineChange("spring")}
               data-type-role="panel-title"
               className={cn(
-                "relative z-10 h-full flex-1 cursor-pointer rounded-md text-center font-medium motion-instant outline-none",
+                "relative surface-z-raised h-full flex-1 cursor-pointer rounded-md text-center font-medium motion-instant outline-none",
                 activeLibraryTab === "spring"
                   ? "font-semibold text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -517,7 +517,7 @@ export function CatalogLevel0() {
                   className="absolute inset-0 rounded-md bg-background"
                 />
               )}
-              <span className="relative z-20">Spring</span>
+              <span className="relative surface-z-sticky">Spring</span>
             </button>
           </div>
         </LayoutGroup>
@@ -568,7 +568,7 @@ export function CatalogLevel0() {
               type="button"
               onClick={() => handleFilterChange("all")}
               className={cn(
-                "relative z-10 cursor-pointer rounded-sm px-1.5 py-0.5 motion-instant outline-none",
+                "relative surface-z-raised cursor-pointer rounded-sm px-1.5 py-0.5 motion-instant outline-none",
                 catalogFilter === "all"
                   ? "font-semibold text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -581,13 +581,13 @@ export function CatalogLevel0() {
                   className="absolute inset-0 rounded-sm bg-background"
                 />
               )}
-              <span className="relative z-20">All</span>
+              <span className="relative surface-z-sticky">All</span>
             </button>
             <button
               type="button"
               onClick={() => handleFilterChange("popular")}
               className={cn(
-                "relative z-10 cursor-pointer rounded-sm px-1.5 py-0.5 motion-instant outline-none",
+                "relative surface-z-raised cursor-pointer rounded-sm px-1.5 py-0.5 motion-instant outline-none",
                 catalogFilter === "popular"
                   ? "font-semibold text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -600,7 +600,7 @@ export function CatalogLevel0() {
                   className="absolute inset-0 rounded-sm bg-background"
                 />
               )}
-              <span className="relative z-20">★ Popular</span>
+              <span className="relative surface-z-sticky">★ Popular</span>
             </button>
           </div>
         </LayoutGroup>
@@ -612,7 +612,7 @@ export function CatalogLevel0() {
         <div
           aria-hidden="true"
           className={cn(
-            "progressive-blur-top pointer-events-none absolute top-0 right-0 left-0 z-20 h-8 motion-instant motion-micro select-none",
+            "progressive-blur-top pointer-events-none absolute top-0 right-0 left-0 surface-z-sticky h-8 motion-instant motion-micro select-none",
             isScrolledTop ? "opacity-100" : "opacity-0"
           )}
         />
@@ -659,11 +659,11 @@ export function CatalogLevel0() {
           <>
             <div
               aria-hidden="true"
-              className="progressive-blur-left pointer-events-none absolute inset-y-0 left-0 z-20 w-3 select-none"
+              className="progressive-blur-left pointer-events-none absolute inset-y-0 left-0 surface-z-sticky w-3 select-none"
             />
             <div
               aria-hidden="true"
-              className="progressive-blur-right pointer-events-none absolute inset-y-0 right-0 z-20 w-3 select-none"
+              className="progressive-blur-right pointer-events-none absolute inset-y-0 right-0 surface-z-sticky w-3 select-none"
             />
           </>
         )}
@@ -672,7 +672,7 @@ export function CatalogLevel0() {
         <div
           aria-hidden="true"
           className={cn(
-            "progressive-blur-bottom pointer-events-none absolute right-0 bottom-0 left-0 z-20 h-8 motion-instant motion-micro select-none",
+            "progressive-blur-bottom pointer-events-none absolute right-0 bottom-0 left-0 surface-z-sticky h-8 motion-instant motion-micro select-none",
             isScrolledBottom ? "opacity-100" : "opacity-0"
           )}
         />
