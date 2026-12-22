@@ -1,7 +1,7 @@
 /* ============================================================================
  * SURFACE CONTRACT MANIFEST (Surface Compiler v2.0 — Do Not Edit)
  * Layer:     @layer surface (Pure W3C CSS — zero host coupling)
- * Anchor:    --radius: 0.625rem (2xl, 3xl, lg, md, sm, xl) | shape: superellipse(1.35)
+ * Anchor:    --radius: 0.625rem (2xl, 3xl, lg, md, sm, xl) | shape: superellipse(1.35) (progressive enhancement, Chromium-only)
  * Elevation: drop (darkMode: none) | zeroDefaultShadows: true
  * Borders:   default: none (severity: warning, width: 1px)
  * Opt-In:    glass: lg/md/sm/xl/xs | layers: base/modal/overlay/popover/raised/skip/sticky/toast/tooltip | roles: dialog/popover/sheet/tooltip | custom: fold
