@@ -55,6 +55,8 @@ const SHORT_PRESET_NAMES: Record<string, string> = {
   drawer: "Drawer",
 }
 
+const SECONDARY_PHASE_LABELS = new Set(["Exit", "Collapse", "Blur"])
+
 function getShortPresetName(id: string, fullName: string): string {
   return SHORT_PRESET_NAMES[id] ?? fullName
 }
@@ -115,12 +117,42 @@ export function ArchetypeAdvisorSlab({ className }: { className?: string }) {
     selectCurveForFocused(presetId)
   }
 
-  const activePresets = (
-    channel.semanticContext?.recommendedPresetIds ?? []
-  ).slice(0, 3)
-  const pairedPresets = (
-    pairedChannel?.semanticContext?.recommendedPresetIds ?? []
-  ).slice(0, 3)
+  const activeGroup = {
+    key: focusedTrack.id,
+    isActivePhase: true,
+    phaseLabel: focusedTrack.phaseLabel,
+    channel: channel,
+    label: pairedTrack
+      ? `${focusedTrack.phaseLabel} Recommended`
+      : "Recommended",
+    presetIds: (channel.semanticContext?.recommendedPresetIds ?? []).slice(
+      0,
+      3
+    ),
+  }
+
+  const recommendationGroups = (() => {
+    if (!pairedTrack || !pairedChannel) {
+      return [activeGroup]
+    }
+    const pairedGroup = {
+      key: pairedTrack.id,
+      isActivePhase: false,
+      phaseLabel: pairedTrack.phaseLabel,
+      channel: pairedChannel,
+      label: `${pairedTrack.phaseLabel} Recommended`,
+      presetIds: (
+        pairedChannel.semanticContext?.recommendedPresetIds ?? []
+      ).slice(0, 3),
+    }
+    // Always keep canonical order (Entrance/Expand/Focus on top, Exit/Collapse/Blur on bottom)
+    const focusedIsSecondary = SECONDARY_PHASE_LABELS.has(
+      focusedTrack.phaseLabel
+    )
+    return focusedIsSecondary
+      ? [pairedGroup, activeGroup]
+      : [activeGroup, pairedGroup]
+  })()
 
   return (
     <TooltipProvider delay={150}>
@@ -167,91 +199,28 @@ export function ArchetypeAdvisorSlab({ className }: { className?: string }) {
 
         {/* Curated Recommendations Anchored to Bottom of Block (mt-auto) */}
         <div className="mt-auto flex flex-col gap-3 pt-2">
-          {/* Active Phase Recommendations */}
-          <div className="flex flex-col gap-1.5">
-            <div className="flex items-center justify-between">
-              <span
-                data-type-role="panel-title"
-                className="font-medium text-foreground"
-              >
-                Recommended
-              </span>
-              {channel.semanticContext?.recommendedRangeMs && (
-                <span
-                  data-type-role="body-xs"
-                  className="text-muted-foreground tabular-nums"
-                >
-                  {channel.semanticContext.recommendedRangeMs[0]}–
-                  {channel.semanticContext.recommendedRangeMs[1]}ms
-                </span>
-              )}
-            </div>
-
-            <div className="grid grid-cols-3 gap-1.5">
-              {activePresets.map((presetId) => {
-                const preset = getCanonicalPresetById(presetId)
-                if (!preset) return null
-                const isSelected = channel.curve.id === preset.id
-                const shortLabel = getShortPresetName(preset.id, preset.name)
-
-                return (
-                  <Tooltip key={preset.id}>
-                    <TooltipTrigger
-                      render={
-                        <button
-                          type="button"
-                          onClick={() => handleSelectPreset(preset.id)}
-                          aria-label={`Apply ${preset.name} preset`}
-                          data-type-role="control"
-                          className={cn(
-                            "flex h-8 cursor-pointer items-center justify-center rounded-lg px-1 motion-instant active:scale-95",
-                            isSelected
-                              ? "bg-foreground font-medium text-background"
-                              : "bg-secondary font-normal text-muted-foreground hover:bg-accent hover:text-foreground"
-                          )}
-                        />
-                      }
-                    >
-                      <span className="truncate">{shortLabel}</span>
-                    </TooltipTrigger>
-                    <TooltipContent
-                      side="top"
-                      data-type-role="body-xs"
-                      className=""
-                    >
-                      <span>
-                        {preset.name} · {preset.description || preset.engine}
-                      </span>
-                    </TooltipContent>
-                  </Tooltip>
-                )
-              })}
-            </div>
-          </div>
-
-          {/* Paired Phase Recommendations (if paired track exists) */}
-          {pairedTrack && pairedChannel && (
-            <div className="flex flex-col gap-1.5">
+          {recommendationGroups.map((group) => (
+            <div key={group.key} className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
                 <span
                   data-type-role="panel-title"
                   className="font-medium text-foreground"
                 >
-                  {pairedTrack.phaseLabel ?? "Exit"} Recommended
+                  {group.label}
                 </span>
-                {pairedChannel.semanticContext?.recommendedRangeMs && (
+                {group.channel.semanticContext?.recommendedRangeMs && (
                   <span
                     data-type-role="body-xs"
                     className="text-muted-foreground tabular-nums"
                   >
-                    {pairedChannel.semanticContext.recommendedRangeMs[0]}–
-                    {pairedChannel.semanticContext.recommendedRangeMs[1]}ms
+                    {group.channel.semanticContext.recommendedRangeMs[0]}–
+                    {group.channel.semanticContext.recommendedRangeMs[1]}ms
                   </span>
                 )}
               </div>
 
               <div className="grid grid-cols-3 gap-1.5">
-                {pairedPresets.map((presetId) => {
+                {group.presetIds.map((presetId) => {
                   const preset = getCanonicalPresetById(presetId)
                   if (!preset) return null
                   const isSelected = channel.curve.id === preset.id
@@ -264,12 +233,16 @@ export function ArchetypeAdvisorSlab({ className }: { className?: string }) {
                           <button
                             type="button"
                             onClick={() => handleSelectPreset(preset.id)}
-                            aria-label={`Apply ${pairedTrack.phaseLabel ?? "Exit"} preset: ${preset.name}`}
+                            aria-label={
+                              group.isActivePhase
+                                ? `Apply ${preset.name} preset`
+                                : `Apply ${group.phaseLabel} preset: ${preset.name}`
+                            }
                             data-type-role="control"
                             className={cn(
                               "flex h-8 cursor-pointer items-center justify-center rounded-lg px-1 motion-instant active:scale-95",
                               isSelected
-                                ? "bg-foreground font-medium text-background"
+                                ? "bg-primary font-medium text-primary-foreground"
                                 : "bg-secondary font-normal text-muted-foreground hover:bg-accent hover:text-foreground"
                             )}
                           />
@@ -291,7 +264,7 @@ export function ArchetypeAdvisorSlab({ className }: { className?: string }) {
                 })}
               </div>
             </div>
-          )}
+          ))}
         </div>
       </section>
     </TooltipProvider>
