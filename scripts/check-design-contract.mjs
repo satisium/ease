@@ -7,6 +7,12 @@ import process2 from "node:process";
 // ../design-system/packages/checker/dist/contracts.js
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+
+// ../design-system/packages/checker/dist/branding.js
+var GUARD_PACKAGE_SPEC = "@satisium/guard";
+var GUARD_UPGRADE_HINT = `npx shadcn@latest add ${GUARD_PACKAGE_SPEC}`;
+
+// ../design-system/packages/checker/dist/contracts.js
 var SUPPORTED_CONTRACT_VERSION = 1;
 var DEFAULT_CHECKER_IGNORE_PATHS = [
   "**/node_modules/**",
@@ -39,7 +45,7 @@ var ContractVersionMismatchError = class extends Error {
   foundVersion;
   contractPath;
   constructor(contractPath, foundVersion) {
-    super(`Unsupported contractVersion ${foundVersion} in ${contractPath} (this checker supports contractVersion ${SUPPORTED_CONTRACT_VERSION}). Run "npx shadcn@latest add @satisium/guard" to update your checker.`);
+    super(`Unsupported contractVersion ${foundVersion} in ${contractPath} (this checker supports contractVersion ${SUPPORTED_CONTRACT_VERSION}). Run "${GUARD_UPGRADE_HINT}" to update your checker.`);
     this.name = "ContractVersionMismatchError";
     this.foundVersion = foundVersion;
     this.contractPath = contractPath;
@@ -648,15 +654,59 @@ function findMatchingDelimiter(source, openIndex, openCh, closeCh) {
   }
   return -1;
 }
+function splitAdjacentClassTokens(tok) {
+  const parts = [];
+  let start = 0;
+  let i = 0;
+  let bracketDepth = 0;
+  while (i < tok.length) {
+    const ch = tok[i];
+    if (ch === "[") {
+      if (bracketDepth === 0 && i > start) {
+        const prev = tok[i - 1];
+        if (prev !== "-" && prev !== ":" && prev !== "/") {
+          let depth = 1;
+          let j = i + 1;
+          while (j < tok.length && depth > 0) {
+            if (tok[j] === "[")
+              depth += 1;
+            else if (tok[j] === "]")
+              depth -= 1;
+            j += 1;
+          }
+          if (depth === 0 && tok[j] === ":") {
+            parts.push({ text: tok.slice(start, i), offset: start });
+            start = i;
+            bracketDepth = 1;
+            i += 1;
+            continue;
+          }
+        }
+      }
+      bracketDepth += 1;
+    } else if (ch === "]" && bracketDepth > 0) {
+      bracketDepth -= 1;
+    }
+    i += 1;
+  }
+  if (start < tok.length) {
+    parts.push({ text: tok.slice(start), offset: start });
+  }
+  return parts;
+}
 function pushClassTokensFromChunk(chunk, chunkStartOffset, lineStarts, out, cssVarRefs) {
   const tokenRe = /\S+/g;
   let match;
   while ((match = tokenRe.exec(chunk)) !== null) {
-    const tok = match[0];
-    const line = offsetToLine(lineStarts, chunkStartOffset + match.index);
-    out.push({ token: tok, line });
-    if (tok.includes("var(--")) {
-      extractCssVarRefs(tok, line, cssVarRefs);
+    const rawTok = match[0];
+    const subTokens = rawTok.includes("[") ? splitAdjacentClassTokens(rawTok) : [{ text: rawTok, offset: 0 }];
+    for (let s = 0; s < subTokens.length; s++) {
+      const { text: tok, offset } = subTokens[s];
+      const line = offsetToLine(lineStarts, chunkStartOffset + match.index + offset);
+      out.push({ token: tok, line });
+      if (tok.includes("var(--")) {
+        extractCssVarRefs(tok, line, cssVarRefs);
+      }
     }
   }
 }
@@ -1027,6 +1077,64 @@ function lexFile(filePath, source) {
   };
 }
 
+// ../design-system/packages/checker/dist/types.js
+var DEFAULT_CHECKER_PROFILE = "correctness";
+var RULE_PROFILES = {
+  // Color — correctness (8)
+  "color/layer-order": "correctness",
+  "color/raw-literal": "correctness",
+  "color/raw-inline-style": "correctness",
+  "color/unregistered-palette": "correctness",
+  "color/arbitrary-bracket": "correctness",
+  "color/bare-black-white": "correctness",
+  "color/manual-dark-override": "correctness",
+  "color/cross-scope-token": "correctness",
+  // Color — taste (3)
+  "color/no-brand-on-generic-ui": "taste",
+  "color/no-foreground-cta-swap": "taste",
+  "color/no-equal-luminance-nest": "taste",
+  // Type — correctness (9)
+  "type/layer-order": "correctness",
+  "type/raw-css-property": "correctness",
+  "type/raw-inline-style": "correctness",
+  "type/tailwind-size-utility": "correctness",
+  "type/arbitrary-size-bracket": "correctness",
+  "type/tailwind-leading-utility": "correctness",
+  "type/tailwind-tracking-utility": "correctness",
+  "type/tailwind-font-override": "correctness",
+  "type/cross-scope-role": "correctness",
+  // Motion — correctness (11)
+  "motion/layer-order": "correctness",
+  "motion/transition-all": "correctness",
+  "motion/layout-animation": "correctness",
+  "motion/nuclear-reduced-motion": "correctness",
+  "motion/inline-magic-spring": "correctness",
+  "motion/require-motion-config": "correctness",
+  "motion/raw-duration-utility": "correctness",
+  "motion/raw-ease-utility": "correctness",
+  "motion/raw-delay-utility": "correctness",
+  "motion/cross-scope-attribute": "correctness",
+  "motion/cross-scope-export": "correctness",
+  // Motion — taste (1)
+  "motion/arbitrary-spacing-bracket": "taste",
+  // Surface — correctness (8)
+  "surface/no-raw-select": "correctness",
+  "surface/no-raw-z-index": "correctness",
+  "surface/dead-box-shadow": "correctness",
+  "surface/manual-dark-drop-shadow": "correctness",
+  "surface/raw-drop-shadow": "correctness",
+  "surface/arbitrary-z-index": "correctness",
+  "surface/raw-backdrop-blur": "correctness",
+  "surface/arbitrary-bracket": "correctness",
+  // Surface — taste (3)
+  "surface/no-pill-on-ui-primitives": "taste",
+  "surface/no-arbitrary-layout-brackets": "taste",
+  "surface/border-policy": "taste"
+};
+function getRuleProfile(rule) {
+  return RULE_PROFILES[rule] ?? "correctness";
+}
+
 // ../design-system/packages/checker/dist/rules/helpers.js
 function parseTailwindToken(raw) {
   const parts = [];
@@ -1187,16 +1295,20 @@ function isTailwindColorUtility(base) {
 function checkColorRules(lexed, relPath, options) {
   const violations = [];
   const { contract, tailwindActive } = options;
-  const push = (line, rule, message) => {
+  const push = (line, rule, message, severity = "error", suggestion) => {
     if (isIgnoredLine(lexed.ignoreDirectives, "color", line))
       return;
     violations.push({
       filePath: relPath,
       line,
+      column: 1,
+      endLine: line,
       socket: "color",
       rule,
-      severity: "error",
-      message
+      profile: getRuleProfile(rule),
+      severity,
+      message,
+      ...suggestion !== void 0 ? { suggestion } : {}
     });
   };
   for (const stmt of lexed.cssLayers) {
@@ -1227,7 +1339,7 @@ function checkColorRules(lexed, relPath, options) {
     for (const cls of lexed.classTokens) {
       const parsed = parseTailwindToken(cls.token);
       if (TW_DEFAULT_PALETTE_RE.test(parsed.base)) {
-        push(cls.line, "color/unregistered-palette", `Unregistered Tailwind color palette "${cls.token}". Use semantic color tokens instead.`);
+        push(cls.line, "color/unregistered-palette", `Unregistered Tailwind color palette "${cls.token}". Use semantic color tokens instead.`, "warning", "Replace with a semantic token such as bg-card, text-muted-foreground, or bg-primary.");
         continue;
       }
       if (TW_ARBITRARY_COLOR_RE.test(parsed.base)) {
@@ -1359,16 +1471,20 @@ var TW_ARBITRARY_SPACING_RE = /^(?:p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml
 function checkMotionRules(lexed, relPath, options) {
   const violations = [];
   const { contract, tailwindActive } = options;
-  const push = (line, rule, message) => {
+  const push = (line, rule, message, suggestion) => {
     if (isIgnoredLine(lexed.ignoreDirectives, "motion", line))
       return;
     violations.push({
       filePath: relPath,
       line,
+      column: 1,
+      endLine: line,
       socket: "motion",
       rule,
+      profile: getRuleProfile(rule),
       severity: "error",
-      message
+      message,
+      ...suggestion !== void 0 ? { suggestion } : {}
     });
   };
   for (const stmt of lexed.cssLayers) {
@@ -1487,16 +1603,20 @@ function checkSurfaceRules(lexed, relPath, options = {}) {
   const violations = [];
   const contract = options.contract;
   const isSuppressed = (line) => isIgnoredLine(lexed.ignoreDirectives, "surface", line) || isIgnoredLine(lexed.ignoreDirectives, "color", line) || isIgnoredLine(lexed.ignoreDirectives, "motion", line);
-  const push = (line, rule, message, severity = "error") => {
+  const push = (line, rule, message, severity = "error", suggestion) => {
     if (isSuppressed(line))
       return;
     violations.push({
       filePath: relPath,
       line,
+      column: 1,
+      endLine: line,
       socket: "surface",
       rule,
+      profile: getRuleProfile(rule),
       severity,
-      message
+      message,
+      ...suggestion !== void 0 ? { suggestion } : {}
     });
   };
   const hasLayers = Boolean(contract?.layers && Object.keys(contract.layers).length > 0);
@@ -1591,16 +1711,20 @@ var TW_FONT_FAMILY_RE = /^font-(?:sans|serif|mono)$/;
 function checkTypographyRules(lexed, relPath, options) {
   const violations = [];
   const { contract, tailwindActive } = options;
-  const push = (line, rule, message) => {
+  const push = (line, rule, message, suggestion) => {
     if (isIgnoredLine(lexed.ignoreDirectives, "type", line))
       return;
     violations.push({
       filePath: relPath,
       line,
+      column: 1,
+      endLine: line,
       socket: "type",
       rule,
+      profile: getRuleProfile(rule),
       severity: "error",
-      message
+      message,
+      ...suggestion !== void 0 ? { suggestion } : {}
     });
   };
   for (const stmt of lexed.cssLayers) {
@@ -1680,17 +1804,47 @@ function checkShadcnGuardRules(lexed, relPath) {
   const pushColor = (line, rule, message) => {
     if (isIgnoredLine(lexed.ignoreDirectives, "color", line))
       return;
-    violations.push({ filePath: relPath, line, socket: "guard", rule, severity: "error", message });
+    violations.push({
+      filePath: relPath,
+      line,
+      column: 1,
+      endLine: line,
+      socket: "guard",
+      rule,
+      profile: getRuleProfile(rule),
+      severity: "error",
+      message
+    });
   };
   const pushType = (line, rule, message) => {
     if (isIgnoredLine(lexed.ignoreDirectives, "type", line))
       return;
-    violations.push({ filePath: relPath, line, socket: "guard", rule, severity: "error", message });
+    violations.push({
+      filePath: relPath,
+      line,
+      column: 1,
+      endLine: line,
+      socket: "guard",
+      rule,
+      profile: getRuleProfile(rule),
+      severity: "error",
+      message
+    });
   };
   const pushMotion = (line, rule, message) => {
     if (isIgnoredLine(lexed.ignoreDirectives, "motion", line))
       return;
-    violations.push({ filePath: relPath, line, socket: "guard", rule, severity: "error", message });
+    violations.push({
+      filePath: relPath,
+      line,
+      column: 1,
+      endLine: line,
+      socket: "guard",
+      rule,
+      profile: getRuleProfile(rule),
+      severity: "error",
+      message
+    });
   };
   for (const decl of lexed.cssDeclarations) {
     if ((decl.property === "color" || decl.property === "background" || decl.property === "background-color" || decl.property === "border-color") && RAW_COLOR_LITERAL_RE.test(decl.value)) {
@@ -1764,6 +1918,24 @@ function checkShadcnGuardRules(lexed, relPath) {
 }
 
 // ../design-system/packages/checker/dist/evaluate.js
+var QUOTED_SNIPPET_RE = /"([^"]+)"/;
+function enrichLocation(v, sourceLines) {
+  const lineText = sourceLines[v.line - 1];
+  if (!lineText)
+    return v;
+  const quoted = QUOTED_SNIPPET_RE.exec(v.message)?.[1];
+  if (!quoted)
+    return v;
+  const idx = lineText.indexOf(quoted);
+  if (idx === -1)
+    return v;
+  const newlineCount = quoted.split("\n").length - 1;
+  return {
+    ...v,
+    column: idx + 1,
+    endLine: v.line + newlineCount
+  };
+}
 function shouldIgnoreFile(relPath, contracts) {
   return matchesAnyGlob(normalizePosixPath(relPath), contracts.ignorePaths);
 }
@@ -1772,6 +1944,7 @@ function evaluateLexedFile(lexed, relPath, contracts, options = {}) {
   if (shouldIgnoreFile(normPath, contracts)) {
     return [];
   }
+  const profile = options.profile ?? DEFAULT_CHECKER_PROFILE;
   const raw = [];
   if (contracts.mode === "guard") {
     raw.push(...checkShadcnGuardRules(lexed, normPath));
@@ -1800,10 +1973,16 @@ function evaluateLexedFile(lexed, relPath, contracts, options = {}) {
       }));
     }
   }
-  if (options.warn) {
-    return raw.map((v) => ({ ...v, severity: "warning" }));
+  const profiled = profile === "taste" ? raw : raw.filter((v) => (v.profile ?? getRuleProfile(v.rule)) === "correctness");
+  if (profiled.length === 0) {
+    return [];
   }
-  return raw;
+  const sourceLines = options.source !== void 0 ? options.source.split("\n") : void 0;
+  return profiled.map((v) => {
+    const withLoc = sourceLines && v.column === 1 ? enrichLocation(v, sourceLines) : v;
+    const withProfile = withLoc.profile ? withLoc : { ...withLoc, profile: getRuleProfile(v.rule) };
+    return options.warn ? { ...withProfile, severity: "warning" } : withProfile;
+  });
 }
 
 // ../design-system/packages/checker/dist/runner.js
@@ -1934,6 +2113,7 @@ function findRootLayoutPath(rootDir) {
 function runChecker(options = {}) {
   const startMs = performance.now();
   const rootDir = resolve(options.cwd ?? process.cwd());
+  const profile = options.profile ?? DEFAULT_CHECKER_PROFILE;
   const contracts = loadWorkspaceContracts(rootDir);
   const ignoreRegexes = contracts.ignorePaths.map(globToRegExp);
   let targetFiles;
@@ -1954,7 +2134,9 @@ function runChecker(options = {}) {
       foundReducedMotionProvider = true;
     }
     const fileViolations = evaluateLexedFile(lexed, relPath, fastContracts, {
-      warn: options.warn
+      warn: options.warn,
+      profile,
+      source
     });
     if (fileViolations.length > 0) {
       violations.push(...fileViolations);
@@ -1982,8 +2164,11 @@ function runChecker(options = {}) {
           violations.push({
             filePath: rootLayoutRel,
             line: 1,
+            column: 1,
+            endLine: 1,
             socket: "motion",
             rule: "motion/require-motion-config",
+            profile: getRuleProfile("motion/require-motion-config"),
             severity: options.warn ? "warning" : "error",
             message: 'Workspace uses "motion" without <MotionConfig reducedMotion="user">. Wrap root app layout/providers in <MotionConfig reducedMotion="user"> \u2014 see .agents/skills/motion/SKILL.md \xA74.'
           });
@@ -1995,6 +2180,7 @@ function runChecker(options = {}) {
   const hasErrors = violations.some((v) => v.severity === "error");
   return {
     mode: contracts.mode,
+    profile,
     filesChecked: targetFiles.length,
     elapsedMs,
     violations,
@@ -2003,6 +2189,12 @@ function runChecker(options = {}) {
 }
 
 // ../design-system/packages/checker/dist/cli-entry.js
+function parseProfileValue(raw) {
+  if (raw === "correctness" || raw === "taste") {
+    return raw;
+  }
+  throw new Error(`Invalid --profile "${raw}". Expected "correctness" or "taste".`);
+}
 function parseArgs(argv) {
   let cwd = process2.cwd();
   let changed = false;
@@ -2010,6 +2202,7 @@ function parseArgs(argv) {
   let warn = false;
   let json = false;
   let help = false;
+  let profile = DEFAULT_CHECKER_PROFILE;
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--changed") {
@@ -2022,6 +2215,11 @@ function parseArgs(argv) {
       json = true;
     } else if (arg === "--help" || arg === "-h") {
       help = true;
+    } else if (arg === "--profile" && argv[i + 1]) {
+      profile = parseProfileValue(argv[i + 1]);
+      i += 1;
+    } else if (arg.startsWith("--profile=")) {
+      profile = parseProfileValue(arg.slice("--profile=".length));
     } else if (arg === "--cwd" && argv[i + 1]) {
       cwd = argv[i + 1];
       i += 1;
@@ -2031,30 +2229,32 @@ function parseArgs(argv) {
       cwd = arg;
     }
   }
-  return { cwd, changed, staged, warn, json, help };
+  return { cwd, changed, staged, warn, json, help, profile };
 }
 function main() {
-  const args = parseArgs(process2.argv.slice(2));
-  if (args.help) {
-    process2.stdout.write([
-      "Usage: node scripts/check-design-contract.mjs [options] [dir]",
-      "",
-      "Options:",
-      "  --changed   Check only git-modified and untracked files",
-      "  --staged    Check only git-staged files",
-      "  --warn      Report violations as warnings and exit 0",
-      "  --json      Emit machine-readable JSON output",
-      "  --cwd <dir> Target workspace root directory",
-      ""
-    ].join("\n"));
-    process2.exit(0);
-  }
   try {
+    const args = parseArgs(process2.argv.slice(2));
+    if (args.help) {
+      process2.stdout.write([
+        "Usage: node scripts/check-design-contract.mjs [options] [dir]",
+        "",
+        "Options:",
+        "  --profile <mode>  Rule profile: correctness (default) or taste",
+        "  --changed         Check only git-modified and untracked files",
+        "  --staged          Check only git-staged files",
+        "  --warn            Report violations as warnings and exit 0",
+        "  --json            Emit machine-readable JSON output",
+        "  --cwd <dir>       Target workspace root directory",
+        ""
+      ].join("\n"));
+      process2.exit(0);
+    }
     const result = runChecker({
       cwd: args.cwd,
       changed: args.changed,
       staged: args.staged,
-      warn: args.warn
+      warn: args.warn,
+      profile: args.profile
     });
     if (args.json) {
       process2.stdout.write(`${JSON.stringify(result, null, 2)}
@@ -2062,16 +2262,16 @@ function main() {
       process2.exit(result.exitCode);
     }
     for (const v of result.violations) {
-      process2.stderr.write(`${v.filePath}:${v.line} [${v.severity}] (${v.rule}) ${v.message}
+      process2.stderr.write(`${v.filePath}:${v.line}:${v.column} [${v.severity}] (${v.rule}) ${v.message}
 `);
     }
     if (result.violations.length === 0) {
-      process2.stdout.write(`Design contract OK: 0 violations across ${result.filesChecked} file(s) in ${result.elapsedMs}ms (mode: ${result.mode}).
+      process2.stdout.write(`Design contract OK: 0 violations across ${result.filesChecked} file(s) in ${result.elapsedMs}ms (mode: ${result.mode}, profile: ${result.profile}).
 `);
     } else {
       const label = args.warn ? "warning" : "violation";
       const stream = args.warn ? process2.stdout : process2.stderr;
-      stream.write(`Design contract: ${result.violations.length} ${label}(s) across ${result.filesChecked} file(s) in ${result.elapsedMs}ms (mode: ${result.mode}).
+      stream.write(`Design contract: ${result.violations.length} ${label}(s) across ${result.filesChecked} file(s) in ${result.elapsedMs}ms (mode: ${result.mode}, profile: ${result.profile}).
 `);
     }
     process2.exit(result.exitCode);

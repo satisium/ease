@@ -144,84 +144,76 @@
 
 /* 3. 16-Property Atomic Semantic Roles & Generalized N-Scope Isolation */
 @layer type.role {
-  [data-type-role="title-sm"] {
-    --_type-leading: 1.25;
-    font-family: var(--type-font-heading);
-    font-size: 0.875rem;
-    font-weight: 600;
+  [data-type-role="title-sm"],
+  [data-type-role="body-sm"],
+  [data-type-role="body-xs"],
+  [data-type-role="mono-sm"],
+  [data-type-role="label"],
+  [data-type-role="caption"],
+  [data-type-role="eyebrow"],
+  [data-type-role="title-md"],
+  [data-type-role="control"],
+  [data-type-role="kpi"],
+  [data-type-role="mono-xs"],
+  [data-type-role="nano"],
+  [data-type-role="panel-title"],
+  [data-type-scope="docs"] [data-type-role="nav-item"],
+  [data-type-scope="docs"][data-type-role="nav-item"],
+  [data-type-scope="docs"] [data-type-role="nav-section"],
+  [data-type-scope="docs"][data-type-role="nav-section"],
+  [data-type-scope="docs"] [data-type-role="toc-item"],
+  [data-type-scope="docs"][data-type-role="toc-item"],
+  [data-type-scope="landing"] [data-type-role="display"],
+  [data-type-scope="landing"][data-type-role="display"],
+  [data-type-scope="landing"] [data-type-role="display-sm"],
+  [data-type-scope="landing"][data-type-role="display-sm"],
+  [data-type-scope="landing"] [data-type-role="hand-note"],
+  [data-type-scope="landing"][data-type-role="hand-note"],
+  [data-type-scope="landing"] [data-type-role="heroDisplay"],
+  [data-type-scope="landing"][data-type-role="heroDisplay"],
+  [data-type-scope="landing"] [data-type-role="lead"],
+  [data-type-scope="landing"][data-type-role="lead"] {
+    font-weight: 400;
     font-style: normal;
     font-stretch: normal;
     font-optical-sizing: auto;
     font-variant-numeric: normal;
     font-feature-settings: normal;
     line-height: var(--_type-leading);
-    letter-spacing: -0.01em;
+    letter-spacing: normal;
     text-transform: none;
     text-decoration: none;
     text-wrap: wrap;
     text-box-trim: none;
     text-box-edge: auto;
     margin-block: 0;
+  }
+
+  [data-type-role="title-sm"] {
+    --_type-leading: 1.25;
+    font-family: var(--type-font-heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
   [data-type-role="body-sm"] {
     --_type-leading: 1.5;
     font-family: var(--type-font-sans);
     font-size: 0.875rem;
-    font-weight: 400;
-    font-style: normal;
-    font-stretch: normal;
-    font-optical-sizing: auto;
-    font-variant-numeric: normal;
-    font-feature-settings: normal;
-    line-height: var(--_type-leading);
-    letter-spacing: normal;
-    text-transform: none;
-    text-decoration: none;
-    text-wrap: wrap;
-    text-box-trim: none;
-    text-box-edge: auto;
-    margin-block: 0;
   }
 
   [data-type-role="body-xs"] {
     --_type-leading: 1.4;
     font-family: var(--type-font-sans);
     font-size: 0.75rem;
-    font-weight: 400;
-    font-style: normal;
-    font-stretch: normal;
-    font-optical-sizing: auto;
-    font-variant-numeric: normal;
-    font-feature-settings: normal;
-    line-height: var(--_type-leading);
-    letter-spacing: normal;
-    text-transform: none;
-    text-decoration: none;
-    text-wrap: wrap;
-    text-box-trim: none;
-    text-box-edge: auto;
-    margin-block: 0;
   }
 
   [data-type-role="mono-sm"] {
     --_type-leading: 1.4;
     font-family: var(--type-font-mono);
     font-size: 0.75rem;
-    font-weight: 400;
-    font-style: normal;
-    font-stretch: normal;
-    font-optical-sizing: auto;
     font-variant-numeric: tabular-nums;
-    font-feature-settings: normal;
-    line-height: var(--_type-leading);
-    letter-spacing: normal;
-    text-transform: none;
-    text-decoration: none;
-    text-wrap: wrap;
-    text-box-trim: none;
-    text-box-edge: auto;
-    margin-block: 0;
   }
 
   [data-type-role="label"] {
@@ -229,39 +221,14 @@
     font-family: var(--type-font-sans);
     font-size: 0.875rem;
     font-weight: 500;
-    font-style: normal;
-    font-stretch: normal;
-    font-optical-sizing: auto;
-    font-variant-numeric: normal;
-    font-feature-settings: normal;
-    line-height: var(--_type-leading);
-    letter-spacing: normal;
-    text-transform: none;
-    text-decoration: none;
-    text-wrap: wrap;
     text-box-trim: trim-both;
     text-box-edge: cap alphabetic;
-    margin-block: 0;
   }
 
   [data-type-role="caption"] {
     --_type-leading: 1.4;
     font-family: var(--type-font-sans);
     font-size: 0.75rem;
-    font-weight: 400;
-    font-style: normal;
-    font-stretch: normal;
-    font-optical-sizing: auto;
-    font-variant-numeric: normal;
-    font-feature-settings: normal;
-    line-height: var(--_type-leading);
-    letter-spacing: normal;
-    text-transform: none;
-    text-decoration: none;
-    text-wrap: wrap;
-    text-box-trim: none;
-    text-box-edge: auto;
-    margin-block: 0;
   }
 
   [data-type-role="eyebrow"] {
@@ -269,19 +236,8 @@
     font-family: var(--type-font-sans);
     font-size: 0.6875rem;
     font-weight: 500;
-    font-style: normal;
-    font-stretch: normal;
-    font-optical-sizing: auto;
-    font-variant-numeric: normal;
-    font-feature-settings: normal;
-    line-height: var(--_type-leading);
-    letter-spacing: normal;
-    text-transform: none;
-    text-decoration: none;
-    text-wrap: wrap;
     text-box-trim: trim-both;
     text-box-edge: cap alphabetic;
-    margin-block: 0;
   }
 
   [data-type-role="title-md"] {
@@ -289,19 +245,7 @@
     font-family: var(--type-font-heading);
     font-size: 1rem;
     font-weight: 600;
-    font-style: normal;
-    font-stretch: normal;
-    font-optical-sizing: auto;
-    font-variant-numeric: normal;
-    font-feature-settings: normal;
-    line-height: var(--_type-leading);
     letter-spacing: -0.015em;
-    text-transform: none;
-    text-decoration: none;
-    text-wrap: wrap;
-    text-box-trim: none;
-    text-box-edge: auto;
-    margin-block: 0;
   }
 
   [data-type-role="control"],
@@ -314,40 +258,8 @@
     font-family: var(--type-font-sans);
     font-size: 0.75rem;
     font-weight: 500;
-    font-style: normal;
-    font-stretch: normal;
-    font-optical-sizing: auto;
-    font-variant-numeric: normal;
-    font-feature-settings: normal;
-    line-height: var(--_type-leading);
-    letter-spacing: normal;
-    text-transform: none;
-    text-decoration: none;
-    text-wrap: wrap;
     text-box-trim: trim-both;
     text-box-edge: cap alphabetic;
-    margin-block: 0;
-  }
-
-  [data-type-scope]:not([data-type-scope="app"]) [data-type-role="control"],
-  [data-type-scope]:not([data-type-scope="app"])[data-type-role="control"] {
-    --_type-leading: revert-layer;
-    font-family: revert-layer;
-    font-size: revert-layer;
-    font-weight: revert-layer;
-    font-style: revert-layer;
-    font-stretch: revert-layer;
-    font-optical-sizing: revert-layer;
-    font-variant-numeric: revert-layer;
-    font-feature-settings: revert-layer;
-    line-height: revert-layer;
-    letter-spacing: revert-layer;
-    text-transform: revert-layer;
-    text-decoration: revert-layer;
-    text-wrap: revert-layer;
-    text-box-trim: revert-layer;
-    text-box-edge: revert-layer;
-    margin-block: revert-layer;
   }
 
   [data-type-role="kpi"],
@@ -360,40 +272,8 @@
     font-family: var(--type-font-sans);
     font-size: 1.25rem;
     font-weight: 600;
-    font-style: normal;
-    font-stretch: normal;
-    font-optical-sizing: auto;
     font-variant-numeric: tabular-nums;
-    font-feature-settings: normal;
-    line-height: var(--_type-leading);
     letter-spacing: -0.02em;
-    text-transform: none;
-    text-decoration: none;
-    text-wrap: wrap;
-    text-box-trim: none;
-    text-box-edge: auto;
-    margin-block: 0;
-  }
-
-  [data-type-scope]:not([data-type-scope="app"]) [data-type-role="kpi"],
-  [data-type-scope]:not([data-type-scope="app"])[data-type-role="kpi"] {
-    --_type-leading: revert-layer;
-    font-family: revert-layer;
-    font-size: revert-layer;
-    font-weight: revert-layer;
-    font-style: revert-layer;
-    font-stretch: revert-layer;
-    font-optical-sizing: revert-layer;
-    font-variant-numeric: revert-layer;
-    font-feature-settings: revert-layer;
-    line-height: revert-layer;
-    letter-spacing: revert-layer;
-    text-transform: revert-layer;
-    text-decoration: revert-layer;
-    text-wrap: revert-layer;
-    text-box-trim: revert-layer;
-    text-box-edge: revert-layer;
-    margin-block: revert-layer;
   }
 
   [data-type-role="mono-xs"],
@@ -406,40 +286,8 @@
     font-family: var(--type-font-mono);
     font-size: 0.625rem;
     font-weight: 500;
-    font-style: normal;
-    font-stretch: normal;
-    font-optical-sizing: auto;
     font-variant-numeric: tabular-nums;
-    font-feature-settings: normal;
-    line-height: var(--_type-leading);
-    letter-spacing: normal;
-    text-transform: none;
-    text-decoration: none;
     text-wrap: nowrap;
-    text-box-trim: none;
-    text-box-edge: auto;
-    margin-block: 0;
-  }
-
-  [data-type-scope]:not([data-type-scope="app"]) [data-type-role="mono-xs"],
-  [data-type-scope]:not([data-type-scope="app"])[data-type-role="mono-xs"] {
-    --_type-leading: revert-layer;
-    font-family: revert-layer;
-    font-size: revert-layer;
-    font-weight: revert-layer;
-    font-style: revert-layer;
-    font-stretch: revert-layer;
-    font-optical-sizing: revert-layer;
-    font-variant-numeric: revert-layer;
-    font-feature-settings: revert-layer;
-    line-height: revert-layer;
-    letter-spacing: revert-layer;
-    text-transform: revert-layer;
-    text-decoration: revert-layer;
-    text-wrap: revert-layer;
-    text-box-trim: revert-layer;
-    text-box-edge: revert-layer;
-    margin-block: revert-layer;
   }
 
   [data-type-role="nano"],
@@ -452,40 +300,10 @@
     font-family: var(--type-font-sans);
     font-size: 0.625rem;
     font-weight: 500;
-    font-style: normal;
-    font-stretch: normal;
-    font-optical-sizing: auto;
     font-variant-numeric: tabular-nums;
-    font-feature-settings: normal;
-    line-height: var(--_type-leading);
-    letter-spacing: normal;
-    text-transform: none;
-    text-decoration: none;
     text-wrap: nowrap;
     text-box-trim: trim-both;
     text-box-edge: cap alphabetic;
-    margin-block: 0;
-  }
-
-  [data-type-scope]:not([data-type-scope="app"]) [data-type-role="nano"],
-  [data-type-scope]:not([data-type-scope="app"])[data-type-role="nano"] {
-    --_type-leading: revert-layer;
-    font-family: revert-layer;
-    font-size: revert-layer;
-    font-weight: revert-layer;
-    font-style: revert-layer;
-    font-stretch: revert-layer;
-    font-optical-sizing: revert-layer;
-    font-variant-numeric: revert-layer;
-    font-feature-settings: revert-layer;
-    line-height: revert-layer;
-    letter-spacing: revert-layer;
-    text-transform: revert-layer;
-    text-decoration: revert-layer;
-    text-wrap: revert-layer;
-    text-box-trim: revert-layer;
-    text-box-edge: revert-layer;
-    margin-block: revert-layer;
   }
 
   [data-type-role="panel-title"],
@@ -498,40 +316,7 @@
     font-family: var(--type-font-heading);
     font-size: 0.75rem;
     font-weight: 600;
-    font-style: normal;
-    font-stretch: normal;
-    font-optical-sizing: auto;
-    font-variant-numeric: normal;
-    font-feature-settings: normal;
-    line-height: var(--_type-leading);
     letter-spacing: -0.01em;
-    text-transform: none;
-    text-decoration: none;
-    text-wrap: wrap;
-    text-box-trim: none;
-    text-box-edge: auto;
-    margin-block: 0;
-  }
-
-  [data-type-scope]:not([data-type-scope="app"]) [data-type-role="panel-title"],
-  [data-type-scope]:not([data-type-scope="app"])[data-type-role="panel-title"] {
-    --_type-leading: revert-layer;
-    font-family: revert-layer;
-    font-size: revert-layer;
-    font-weight: revert-layer;
-    font-style: revert-layer;
-    font-stretch: revert-layer;
-    font-optical-sizing: revert-layer;
-    font-variant-numeric: revert-layer;
-    font-feature-settings: revert-layer;
-    line-height: revert-layer;
-    letter-spacing: revert-layer;
-    text-transform: revert-layer;
-    text-decoration: revert-layer;
-    text-wrap: revert-layer;
-    text-box-trim: revert-layer;
-    text-box-edge: revert-layer;
-    margin-block: revert-layer;
   }
 
   [data-type-scope="docs"] [data-type-role="nav-item"],
@@ -540,43 +325,6 @@
     font-family: var(--type-font-sans);
     font-size: 0.75rem;
     font-weight: 500;
-    font-style: normal;
-    font-stretch: normal;
-    font-optical-sizing: auto;
-    font-variant-numeric: normal;
-    font-feature-settings: normal;
-    line-height: var(--_type-leading);
-    letter-spacing: normal;
-    text-transform: none;
-    text-decoration: none;
-    text-wrap: wrap;
-    text-box-trim: none;
-    text-box-edge: auto;
-    margin-block: 0;
-  }
-
-  [data-type-scope="docs"]
-    [data-type-scope]:not([data-type-scope="docs"])
-    [data-type-role="nav-item"],
-  [data-type-scope="docs"]
-    [data-type-scope]:not([data-type-scope="docs"])[data-type-role="nav-item"] {
-    --_type-leading: revert-layer;
-    font-family: revert-layer;
-    font-size: revert-layer;
-    font-weight: revert-layer;
-    font-style: revert-layer;
-    font-stretch: revert-layer;
-    font-optical-sizing: revert-layer;
-    font-variant-numeric: revert-layer;
-    font-feature-settings: revert-layer;
-    line-height: revert-layer;
-    letter-spacing: revert-layer;
-    text-transform: revert-layer;
-    text-decoration: revert-layer;
-    text-wrap: revert-layer;
-    text-box-trim: revert-layer;
-    text-box-edge: revert-layer;
-    margin-block: revert-layer;
   }
 
   [data-type-scope="docs"] [data-type-role="nav-section"],
@@ -585,45 +333,8 @@
     font-family: var(--type-font-sans);
     font-size: 0.75rem;
     font-weight: 600;
-    font-style: normal;
-    font-stretch: normal;
-    font-optical-sizing: auto;
-    font-variant-numeric: normal;
-    font-feature-settings: normal;
-    line-height: var(--_type-leading);
-    letter-spacing: normal;
-    text-transform: none;
-    text-decoration: none;
-    text-wrap: wrap;
     text-box-trim: trim-both;
     text-box-edge: cap alphabetic;
-    margin-block: 0;
-  }
-
-  [data-type-scope="docs"]
-    [data-type-scope]:not([data-type-scope="docs"])
-    [data-type-role="nav-section"],
-  [data-type-scope="docs"]
-    [data-type-scope]:not(
-      [data-type-scope="docs"]
-    )[data-type-role="nav-section"] {
-    --_type-leading: revert-layer;
-    font-family: revert-layer;
-    font-size: revert-layer;
-    font-weight: revert-layer;
-    font-style: revert-layer;
-    font-stretch: revert-layer;
-    font-optical-sizing: revert-layer;
-    font-variant-numeric: revert-layer;
-    font-feature-settings: revert-layer;
-    line-height: revert-layer;
-    letter-spacing: revert-layer;
-    text-transform: revert-layer;
-    text-decoration: revert-layer;
-    text-wrap: revert-layer;
-    text-box-trim: revert-layer;
-    text-box-edge: revert-layer;
-    margin-block: revert-layer;
   }
 
   [data-type-scope="docs"] [data-type-role="toc-item"],
@@ -631,44 +342,6 @@
     --_type-leading: 1.4;
     font-family: var(--type-font-sans);
     font-size: 0.75rem;
-    font-weight: 400;
-    font-style: normal;
-    font-stretch: normal;
-    font-optical-sizing: auto;
-    font-variant-numeric: normal;
-    font-feature-settings: normal;
-    line-height: var(--_type-leading);
-    letter-spacing: normal;
-    text-transform: none;
-    text-decoration: none;
-    text-wrap: wrap;
-    text-box-trim: none;
-    text-box-edge: auto;
-    margin-block: 0;
-  }
-
-  [data-type-scope="docs"]
-    [data-type-scope]:not([data-type-scope="docs"])
-    [data-type-role="toc-item"],
-  [data-type-scope="docs"]
-    [data-type-scope]:not([data-type-scope="docs"])[data-type-role="toc-item"] {
-    --_type-leading: revert-layer;
-    font-family: revert-layer;
-    font-size: revert-layer;
-    font-weight: revert-layer;
-    font-style: revert-layer;
-    font-stretch: revert-layer;
-    font-optical-sizing: revert-layer;
-    font-variant-numeric: revert-layer;
-    font-feature-settings: revert-layer;
-    line-height: revert-layer;
-    letter-spacing: revert-layer;
-    text-transform: revert-layer;
-    text-decoration: revert-layer;
-    text-wrap: revert-layer;
-    text-box-trim: revert-layer;
-    text-box-edge: revert-layer;
-    margin-block: revert-layer;
   }
 
   [data-type-scope="landing"] [data-type-role="display"],
@@ -677,45 +350,10 @@
     font-family: var(--type-font-display);
     font-size: clamp(1.375rem, calc(1.1678rem + 0.884svi), 1.875rem);
     font-weight: 600;
-    font-style: normal;
-    font-stretch: normal;
-    font-optical-sizing: auto;
-    font-variant-numeric: normal;
-    font-feature-settings: normal;
-    line-height: var(--_type-leading);
     letter-spacing: -0.03em;
-    text-transform: none;
-    text-decoration: none;
     text-wrap: balance;
     text-box-trim: trim-both;
     text-box-edge: cap alphabetic;
-    margin-block: 0;
-  }
-
-  [data-type-scope="landing"]
-    [data-type-scope]:not([data-type-scope="landing"])
-    [data-type-role="display"],
-  [data-type-scope="landing"]
-    [data-type-scope]:not(
-      [data-type-scope="landing"]
-    )[data-type-role="display"] {
-    --_type-leading: revert-layer;
-    font-family: revert-layer;
-    font-size: revert-layer;
-    font-weight: revert-layer;
-    font-style: revert-layer;
-    font-stretch: revert-layer;
-    font-optical-sizing: revert-layer;
-    font-variant-numeric: revert-layer;
-    font-feature-settings: revert-layer;
-    line-height: revert-layer;
-    letter-spacing: revert-layer;
-    text-transform: revert-layer;
-    text-decoration: revert-layer;
-    text-wrap: revert-layer;
-    text-box-trim: revert-layer;
-    text-box-edge: revert-layer;
-    margin-block: revert-layer;
   }
 
   [data-type-scope="landing"] [data-type-role="display-sm"],
@@ -724,45 +362,10 @@
     font-family: var(--type-font-display);
     font-size: clamp(1.125rem, calc(1.0214rem + 0.442svi), 1.375rem);
     font-weight: 600;
-    font-style: normal;
-    font-stretch: normal;
-    font-optical-sizing: auto;
-    font-variant-numeric: normal;
-    font-feature-settings: normal;
-    line-height: var(--_type-leading);
     letter-spacing: -0.02em;
-    text-transform: none;
-    text-decoration: none;
     text-wrap: balance;
     text-box-trim: trim-both;
     text-box-edge: cap alphabetic;
-    margin-block: 0;
-  }
-
-  [data-type-scope="landing"]
-    [data-type-scope]:not([data-type-scope="landing"])
-    [data-type-role="display-sm"],
-  [data-type-scope="landing"]
-    [data-type-scope]:not(
-      [data-type-scope="landing"]
-    )[data-type-role="display-sm"] {
-    --_type-leading: revert-layer;
-    font-family: revert-layer;
-    font-size: revert-layer;
-    font-weight: revert-layer;
-    font-style: revert-layer;
-    font-stretch: revert-layer;
-    font-optical-sizing: revert-layer;
-    font-variant-numeric: revert-layer;
-    font-feature-settings: revert-layer;
-    line-height: revert-layer;
-    letter-spacing: revert-layer;
-    text-transform: revert-layer;
-    text-decoration: revert-layer;
-    text-wrap: revert-layer;
-    text-box-trim: revert-layer;
-    text-box-edge: revert-layer;
-    margin-block: revert-layer;
   }
 
   [data-type-scope="landing"] [data-type-role="hand-note"],
@@ -770,46 +373,7 @@
     --_type-leading: 1.25;
     font-family: var(--type-font-caveat);
     font-size: 1rem;
-    font-weight: 400;
-    font-style: normal;
-    font-stretch: normal;
-    font-optical-sizing: auto;
-    font-variant-numeric: normal;
-    font-feature-settings: normal;
-    line-height: var(--_type-leading);
     letter-spacing: 0.02em;
-    text-transform: none;
-    text-decoration: none;
-    text-wrap: wrap;
-    text-box-trim: none;
-    text-box-edge: auto;
-    margin-block: 0;
-  }
-
-  [data-type-scope="landing"]
-    [data-type-scope]:not([data-type-scope="landing"])
-    [data-type-role="hand-note"],
-  [data-type-scope="landing"]
-    [data-type-scope]:not(
-      [data-type-scope="landing"]
-    )[data-type-role="hand-note"] {
-    --_type-leading: revert-layer;
-    font-family: revert-layer;
-    font-size: revert-layer;
-    font-weight: revert-layer;
-    font-style: revert-layer;
-    font-stretch: revert-layer;
-    font-optical-sizing: revert-layer;
-    font-variant-numeric: revert-layer;
-    font-feature-settings: revert-layer;
-    line-height: revert-layer;
-    letter-spacing: revert-layer;
-    text-transform: revert-layer;
-    text-decoration: revert-layer;
-    text-wrap: revert-layer;
-    text-box-trim: revert-layer;
-    text-box-edge: revert-layer;
-    margin-block: revert-layer;
   }
 
   [data-type-scope="landing"] [data-type-role="heroDisplay"],
@@ -818,45 +382,10 @@
     font-family: var(--type-font-display);
     font-size: clamp(1.75rem, calc(1.3356rem + 1.768svi), 2.75rem);
     font-weight: 600;
-    font-style: normal;
-    font-stretch: normal;
-    font-optical-sizing: auto;
-    font-variant-numeric: normal;
-    font-feature-settings: normal;
-    line-height: var(--_type-leading);
     letter-spacing: -0.035em;
-    text-transform: none;
-    text-decoration: none;
     text-wrap: balance;
     text-box-trim: trim-both;
     text-box-edge: cap alphabetic;
-    margin-block: 0;
-  }
-
-  [data-type-scope="landing"]
-    [data-type-scope]:not([data-type-scope="landing"])
-    [data-type-role="heroDisplay"],
-  [data-type-scope="landing"]
-    [data-type-scope]:not(
-      [data-type-scope="landing"]
-    )[data-type-role="heroDisplay"] {
-    --_type-leading: revert-layer;
-    font-family: revert-layer;
-    font-size: revert-layer;
-    font-weight: revert-layer;
-    font-style: revert-layer;
-    font-stretch: revert-layer;
-    font-optical-sizing: revert-layer;
-    font-variant-numeric: revert-layer;
-    font-feature-settings: revert-layer;
-    line-height: revert-layer;
-    letter-spacing: revert-layer;
-    text-transform: revert-layer;
-    text-decoration: revert-layer;
-    text-wrap: revert-layer;
-    text-box-trim: revert-layer;
-    text-box-edge: revert-layer;
-    margin-block: revert-layer;
   }
 
   [data-type-scope="landing"] [data-type-role="lead"],
@@ -864,22 +393,64 @@
     --_type-leading: 1.55;
     font-family: var(--type-font-sans);
     font-size: clamp(0.75rem, calc(0.6982rem + 0.221svi), 0.875rem);
-    font-weight: 400;
-    font-style: normal;
-    font-stretch: normal;
-    font-optical-sizing: auto;
-    font-variant-numeric: normal;
-    font-feature-settings: normal;
-    line-height: var(--_type-leading);
-    letter-spacing: normal;
-    text-transform: none;
-    text-decoration: none;
     text-wrap: pretty;
-    text-box-trim: none;
-    text-box-edge: auto;
-    margin-block: 0;
   }
 
+  [data-type-scope]:not([data-type-scope="app"]) [data-type-role="control"],
+  [data-type-scope]:not([data-type-scope="app"])[data-type-role="control"],
+  [data-type-scope]:not([data-type-scope="app"]) [data-type-role="kpi"],
+  [data-type-scope]:not([data-type-scope="app"])[data-type-role="kpi"],
+  [data-type-scope]:not([data-type-scope="app"]) [data-type-role="mono-xs"],
+  [data-type-scope]:not([data-type-scope="app"])[data-type-role="mono-xs"],
+  [data-type-scope]:not([data-type-scope="app"]) [data-type-role="nano"],
+  [data-type-scope]:not([data-type-scope="app"])[data-type-role="nano"],
+  [data-type-scope]:not([data-type-scope="app"]) [data-type-role="panel-title"],
+  [data-type-scope]:not([data-type-scope="app"])[data-type-role="panel-title"],
+  [data-type-scope="docs"]
+    [data-type-scope]:not([data-type-scope="docs"])
+    [data-type-role="nav-item"],
+  [data-type-scope="docs"]
+    [data-type-scope]:not([data-type-scope="docs"])[data-type-role="nav-item"],
+  [data-type-scope="docs"]
+    [data-type-scope]:not([data-type-scope="docs"])
+    [data-type-role="nav-section"],
+  [data-type-scope="docs"]
+    [data-type-scope]:not(
+      [data-type-scope="docs"]
+    )[data-type-role="nav-section"],
+  [data-type-scope="docs"]
+    [data-type-scope]:not([data-type-scope="docs"])
+    [data-type-role="toc-item"],
+  [data-type-scope="docs"]
+    [data-type-scope]:not([data-type-scope="docs"])[data-type-role="toc-item"],
+  [data-type-scope="landing"]
+    [data-type-scope]:not([data-type-scope="landing"])
+    [data-type-role="display"],
+  [data-type-scope="landing"]
+    [data-type-scope]:not(
+      [data-type-scope="landing"]
+    )[data-type-role="display"],
+  [data-type-scope="landing"]
+    [data-type-scope]:not([data-type-scope="landing"])
+    [data-type-role="display-sm"],
+  [data-type-scope="landing"]
+    [data-type-scope]:not(
+      [data-type-scope="landing"]
+    )[data-type-role="display-sm"],
+  [data-type-scope="landing"]
+    [data-type-scope]:not([data-type-scope="landing"])
+    [data-type-role="hand-note"],
+  [data-type-scope="landing"]
+    [data-type-scope]:not(
+      [data-type-scope="landing"]
+    )[data-type-role="hand-note"],
+  [data-type-scope="landing"]
+    [data-type-scope]:not([data-type-scope="landing"])
+    [data-type-role="heroDisplay"],
+  [data-type-scope="landing"]
+    [data-type-scope]:not(
+      [data-type-scope="landing"]
+    )[data-type-role="heroDisplay"],
   [data-type-scope="landing"]
     [data-type-scope]:not([data-type-scope="landing"])
     [data-type-role="lead"],

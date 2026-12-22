@@ -1,10 +1,5 @@
 /* Optional Tailwind v4 Adapter — Color Engine v1.6 */
 @theme inline {
-  /* Lock out arbitrary Tailwind color palettes (bg-zinc-*, text-slate-*) */
-  --color-*: initial;
-  --color-transparent: transparent;
-  --color-current: currentColor;
-
   /* Semantic Shared Floor */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
