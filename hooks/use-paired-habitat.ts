@@ -4,6 +4,8 @@ import * as React from "react"
 import type { TrackFrameResult } from "@/core"
 import { useEaseStore, useEaseStoreApi } from "./use-ease-store"
 import { useTransitionTrack } from "./use-transition-track"
+import { useCompareTileClock } from "./compare-tile-clock-context"
+import { trackRegistry } from "@/core"
 
 export interface UsePairedHabitatOptions {
   enterTrackId: string
@@ -33,6 +35,8 @@ export function usePairedHabitat({
   compareItemId,
 }: UsePairedHabitatOptions) {
   const store = useEaseStoreApi()
+  const tileClock = useCompareTileClock()
+  const [localIsPlaying, setLocalIsPlaying] = React.useState(false)
   const focusedTrackId = useEaseStore((s) => s.focusedTrackId)
   const isSolo = useEaseStore((s) => s.isSolo)
   const interactionMode = useEaseStore((s) => s.interactionMode)
@@ -80,7 +84,7 @@ export function usePairedHabitat({
   // Solo retention: only keep mounted when solo is active in scrub mode
   const isEffectiveSolo = isSolo && interactionMode === "scrub"
   const shouldForceMount = compareItemId
-    ? playbackState !== "idle"
+    ? playbackState !== "idle" || localIsPlaying
     : baseForceMount || (isFocused && isEffectiveSolo)
 
   const [isOpen, setIsOpen] = React.useState(() => {
@@ -201,14 +205,46 @@ export function usePairedHabitat({
       }
     })
 
+    const unsubLocalPlaying =
+      compareItemId && tileClock
+        ? tileClock.subscribeLocalPlaying((playing) => {
+            setLocalIsPlaying(playing)
+            if (!playing && tileClock.getActiveClock() === "local") {
+              const localTrackId = tileClock.getLocalTrackId()
+              if (localTrackId === exitTrackId) {
+                setIsOpen(false)
+              } else if (localTrackId === enterTrackId) {
+                setIsOpen(true)
+              }
+            }
+          })
+        : null
+
     return () => {
       unsubStore()
       unsubConductor()
+      unsubLocalPlaying?.()
     }
-  }, [store, enterTrackId, exitTrackId, compareItemId])
+  }, [store, tileClock, enterTrackId, exitTrackId, compareItemId])
+
+  const computeLocalDuration = React.useCallback(
+    (targetTrackId: string): number => {
+      const state = store.getState()
+      const track = trackRegistry.get(targetTrackId)
+      if (!track) return 300
+      const channels = state.trackBindings[targetTrackId] ?? track.channels
+      const maxD = Math.max(0, ...channels.map((c) => c.durationMs + c.delayMs))
+      return maxD > 0 ? maxD : 300
+    },
+    [store]
+  )
 
   const open = React.useCallback(() => {
     setIsOpen(true)
+    if (compareItemId && tileClock) {
+      tileClock.playLocal(enterTrackId, computeLocalDuration(enterTrackId))
+      return
+    }
     if (compareItemId) {
       const state = store.getState()
       const item = state.compareQueue.find((i) => i.id === compareItemId)
@@ -223,9 +259,13 @@ export function usePairedHabitat({
     } else {
       store.getState().triggerLive(enterTrackId)
     }
-  }, [store, enterTrackId, compareItemId])
+  }, [store, tileClock, enterTrackId, compareItemId, computeLocalDuration])
 
   const close = React.useCallback(() => {
+    if (compareItemId && tileClock) {
+      tileClock.playLocal(exitTrackId, computeLocalDuration(exitTrackId))
+      return
+    }
     if (compareItemId) {
       const state = store.getState()
       const item = state.compareQueue.find((i) => i.id === compareItemId)
@@ -241,7 +281,7 @@ export function usePairedHabitat({
       setIsOpen(false)
       store.getState().triggerLive(exitTrackId)
     }
-  }, [store, exitTrackId, compareItemId])
+  }, [store, tileClock, exitTrackId, compareItemId, computeLocalDuration])
 
   return {
     bindRef,

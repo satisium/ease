@@ -92,12 +92,8 @@ export function FlipWordsHabitat({
     setPrevIndex(wordIndex)
     setWordIndex(next)
 
-    if (compareItemId) {
-      store.getState().playScoped()
-    } else {
-      triggerLive()
-    }
-  }, [wordIndex, compareItemId, store, triggerLive])
+    triggerLive()
+  }, [wordIndex, triggerLive])
 
   return (
     <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-background select-none">

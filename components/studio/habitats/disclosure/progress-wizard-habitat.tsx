@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import type { TrackFrameResult } from "@/core"
-import { useEaseStoreApi } from "@/hooks/use-ease-store"
 import { useTransitionTrack } from "@/hooks/use-transition-track"
 
 export interface ProgressWizardHabitatProps {
@@ -33,7 +32,6 @@ const WIZARD_STEPS = [
 export function ProgressWizardHabitat({
   compareItemId,
 }: ProgressWizardHabitatProps = {}) {
-  const store = useEaseStoreApi()
   const [stepIndex, setStepIndex] = React.useState<number>(0)
   const fromStepRef = React.useRef<number>(0)
   const toStepRef = React.useRef<number>(1)
@@ -79,12 +77,8 @@ export function ProgressWizardHabitat({
     toStepRef.current = next
     setStepIndex(next)
 
-    if (compareItemId) {
-      store.getState().playScoped()
-    } else {
-      triggerLive()
-    }
-  }, [stepIndex, compareItemId, store, triggerLive])
+    triggerLive()
+  }, [stepIndex, triggerLive])
 
   const handleBack = React.useCallback(() => {
     if (stepIndex === 0) return
@@ -93,19 +87,15 @@ export function ProgressWizardHabitat({
     toStepRef.current = prev
     setStepIndex(prev)
 
-    if (compareItemId) {
-      store.getState().playScoped()
-    } else {
-      triggerLive()
-    }
-  }, [stepIndex, compareItemId, store, triggerLive])
+    triggerLive()
+  }, [stepIndex, triggerLive])
 
   const currentStep = WIZARD_STEPS[stepIndex]
 
   return (
     <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-background select-none">
       <div className="relative flex h-full w-full items-center justify-center rounded-2xl bg-background p-6">
-        <div className="flex w-full max-w-[300px] flex-col gap-4">
+        <div className="flex w-full max-w-75 flex-col gap-4">
           {/* Header Progress Counter */}
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between">
@@ -146,7 +136,7 @@ export function ProgressWizardHabitat({
             >
               {WIZARD_STEPS.map((step) => (
                 <div key={step.id} className="w-full shrink-0 px-0.5">
-                  <div className="flex h-[88px] flex-col justify-between rounded-xl bg-secondary p-3.5">
+                  <div className="flex h-22 flex-col justify-between rounded-xl bg-secondary p-3.5">
                     <div>
                       <h4
                         data-type-role="panel-title"
@@ -193,7 +183,7 @@ export function ProgressWizardHabitat({
               onClick={handleNext}
               aria-label="Next wizard step"
               data-type-role="panel-title"
-              className="inline-flex h-8 cursor-pointer items-center justify-center rounded-lg bg-foreground px-3.5 font-medium text-background transition-opacity hover:opacity-90 active:scale-95"
+              className="inline-flex h-8 cursor-pointer items-center justify-center rounded-lg bg-primary px-3.5 font-medium text-primary-foreground transition-opacity hover:opacity-90 active:scale-95"
             >
               {stepIndex === 2 ? "Finish" : "Continue"}
             </button>

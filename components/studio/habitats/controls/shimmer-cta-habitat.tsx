@@ -4,7 +4,6 @@ import * as React from "react"
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type { TrackFrameResult } from "@/core"
-import { useEaseStoreApi } from "@/hooks/use-ease-store"
 import { useTransitionTrack } from "@/hooks/use-transition-track"
 
 export interface ShimmerCtaHabitatProps {
@@ -14,8 +13,6 @@ export interface ShimmerCtaHabitatProps {
 export function ShimmerCtaHabitat({
   compareItemId,
 }: ShimmerCtaHabitatProps = {}) {
-  const store = useEaseStoreApi()
-
   const btnRef = React.useRef<HTMLButtonElement>(null)
   const shimmerRef = React.useRef<HTMLSpanElement>(null)
   const arrowOutRef = React.useRef<HTMLSpanElement>(null)
@@ -66,11 +63,7 @@ export function ShimmerCtaHabitat({
   })
 
   const handleClick = () => {
-    if (compareItemId) {
-      store.getState().playScoped()
-    } else {
-      triggerLive()
-    }
+    triggerLive()
   }
 
   return (
@@ -82,7 +75,7 @@ export function ShimmerCtaHabitat({
           onClick={handleClick}
           aria-label="Get started CTA button"
           data-type-role="panel-title"
-          className="tactile-sheen relative inline-flex h-10 cursor-pointer items-center gap-2 overflow-hidden rounded-xl bg-foreground px-4 font-medium text-background will-change-transform select-none active:scale-98"
+          className="tactile-sheen relative inline-flex h-10 cursor-pointer items-center gap-2 overflow-hidden rounded-xl bg-primary px-4 font-medium text-primary-foreground will-change-transform select-none active:scale-98"
         >
           {/* Shimmer Overlay */}
           <span
@@ -94,10 +87,10 @@ export function ShimmerCtaHabitat({
           />
 
           {/* Action Label */}
-          <span className="relative z-10">Get Started</span>
+          <span className="relative surface-z-raised">Get Started</span>
 
           {/* Double Arrow Swap Slot */}
-          <div className="relative z-10 flex size-4 items-center justify-center overflow-hidden">
+          <div className="relative surface-z-raised flex size-4 items-center justify-center overflow-hidden">
             <span
               ref={arrowOutRef}
               className="absolute inset-0 flex items-center justify-center will-change-transform"

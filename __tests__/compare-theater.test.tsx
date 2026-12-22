@@ -266,6 +266,54 @@ describe("Phase D Step D-1: Compare Theater, Duel Tiles & Habitat compareItemId"
     expect(storeApi!.getState().getActiveCurve().id).toBe(snappySpring.id)
   })
 
+  it("clicking inside one CompareTile plays only that tile locally without affecting sibling tiles or the global scrubber", () => {
+    let storeApi: ReturnType<typeof useEaseStoreApi>
+
+    function TestHarness() {
+      storeApi = useEaseStoreApi()
+      return <CompareTheater />
+    }
+
+    render(
+      <MotionConfig reducedMotion="always">
+        <EaseStoreProvider>
+          <TestHarness />
+        </EaseStoreProvider>
+      </MotionConfig>
+    )
+
+    act(() => {
+      storeApi.setState({
+        mode: "compare",
+        compareQueue: [tile1, tile2],
+        globalCompareTarget: { trackId: "dialog:open", channelId: "all" },
+      })
+    })
+
+    const openButtons = screen.getAllByLabelText("Open modal dialog")
+    expect(openButtons.length).toBe(2)
+
+    // Interact with Tile 1 only
+    act(() => {
+      fireEvent.click(openButtons[0])
+    })
+
+    // Global clock/scrubber and globalCompareTarget must stay completely untouched
+    expect(storeApi!.getState().playbackState).toBe("idle")
+    expect(storeApi!.getState().globalCompareTarget.trackId).toBe("dialog:open")
+
+    // Only Tile 1's dialog opens; Tile 2 remains closed
+    const dialogs = screen.getAllByRole("dialog", { name: "Edit Profile" })
+    expect(dialogs.length).toBe(1)
+
+    // Trigger All still plays globally across synced tiles
+    const triggerAllBtn = screen.getByLabelText("Trigger all compare tiles")
+    act(() => {
+      fireEvent.click(triggerAllBtn)
+    })
+    expect(storeApi!.getState().playbackState).toBe("playing")
+  })
+
   it("selecting Primitives in CompareDock renders PrimitivesXRay inside every Duel tile without duplicate internal filter bars", () => {
     let storeApi: ReturnType<typeof useEaseStoreApi>
 

@@ -148,11 +148,7 @@ export function MorphButtonHabitat({
 
   const handleClick = () => {
     cancelAutoSettle()
-    if (compareItemId) {
-      store.getState().playScoped()
-    } else {
-      triggerLive()
-    }
+    triggerLive()
   }
 
   // Live Auto-Settle Back to "Deploy Changes" (Non-Intrusive to Scrub/Compare)
@@ -202,7 +198,7 @@ export function MorphButtonHabitat({
           onClick={handleClick}
           aria-label="Deploy changes status button"
           data-type-role="panel-title"
-          className="tactile-sheen relative inline-flex h-10 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-foreground font-medium text-background will-change-transform select-none active:scale-98"
+          className="tactile-sheen relative inline-flex h-10 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-primary font-medium text-primary-foreground will-change-transform select-none active:scale-98"
           style={{ width: "138px" }}
         >
           {/* Stage 1: Deploy Changes */}

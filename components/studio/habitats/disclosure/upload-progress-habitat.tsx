@@ -4,7 +4,6 @@ import * as React from "react"
 import { Upload01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type { TrackFrameResult } from "@/core"
-import { useEaseStoreApi } from "@/hooks/use-ease-store"
 import { useTransitionTrack } from "@/hooks/use-transition-track"
 
 export interface UploadProgressHabitatProps {
@@ -14,7 +13,6 @@ export interface UploadProgressHabitatProps {
 export function UploadProgressHabitat({
   compareItemId,
 }: UploadProgressHabitatProps = {}) {
-  const store = useEaseStoreApi()
   const fillRef = React.useRef<HTMLDivElement | null>(null)
   const shimmerRef = React.useRef<HTMLDivElement | null>(null)
   const pctRef = React.useRef<HTMLSpanElement | null>(null)
@@ -44,17 +42,13 @@ export function UploadProgressHabitat({
   })
 
   const handleTrigger = React.useCallback(() => {
-    if (compareItemId) {
-      store.getState().playScoped()
-    } else {
-      triggerLive()
-    }
-  }, [compareItemId, store, triggerLive])
+    triggerLive()
+  }, [triggerLive])
 
   return (
     <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-background select-none">
       <div className="relative flex h-full w-full items-center justify-center rounded-2xl bg-background p-6">
-        <div className="flex w-full max-w-[296px] flex-col items-center gap-3.5">
+        <div className="flex w-full max-w-74 flex-col items-center gap-3.5">
           {/* File Card */}
           <div className="w-full rounded-xl bg-secondary p-3.5">
             {/* Top row */}
@@ -107,7 +101,7 @@ export function UploadProgressHabitat({
             onClick={handleTrigger}
             aria-label="Start upload progress"
             data-type-role="panel-title"
-            className="inline-flex h-8.5 cursor-pointer items-center justify-center rounded-lg bg-foreground px-3.5 font-medium text-background transition-opacity hover:opacity-90 active:scale-95"
+            className="inline-flex h-8.5 cursor-pointer items-center justify-center rounded-lg bg-primary px-3.5 font-medium text-primary-foreground transition-opacity hover:opacity-90 active:scale-95"
           >
             Start Upload
           </button>
