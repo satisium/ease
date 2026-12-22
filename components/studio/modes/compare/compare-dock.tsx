@@ -173,7 +173,7 @@ export function CompareDock() {
               initial="initial"
               animate="animate"
               exit={env.NODE_ENV === "test" ? undefined : "exit"}
-              className="absolute bottom-full left-0 z-50 mb-2 no-scrollbar flex max-h-[300px] w-48 origin-bottom-left flex-col gap-0.5 overflow-y-auto rounded-xl bg-popover p-1 surface-drop-xl select-none"
+              className="absolute bottom-full left-0 surface-z-popover mb-2 no-scrollbar flex max-h-72 w-48 origin-bottom-left flex-col gap-0.5 overflow-y-auto rounded-xl bg-popover p-1 surface-drop-xl select-none"
             >
               <span className="sr-only">Components</span>
               {/* Featured Lab / Primitives block */}
@@ -317,7 +317,7 @@ export function CompareDock() {
               onClick={() => setGlobalCompareTarget({ trackId: enterTrackId })}
               data-type-role="control"
               className={cn(
-                "relative z-10 flex h-6 cursor-pointer items-center rounded-md px-2 motion-instant outline-none",
+                "relative surface-z-raised flex h-6 cursor-pointer items-center rounded-md px-2 motion-instant outline-none",
                 isEntranceActive
                   ? "font-semibold text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -330,7 +330,7 @@ export function CompareDock() {
                   className="absolute inset-0 rounded-md bg-background"
                 />
               )}
-              <span className="relative z-20">In</span>
+              <span className="relative surface-z-sticky">In</span>
             </button>
             <button
               type="button"
@@ -340,7 +340,7 @@ export function CompareDock() {
               onClick={() => setGlobalCompareTarget({ trackId: exitTrackId })}
               data-type-role="control"
               className={cn(
-                "relative z-10 flex h-6 cursor-pointer items-center rounded-md px-2 motion-instant outline-none",
+                "relative surface-z-raised flex h-6 cursor-pointer items-center rounded-md px-2 motion-instant outline-none",
                 !isEntranceActive
                   ? "font-semibold text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -353,7 +353,7 @@ export function CompareDock() {
                   className="absolute inset-0 rounded-md bg-background"
                 />
               )}
-              <span className="relative z-20">Out</span>
+              <span className="relative surface-z-sticky">Out</span>
             </button>
           </div>
         </LayoutGroup>
@@ -395,7 +395,7 @@ export function CompareDock() {
               initial="initial"
               animate="animate"
               exit={env.NODE_ENV === "test" ? undefined : "exit"}
-              className="absolute bottom-full left-0 z-50 mb-2 flex w-44 origin-bottom-left flex-col gap-0.5 rounded-xl bg-popover p-1 surface-drop-xl select-none"
+              className="absolute bottom-full left-0 surface-z-popover mb-2 flex w-48 origin-bottom-left flex-col gap-0.5 rounded-xl bg-popover p-1 surface-drop-xl select-none"
             >
               <span
                 data-type-role="nano"
@@ -411,18 +411,18 @@ export function CompareDock() {
                 }}
                 data-type-role="control"
                 className={cn(
-                  "flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1 text-left motion-instant",
+                  "flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-2 py-1 text-left motion-instant",
                   globalCompareTarget.channelId === "all"
                     ? "bg-secondary font-medium text-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
                 aria-label="Target all channels"
               >
-                <span>All Channels</span>
+                <span className="truncate whitespace-nowrap">All Channels</span>
                 {globalCompareTarget.channelId === "all" && (
                   <HugeiconsIcon
                     icon={CheckmarkCircle02Icon}
-                    className="size-3 text-foreground"
+                    className="size-3 shrink-0 text-foreground"
                   />
                 )}
               </button>
@@ -439,18 +439,20 @@ export function CompareDock() {
                     }}
                     data-type-role="control"
                     className={cn(
-                      "flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1 text-left motion-instant",
+                      "flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-2 py-1 text-left motion-instant",
                       isSelected
                         ? "bg-secondary font-medium text-foreground"
                         : "text-muted-foreground hover:bg-muted hover:text-foreground"
                     )}
                     aria-label={`Target ${ch.label} channel`}
                   >
-                    <span>{ch.label}</span>
+                    <span className="truncate whitespace-nowrap">
+                      {ch.label}
+                    </span>
                     {isSelected && (
                       <HugeiconsIcon
                         icon={CheckmarkCircle02Icon}
-                        className="size-3 text-foreground"
+                        className="size-3 shrink-0 text-foreground"
                       />
                     )}
                   </button>
@@ -472,7 +474,7 @@ export function CompareDock() {
         aria-label="Trigger all compare tiles"
         data-type-role="panel-title"
         className={cn(
-          "flex h-7 cursor-pointer items-center rounded-lg bg-secondary px-3 font-medium text-foreground motion-instant hover:bg-foreground hover:text-background",
+          "flex h-7 cursor-pointer items-center rounded-lg bg-secondary px-3 font-medium text-foreground motion-instant hover:bg-primary hover:text-primary-foreground",
           "motion-press motion-micro"
         )}
       >
