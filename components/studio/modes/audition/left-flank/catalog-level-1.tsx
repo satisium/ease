@@ -465,8 +465,8 @@ export function CatalogLevel1() {
                         className={cn(
                           "group relative flex w-full cursor-pointer flex-col items-center rounded-xl p-1 motion-micro",
                           isSelected
-                            ? "tactile-sheen-subtle bg-secondary text-foreground"
-                            : "bg-muted text-muted-foreground hover:bg-secondary hover:text-foreground"
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-secondary text-muted-foreground hover:bg-accent hover:text-foreground"
                         )}
                       >
                         <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg bg-background p-2">
@@ -502,7 +502,7 @@ export function CatalogLevel1() {
                         }}
                         aria-label={`Delete ${v.name}`}
                         title={`Delete ${v.name}`}
-                        className="absolute top-2 left-2 z-10 flex size-4.5 cursor-pointer items-center justify-center rounded-sm bg-background text-muted-foreground opacity-0 motion-instant group-hover:opacity-100 hover:text-foreground"
+                        className="absolute top-2 left-2 surface-z-raised flex size-4.5 cursor-pointer items-center justify-center rounded-sm bg-background text-muted-foreground opacity-0 motion-instant group-hover:opacity-100 hover:text-foreground"
                       >
                         <HugeiconsIcon
                           icon={Delete02Icon}
@@ -519,7 +519,7 @@ export function CatalogLevel1() {
                         }}
                         aria-label={`Promote ${v.name} to root`}
                         title={`Promote ${v.name} to root`}
-                        className="absolute top-2 right-2 z-10 flex size-4.5 cursor-pointer items-center justify-center rounded-sm bg-background text-muted-foreground opacity-0 motion-instant group-hover:opacity-100 hover:text-foreground"
+                        className="absolute top-2 right-2 surface-z-raised flex size-4.5 cursor-pointer items-center justify-center rounded-sm bg-background text-muted-foreground opacity-0 motion-instant group-hover:opacity-100 hover:text-foreground"
                       >
                         <HugeiconsIcon
                           icon={ArrowUpRight01Icon}
