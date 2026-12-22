@@ -123,7 +123,7 @@ export function createCompareSlice(
       ctx.syncDuration()
     },
 
-    evaluateCompareItemFrame: (itemId, elapsedMs) => {
+    evaluateCompareItemFrame: (itemId, elapsedMs, overrideTrackId) => {
       const state = ctx.get()
       const item = state.compareQueue.find((i) => i.id === itemId)
       if (!item) return null
@@ -132,7 +132,10 @@ export function createCompareSlice(
         elapsedMs !== undefined
           ? elapsedMs
           : ctx.conductor.getSnapshot().elapsedMs
-      const trackId = item.overrideTrackId ?? state.globalCompareTarget.trackId
+      const trackId =
+        overrideTrackId ??
+        item.overrideTrackId ??
+        state.globalCompareTarget.trackId
       const track = (trackRegistry.get(trackId) ?? trackRegistry.list()[0])!
       const channels = state.trackBindings[track.id] ?? track.channels
       const targetChannelId =

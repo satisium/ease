@@ -155,36 +155,24 @@ export function TactileTogglesHabitat({
     switchDirRef.current = next ? 1 : -1
     activeControlRef.current = "switch"
     setSwitchOn(next)
-    if (compareItemId) {
-      store.getState().playScoped()
-    } else {
-      triggerLive()
-    }
-  }, [switchOn, compareItemId, store, triggerLive])
+    triggerLive()
+  }, [switchOn, triggerLive])
 
   const toggleCheck = React.useCallback(() => {
     const next = !checkOn
     checkDirRef.current = next ? 1 : -1
     activeControlRef.current = "check"
     setCheckOn(next)
-    if (compareItemId) {
-      store.getState().playScoped()
-    } else {
-      triggerLive()
-    }
-  }, [checkOn, compareItemId, store, triggerLive])
+    triggerLive()
+  }, [checkOn, triggerLive])
 
   const toggleLike = React.useCallback(() => {
     const next = !liked
     likeDirRef.current = next ? 1 : -1
     activeControlRef.current = "like"
     setLiked(next)
-    if (compareItemId) {
-      store.getState().playScoped()
-    } else {
-      triggerLive()
-    }
-  }, [liked, compareItemId, store, triggerLive])
+    triggerLive()
+  }, [liked, triggerLive])
 
   return (
     <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-background select-none">

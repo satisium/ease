@@ -83,12 +83,8 @@ export function ToastStackHabitat({
 
   const handleFire = React.useCallback(() => {
     setHeadIndex((prev) => (prev + 1) % 3)
-    if (compareItemId) {
-      store.getState().playScoped()
-    } else {
-      triggerLive()
-    }
-  }, [compareItemId, store, triggerLive])
+    triggerLive()
+  }, [triggerLive])
 
   // Smooth 120fps Hover Fan-Out / Collapse
   React.useEffect(() => {
@@ -166,14 +162,14 @@ export function ToastStackHabitat({
             ref={stackContainerRef}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
-            className="relative h-[88px] w-[288px]"
+            className="relative h-22 w-72"
           >
             {/* Invisible Hover Bridge (Prevents Hover Drop Across 6px Gaps) */}
             <div
               aria-hidden="true"
               className={
                 isHovered
-                  ? "pointer-events-auto absolute right-0 bottom-0 left-0 z-0 h-[210px]"
+                  ? "pointer-events-auto absolute right-0 bottom-0 left-0 z-0 h-52.5"
                   : "pointer-events-none absolute inset-0 z-0"
               }
             />
@@ -230,7 +226,7 @@ export function ToastStackHabitat({
             onClick={handleFire}
             aria-label="Send notification toast"
             data-type-role="panel-title"
-            className="inline-flex h-8.5 cursor-pointer items-center justify-center rounded-lg bg-foreground px-3.5 font-medium text-background transition-opacity hover:opacity-90 active:scale-95"
+            className="inline-flex h-8.5 cursor-pointer items-center justify-center rounded-lg bg-primary px-3.5 font-medium text-primary-foreground transition-opacity hover:opacity-90 active:scale-95"
           >
             Send Toast
           </button>

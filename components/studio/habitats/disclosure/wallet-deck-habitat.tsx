@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import type { TrackFrameResult } from "@/core"
-import { useEaseStoreApi } from "@/hooks/use-ease-store"
 import { useTransitionTrack } from "@/hooks/use-transition-track"
 
 export interface WalletDeckHabitatProps {
@@ -39,7 +38,6 @@ const CARDS = [
 export function WalletDeckHabitat({
   compareItemId,
 }: WalletDeckHabitatProps = {}) {
-  const store = useEaseStoreApi()
   const [activeIndex, setActiveIndex] = React.useState<number>(0)
   const deckContainerRef = React.useRef<HTMLDivElement | null>(null)
 
@@ -93,19 +91,15 @@ export function WalletDeckHabitat({
 
   const handleNext = React.useCallback(() => {
     setActiveIndex((prev) => (prev + 1) % 3)
-    if (compareItemId) {
-      store.getState().playScoped()
-    } else {
-      triggerLive()
-    }
-  }, [compareItemId, store, triggerLive])
+    triggerLive()
+  }, [triggerLive])
 
   return (
     <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-background select-none">
       <div className="relative flex h-full w-full items-center justify-center rounded-2xl bg-background p-6">
         <div className="flex flex-col items-center gap-5">
           {/* Deck Container */}
-          <div ref={deckContainerRef} className="relative h-[168px] w-[252px]">
+          <div ref={deckContainerRef} className="relative h-42 w-63">
             {[0, 1, 2].map((slot) => {
               const card = CARDS[(activeIndex + slot) % 3]!
               return (
@@ -122,7 +116,7 @@ export function WalletDeckHabitat({
                           ? "translate3d(0px, 10px, 0px) scale(0.94)"
                           : "translate3d(0px, 20px, 0px) scale(0.88)",
                   }}
-                  className={`absolute top-0 left-0 flex h-[146px] w-[252px] cursor-pointer flex-col justify-between rounded-xl p-4 will-change-transform ${card.bgClass}`}
+                  className={`absolute top-0 left-0 flex h-36.5 w-63 cursor-pointer flex-col justify-between rounded-xl p-4 will-change-transform ${card.bgClass}`}
                 >
                   <div className="flex items-center justify-between">
                     <span

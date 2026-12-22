@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import type { TrackFrameResult } from "@/core"
-import { useEaseStoreApi } from "@/hooks/use-ease-store"
 import { useTransitionTrack } from "@/hooks/use-transition-track"
 
 interface OtpShakeHabitatProps {
@@ -10,7 +9,6 @@ interface OtpShakeHabitatProps {
 }
 
 export function OtpShakeHabitat({ compareItemId }: OtpShakeHabitatProps) {
-  const store = useEaseStoreApi()
   const [code, setCode] = React.useState<string>("")
   const [isFocused, setIsFocused] = React.useState<boolean>(false)
   const [isVerified, setIsVerified] = React.useState<boolean>(false)
@@ -53,12 +51,8 @@ export function OtpShakeHabitat({ compareItemId }: OtpShakeHabitatProps) {
   })
 
   const triggerVerify = React.useCallback(() => {
-    if (compareItemId) {
-      store.getState().playScoped()
-    } else {
-      triggerLive()
-    }
-  }, [compareItemId, store, triggerLive])
+    triggerLive()
+  }, [triggerLive])
 
   const handleChange = React.useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -112,7 +106,7 @@ export function OtpShakeHabitat({ compareItemId }: OtpShakeHabitatProps) {
   return (
     <div className="relative flex h-full min-h-full w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-background select-none">
       <div className="relative flex h-full w-full items-center justify-center rounded-2xl bg-background p-6">
-        <div className="flex w-[216px] flex-col items-center gap-4">
+        <div className="flex w-54 flex-col items-center gap-4">
           <span
             data-type-role="nano"
             className="font-semibold text-muted-foreground"
@@ -123,7 +117,7 @@ export function OtpShakeHabitat({ compareItemId }: OtpShakeHabitatProps) {
           {/* Underlying Input & Visual 4-slot row */}
           <div
             ref={rowRef}
-            className="relative flex w-[216px] justify-center will-change-transform"
+            className="relative flex w-54 justify-center will-change-transform"
           >
             <input
               ref={hiddenInputRef}
@@ -136,7 +130,7 @@ export function OtpShakeHabitat({ compareItemId }: OtpShakeHabitatProps) {
               onFocus={() => setIsFocused(true)}
               onBlur={() => setIsFocused(false)}
               aria-label="Verification code input"
-              className="absolute inset-0 z-20 h-full w-full cursor-text opacity-0"
+              className="absolute inset-0 surface-z-sticky h-full w-full cursor-text opacity-0"
             />
 
             <div className="grid w-full grid-cols-4 gap-2">
@@ -156,7 +150,7 @@ export function OtpShakeHabitat({ compareItemId }: OtpShakeHabitatProps) {
                     data-type-role="title-md"
                     className={`relative flex h-12 w-12 items-center justify-center rounded-xl font-semibold tabular-nums transition-colors will-change-transform ${
                       isVerified
-                        ? "bg-foreground text-background"
+                        ? "bg-primary text-primary-foreground"
                         : isActiveSlot
                           ? "bg-secondary text-foreground ring-2 ring-foreground"
                           : "bg-secondary text-foreground"
@@ -187,7 +181,7 @@ export function OtpShakeHabitat({ compareItemId }: OtpShakeHabitatProps) {
             onClick={handleVerify}
             aria-label="Verify code"
             data-type-role="panel-title"
-            className="inline-flex h-9 w-[216px] cursor-pointer items-center justify-center rounded-lg bg-foreground font-medium text-background transition-opacity hover:opacity-90 active:scale-95"
+            className="inline-flex h-9 w-54 cursor-pointer items-center justify-center rounded-lg bg-primary font-medium text-primary-foreground transition-opacity hover:opacity-90 active:scale-95"
           >
             {isVerified ? "Verified" : "Verify Code"}
           </button>

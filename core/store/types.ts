@@ -168,7 +168,8 @@ export interface EaseStoreState {
   applyCompareWinner: (itemId: string) => void
   evaluateCompareItemFrame: (
     itemId: string,
-    elapsedMs?: number
+    elapsedMs?: number,
+    overrideTrackId?: string
   ) => TrackFrameResult | null
 
   // 5. Export, Persistence & URL Hash

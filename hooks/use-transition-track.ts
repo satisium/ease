@@ -20,6 +20,7 @@ import {
   type TrackFrameResult,
 } from "@/core"
 import { useEaseStore, useEaseStoreApi } from "./use-ease-store"
+import { useCompareTileClock } from "./compare-tile-clock-context"
 
 export interface UseTransitionTrackOptions {
   /** Optional identifier of an item in compareQueue for Compare Mode tiles. */
@@ -104,6 +105,7 @@ export function useTransitionTrack(
   } = options ?? {}
 
   const store = useEaseStoreApi()
+  const tileClock = useCompareTileClock()
 
   // Low-frequency store state
   const mode = useEaseStore((s) => s.mode)
@@ -150,9 +152,10 @@ export function useTransitionTrack(
   const evaluateFrame = useCallback(
     (elapsedMs: number): TrackFrameResult | null => {
       if (compareItemId) {
+        const localTrackId = tileClock?.getLocalTrackId() ?? undefined
         return store
           .getState()
-          .evaluateCompareItemFrame(compareItemId, elapsedMs)
+          .evaluateCompareItemFrame(compareItemId, elapsedMs, localTrackId)
       }
 
       const conductorSnap = store.conductor.getSnapshot()
@@ -184,6 +187,7 @@ export function useTransitionTrack(
       isSolo,
       focusedChannelId,
       isReducedMotion,
+      tileClock,
     ]
   )
 
@@ -203,7 +207,10 @@ export function useTransitionTrack(
           if (el) {
             elementsRef.current.set(el, normalized)
             // Style element immediately on attachment to prevent flash
-            const elapsed = store.conductor.getSnapshot().elapsedMs
+            const elapsed =
+              compareItemId && tileClock?.getActiveClock() === "local"
+                ? tileClock.conductor.getSnapshot().elapsedMs
+                : store.conductor.getSnapshot().elapsedMs
             const frame = evaluateFrame(elapsed)
             if (frame) {
               applyFrameToElement(el, normalized, currentChannels, frame.values)
@@ -221,7 +228,14 @@ export function useTransitionTrack(
 
       return callback
     },
-    [store, effectiveTrackId, evaluateFrame, currentChannels]
+    [
+      store,
+      compareItemId,
+      tileClock,
+      effectiveTrackId,
+      evaluateFrame,
+      currentChannels,
+    ]
   )
 
   // 120fps conductor subscriber
@@ -242,20 +256,55 @@ export function useTransitionTrack(
     }
 
     // Apply resting frame immediately on mount / focus / track / evaluator changes
-    applyCurrentFrame(store.conductor.getSnapshot().elapsedMs)
+    const initialElapsed =
+      compareItemId && tileClock?.getActiveClock() === "local"
+        ? tileClock.conductor.getSnapshot().elapsedMs
+        : store.conductor.getSnapshot().elapsedMs
+    applyCurrentFrame(initialElapsed)
 
-    const unsubscribe = store.conductor.subscribe((snap) => {
-      if (
-        compareItemId ||
-        (isFocused && snap.focusedTrackId === effectiveTrackId)
-      ) {
+    let lastGlobalState = store.conductor.getSnapshot().playbackState
+    let lastGlobalElapsed = store.conductor.getSnapshot().elapsedMs
+
+    const unsubGlobal = store.conductor.subscribe((snap) => {
+      if (compareItemId) {
+        const globalTriggered =
+          (snap.playbackState === "playing" && lastGlobalState !== "playing") ||
+          (snap.playbackState === "scrubbing" &&
+            snap.elapsedMs !== lastGlobalElapsed)
+        lastGlobalState = snap.playbackState
+        lastGlobalElapsed = snap.elapsedMs
+
+        if (globalTriggered) {
+          tileClock?.markGlobalActive()
+        }
+        if (tileClock && tileClock.getActiveClock() === "local") {
+          return
+        }
+        applyCurrentFrame(snap.elapsedMs)
+        return
+      }
+
+      if (isFocused && snap.focusedTrackId === effectiveTrackId) {
         applyCurrentFrame(snap.elapsedMs)
       }
     })
 
-    return unsubscribe
+    const unsubLocal =
+      compareItemId && tileClock
+        ? tileClock.conductor.subscribe((snap) => {
+            if (tileClock.getActiveClock() === "local") {
+              applyCurrentFrame(snap.elapsedMs)
+            }
+          })
+        : null
+
+    return () => {
+      unsubGlobal()
+      unsubLocal?.()
+    }
   }, [
     store,
+    tileClock,
     isFocused,
     compareItemId,
     effectiveTrackId,
@@ -264,8 +313,34 @@ export function useTransitionTrack(
   ])
 
   const triggerLive = useCallback(() => {
+    if (compareItemId && tileClock) {
+      const state = store.getState()
+      const item = state.compareQueue.find((i) => i.id === compareItemId)
+      const targetChannelId =
+        item?.overrideChannelId ?? state.globalCompareTarget.channelId
+      let durationMs = 300
+      if (targetChannelId === "all") {
+        const maxD = Math.max(
+          0,
+          ...currentChannels.map((c) => c.durationMs + c.delayMs)
+        )
+        durationMs = maxD > 0 ? maxD : 300
+      } else {
+        const ch = currentChannels.find((c) => c.id === targetChannelId)
+        if (ch) durationMs = ch.durationMs + ch.delayMs
+      }
+      tileClock.playLocal(effectiveTrackId, durationMs)
+      return
+    }
     store.getState().triggerLive(trackId)
-  }, [store, trackId])
+  }, [
+    store,
+    compareItemId,
+    tileClock,
+    effectiveTrackId,
+    currentChannels,
+    trackId,
+  ])
 
   return {
     bindRef,

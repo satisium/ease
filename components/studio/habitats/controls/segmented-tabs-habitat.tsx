@@ -101,18 +101,14 @@ export function SegmentedTabsHabitat({
     toTabRef.current = idx
     setActiveTab(idx)
 
-    if (compareItemId) {
-      store.getState().playScoped()
-    } else {
-      triggerLive()
-    }
+    triggerLive()
   }
 
   return (
     <div className="relative flex h-full min-h-full w-full flex-1 overflow-hidden rounded-2xl bg-background select-none">
       <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl bg-background p-4">
         {/* Max 300px wrapper fits CompareTile 320px cleanly */}
-        <div className="flex w-full max-w-[300px] flex-col gap-2">
+        <div className="flex w-full max-w-75 flex-col gap-2">
           {/* Segmented Bar */}
           <div
             role="tablist"
@@ -122,6 +118,7 @@ export function SegmentedTabsHabitat({
             {/* Sliding Indicator Pill (1/3 of bar) */}
             <div
               ref={pillRef}
+              // surface-engine-ignore: exact 3-column tab pill width
               className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc((100%-8px)/3)] rounded-lg bg-background will-change-transform"
               style={{
                 transform: `translate3d(${(activeTab * 100).toFixed(2)}%, 0px, 0px) scale3d(1.0000, 1.0000, 1)`,
@@ -140,7 +137,7 @@ export function SegmentedTabsHabitat({
                   aria-label={`${tab.label} tab`}
                   onClick={() => handleSelectTab(idx)}
                   data-type-role="control"
-                  className={`relative z-10 flex h-7 cursor-pointer items-center justify-center rounded-lg font-medium transition-colors select-none ${
+                  className={`relative surface-z-raised flex h-7 cursor-pointer items-center justify-center rounded-lg font-medium transition-colors select-none ${
                     isSelected
                       ? "font-semibold text-foreground"
                       : "text-muted-foreground hover:text-foreground"

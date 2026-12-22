@@ -10,6 +10,7 @@ import {
 } from "@/core"
 import { useEaseStore } from "@/hooks/use-ease-store"
 import { HabitatStage } from "@/components/studio/habitats/habitat-stage"
+import { CompareTileClockProvider } from "@/hooks/compare-tile-clock-context"
 import { ArrowDown01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { cn } from "@/lib/utils"
@@ -135,7 +136,7 @@ export function CompareTile({ item, isFastest = false }: CompareTileProps) {
           {isFastest && (
             <span
               data-type-role="control"
-              className="rounded-md bg-foreground px-2 py-1 font-medium text-background"
+              className="rounded-md bg-primary px-2 py-1 font-medium text-primary-foreground"
             >
               Fastest
             </span>
@@ -177,7 +178,7 @@ export function CompareTile({ item, isFastest = false }: CompareTileProps) {
                   initial="initial"
                   animate="animate"
                   exit={env.NODE_ENV === "test" ? undefined : "exit"}
-                  className="absolute top-full right-0 z-50 mt-1 flex w-44 origin-top-right flex-col gap-0.5 rounded-xl bg-popover p-1 surface-drop-xl select-none"
+                  className="absolute top-full right-0 surface-z-popover mt-1 flex w-44 origin-top-right flex-col gap-0.5 rounded-xl bg-popover p-1 surface-drop-xl select-none"
                 >
                   <button
                     type="button"
@@ -244,7 +245,9 @@ export function CompareTile({ item, isFastest = false }: CompareTileProps) {
 
       {/* Contained Stage Card */}
       <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-xl bg-background contain-paint">
-        <HabitatStage compareItemId={item.id} />
+        <CompareTileClockProvider initialTrackId={effectiveTrackId}>
+          <HabitatStage compareItemId={item.id} />
+        </CompareTileClockProvider>
       </div>
     </div>
   )
