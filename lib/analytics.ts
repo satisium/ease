@@ -124,3 +124,28 @@ export function trackAssetCopied(params: {
     format: params.format,
   })
 }
+
+export function trackSponsorImpression(params: {
+  sponsor_id: string
+  slot_scope: string
+  placement: string
+}): void {
+  void trackEvent("sponsor_impression", params)
+}
+
+export function trackSponsorClick(params: {
+  sponsor_id: string
+  slot_scope: string
+  placement: string
+  href: string
+}): void {
+  void trackEvent("sponsor_click", params)
+}
+
+export function trackProductCtaClicked(params: {
+  from_app: string
+  to_app: string
+  placement: string
+}): void {
+  void trackEvent("product_cta_clicked", params)
+}
