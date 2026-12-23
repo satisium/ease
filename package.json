@@ -5,7 +5,7 @@
   "private": true,
   "description": "Interactive Cubic-B\u00e9zier curve editor and analytical ODE spring physics studio for design engineers. Export production curves to CSS, Tailwind v4, Motion, and GSAP.",
   "license": "MIT",
-  "author": "Satishkumar <satisiumhq@gmail.com>",
+  "author": "Satishkumar <hello@satisium.com>",
   "homepage": "https://ease.satisium.com",
   "repository": {
     "type": "git",
