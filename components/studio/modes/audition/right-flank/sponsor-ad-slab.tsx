@@ -344,7 +344,7 @@ export function SponsorAdSlab({
 
             {variant === "rent-space" && (
               <a
-                href="mailto:satisiumhq@gmail.com?subject=Sponsor%20Satisium%20Ease"
+                href="mailto:sponsors@satisium.com?subject=Sponsor%20Satisium%20Ease"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Rent this space to sponsor Satisium Ease"
@@ -381,7 +381,7 @@ export function SponsorAdSlab({
                   <span>Explore Satisium UI</span>
                 </a>
                 <a
-                  href="mailto:satisiumhq@gmail.com?subject=Sponsor%20Satisium%20Ease"
+                  href="mailto:sponsors@satisium.com?subject=Sponsor%20Satisium%20Ease"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-type-role="control"

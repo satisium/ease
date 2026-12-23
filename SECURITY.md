@@ -16,7 +16,7 @@ If you discover a security vulnerability in Satisium Ease or any part of the pro
 Instead, please report it privately through one of the following methods:
 
 1. **GitHub Security Advisory:** Submit a private disclosure through the [GitHub Security Advisories](https://github.com/satisium/ease/security/advisories/new) interface.
-2. **Email:** Send a detailed report to **satisiumhq@gmail.com**.
+2. **Email:** Send a detailed report to **security@satisium.com**.
 
 ### Information to Include
 
