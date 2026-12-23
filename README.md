@@ -1,143 +1,50 @@
-# Ease | Satisium
+<p align="left">
+  <img src="https://assets.satisium.com/brand/product-ease.svg" width="40" height="40" alt="Satisium Ease" />
+</p>
 
-<div align="center">
+# Ease
 
-**Interactive Cubic-Bézier curve editor and analytical ODE spring physics studio for design engineers.**
+**Local-first kinetic curve workbench for previewing, comparing, and exporting Bézier & Spring physics.**
 
-[![CI](https://github.com/satisium/ease/actions/workflows/ci.yml/badge.svg)](https://github.com/satisium/ease/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Live App](https://img.shields.io/badge/Live_App-ease.satisium.com-000000)](https://ease.satisium.com)
-[![Next.js](https://img.shields.io/badge/Next.js-16.3-black)](https://nextjs.org/)
-[![Tailwind](https://img.shields.io/badge/Tailwind-v4-38bdf8)](https://tailwindcss.com/)
+[![Live](https://img.shields.io/badge/ease.satisium.com-live-090809?style=flat-square)](https://ease.satisium.com)
+[![License](https://img.shields.io/github/license/satisium/ease?style=flat-square&color=090809)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/satisium/ease?style=flat-square&color=090809)](https://github.com/satisium/ease/stargazers)
+[![Sponsors](https://img.shields.io/badge/sponsor-satishkumarsajjan-090809?style=flat-square)](https://github.com/sponsors/satishkumarsajjan)
 
-[ease.satisium.com](https://ease.satisium.com) · [App Workstation](https://ease.satisium.com/app) · [LLMs Context](https://ease.satisium.com/llms.txt)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://assets.satisium.com/ease/readme/ease-app-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="https://assets.satisium.com/ease/readme/ease-app-light.png" />
+  <img alt="Satisium Ease workbench" src="https://assets.satisium.com/ease/readme/ease-app-dark.png" width="100%" />
+</picture>
 
-</div>
+Open the workbench directly at **[ease.satisium.com](https://ease.satisium.com)** — zero sign-up, zero backend, 100% local-first.
 
----
+## Highlights
 
-## Overview
+- **21 habitats** & **32 transition tracks** for real-world UI auditioning
+- **35 Bézier + 26 spring presets** with an **analytical ODE spring solver**
+- Export **CSS `linear()`**, **Tailwind v4**, **Motion**, **GSAP**, and **`#hash` share URLs**
+- Pure TypeScript `core/` engine separated from 120fps `TrackConductor` bindings
 
-> _"Everything is Code. Context is Premium."_
+## Local Development
 
-**Satisium Ease** bridges the gap between mathematical motion curves and real-world UI engineering. Design, fine-tune, and benchmark both parametric Cubic-Bézier vectors and closed-form analytical ODE spring physics ($m, k, c, v_0$), auditioning kinetics live at 120fps across 21 production UI habitats (`Overlays`, `Controls`, `Disclosure`, `Landing`, and the default 4-track `Primitives X-Ray`).
-
-### Key Features
-
-- **Dual Physics Engines:**
-  - **Cubic-Bézier Solver:** Precision numerical root-finding using Newton-Raphson with De Casteljau subdivision fallback ($[0, 1] \to [0, 1]$ parameter space).
-  - **Closed-Form Analytical ODE Springs:** Exact analytical solutions for second-order harmonic oscillator kinematics ($m \ddot{x} + c \dot{x} + k x = 0$) across underdamped, critically damped, and overdamped regimes with initial velocity $v_0$.
-- **Duration Integrity Law:** Bézier curves strictly preserve user-specified durations, whereas spring physics analytically determine their true settling time based on a resting threshold ($\epsilon = 0.001$). Switching engines cleanly transitions between fixed durations and physics-derived settling kinetics.
-- **Scoped 120fps `TrackConductor`:** Decoupled RAF loop driving DOM elements directly via GPU-accelerated CSS transforms, with live mid-flight velocity interruption (`I` shortcut).
-- **2-Tier Git Curve Branching:** Branch curves non-destructively (`Root -> Variants[]`), preview uncommitted `Draft *` edits, and roll back or promote variants effortlessly.
-- **Side-by-Side Compare Duels:** Benchmark two curves in real time across any habitat to validate perceived latency, overshoot, and settling feel.
-- **4 Production Exporters:**
-  - CSS `cubic-bezier()` & CSS `linear()` sampled keyframes
-  - Tailwind CSS v4 `@utility` declarations
-  - Motion (Framer Motion) transition syntax
-  - GSAP `CustomEase` curves
-  - Lossless compressed `#hash` Share URLs for zero-database collaboration.
-
----
-
-## Architecture Blueprint
-
-```
-ease/
-├── core/                  # 100% pure headless TypeScript (zero React/DOM imports)
-│   ├── bezier/            # De Casteljau solver & Newton-Raphson root finder
-│   ├── spring/            # Analytical ODE solver & settling time calculation
-│   ├── compilers/         # Multi-target code generators (CSS, Tailwind, Motion, GSAP)
-│   ├── evaluators/        # Interpolation engines & trajectory samplers
-│   ├── registry/          # 21 habitat track conductor definitions & curve presets
-│   └── store/             # Zustand state stores & curve tree mutation engines
-├── hooks/                 # 120fps DOM binders (useTrackConductor, useHotkeys)
-├── components/studio/     # Satisium UI Studio workstation
-│   ├── habitats/          # 21 interactive UI audition habitats
-│   ├── modes/             # Audition (Preview), Customize (Canvas), Compare (Duel)
-│   └── export-dialog.tsx  # Production code generator modal
-├── content/legal/         # Legal policies (privacy, terms, cookies)
-└── public/                # Static assets and llms.txt
-```
-
----
-
-## Quick Start (Zero-Env Setup)
-
-Satisium Ease enforces the **Zero-Key Rule**: the entire application boots, builds, and passes all tests without requiring any `.env` configuration.
+Requires Node `22` and `pnpm@10.12.4`.
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/satisium/ease.git
-cd ease
-
-# 2. Install dependencies (requires Node >= 22, pnpm 10+)
 pnpm install
-
-# 3. Start the Turbopack development server
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser. The root route automatically redirects to `/app` (the Ease Studio Workstation).
+Full verification:
 
----
-
-## Scripts
-
-| Command          | Description                                                           |
-| :--------------- | :-------------------------------------------------------------------- |
-| `pnpm dev`       | Start Next.js development server with Turbopack                       |
-| `pnpm lint`      | Run ESLint validation                                                 |
-| `pnpm typecheck` | Run TypeScript compiler (`tsc --noEmit`)                              |
-| `pnpm test`      | Run complete unit and integration test suite via Vitest               |
-| `pnpm doctor`    | Audit architectural contracts and domain rules (`scripts/doctor.mjs`) |
-| `pnpm build`     | Compile Next.js production build                                      |
-| `pnpm e2e`       | Run Playwright smoke and accessibility test suite                     |
-
----
-
-## Keyboard Shortcuts
-
-| Shortcut        | Action                                              |
-| :-------------- | :-------------------------------------------------- |
-| `Space`         | Play / Pause active animation loop                  |
-| `R`             | Reset playback to start ($t = 0$)                   |
-| `I`             | Trigger mid-flight velocity interruption            |
-| `1`             | Switch to **Preview Mode** (Habitat Audition)       |
-| `2`             | Switch to **Customize Mode** (Curve Editing Canvas) |
-| `3`             | Switch to **Compare Mode** (Side-by-Side Duel)      |
-| `⌘E` / `Ctrl+E` | Open **Export Motion Kinetics** dialog              |
-| `⌘K` / `Ctrl+K` | Open Satisium Command Palette                       |
-| `Esc`           | Close active dialog or clear selection              |
-
----
-
-## Community & Support
-
-Join the [Satisium Discord](https://discord.gg/Jp3mJnqMT) community to connect with other builders and contributors:
-
-- **`#ease-chat`**: General discussions, motion design, and showcase.
-- **`#ease-support`**: Community support and troubleshooting forum.
-- **`#ease-requests`**: Feature ideas, habitat requests, and kinetic explorations.
-
-For bugs and technical issues, please open a [GitHub Issue](https://github.com/satisium/ease/issues).
-
----
+```bash
+pnpm lint && pnpm typecheck && pnpm knip && pnpm test && pnpm build && pnpm doctor && pnpm doctor:invariants
+```
 
 ## Contributing
 
-We welcome contributions from design engineers and developers! Please read our [Contributing Guide](CONTRIBUTING.md) for architectural invariants, coding guidelines, and commit standards before opening a pull request.
-
-Please review our [Code of Conduct](CODE_OF_CONDUCT.md) to maintain a respectful and welcoming community.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Security reports go to `security@satisium.com` ([SECURITY.md](SECURITY.md)).
 
 ---
 
-## Security
-
-For vulnerability disclosures and security policies, please consult [SECURITY.md](SECURITY.md).
-
----
-
-## License
-
-Released under the [MIT License](LICENSE). Built by [Satishkumar](https://github.com/satishkumarsajjan) for [Satisium](https://satisium.com).
+Part of **[The Satisium Umbrella](https://satisium.com)** · [Discord](https://discord.gg/Jp3mJnqMT) · [X](https://x.com/satisium) · [Threads](https://www.threads.com/@satisium) · [Instagram](https://www.instagram.com/satisium/) · [Email](mailto:hello@satisium.com) · [Sponsors](https://github.com/sponsors/satishkumarsajjan)
