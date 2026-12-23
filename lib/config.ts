@@ -10,8 +10,9 @@ export {
   type DocsLayoutVariant,
   type ProductConfig,
   type EcosystemPillar,
-  type ProductCluster,
+  type ProductGroup,
   type ProductType,
+  type ProductSurface,
   type SitelinkItem,
   type FAQItem,
 } from "@/config/site"

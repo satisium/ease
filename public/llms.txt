@@ -14,9 +14,9 @@ Ease is an interactive kinetic sandbox and motion curve studio created by Satisi
 Ease models mass, stiffness, and damping using exact closed-form analytical solutions to second-order ordinary differential equations ($m \cdot x''(t) + c \cdot x'(t) + k \cdot x(t) = 0$). Settle times, resting thresholds, and peak velocities are evaluated mathematically rather than through frame-by-frame numerical approximations.
 
 ### How does Ease export CSS linear() and Tailwind v4 curves?
-Ease samples continuous spring waveforms into quantized CSS `linear(...)` keyframe sequences using Ramer-Douglas-Peucker simplification. The resulting curve executes on the browser compositor thread with zero runtime JavaScript overhead, ready for direct integration into CSS stylesheets or Tailwind CSS v4 `@theme` blocks.
+Ease samples continuous spring waveforms into quantized CSS `linear(...)` keyframe sequences using Ramer-Douglas-Peucker simplification. The resulting curve executes on the browser compositor thread with zero runtime JavaScript overhead, ready for direct integration into CSS stylesheets or Tailwind CSS v4 arbitrary utilities.
 
-## Interactive Component Habitats (21 Components + Primitives Lab)
+## Interactive Component Habitats (21 Habitats / 32 Tracks)
 
 - Overlays: Modal Dialog, Action Sheet, Drawer, Toast Notification, Tooltip Popover, Floating Context Menu.
 - Controls: Toggle Switch, Segmented Control, Slider Thumb, Stepper Counter, Interactive Button, Radio Group.
@@ -27,7 +27,7 @@ Ease samples continuous spring waveforms into quantized CSS `linear(...)` keyfra
 ## Export Formats & Links
 
 - Native CSS: Standard `cubic-bezier(x1, y1, x2, y2)` and compositor-accelerated `linear(...)` spring approximations.
-- Tailwind CSS v4: Pre-configured `--ease-*` timing tokens ready for utility class styling in `@theme` blocks.
+- Tailwind CSS v4: Ready-to-paste arbitrary easing utilities (`ease-[cubic-bezier(...)]`, `ease-[linear(...)]`).
 - Motion (Framer Motion): Type-safe transition configs with exact `type: "spring"`, `stiffness`, `damping`, and `mass`.
 - GSAP CustomEase: High-precision SVG spline definitions paired with calibrated settling durations.
 - Lossless Sharing: State preservation via compact `#hash` URL encoding for friction-free developer handoff.

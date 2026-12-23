@@ -1,6 +1,16 @@
 import posthog from "posthog-js"
+import { PRODUCT } from "@/config/site"
 import { hasConsent } from "@/lib/consent-utils"
 import { env } from "@/lib/env"
+
+const ANALYTICS_IDENTITY = {
+  ecosystem: PRODUCT.ecosystem,
+  group: PRODUCT.group,
+  product_type: PRODUCT.type,
+  app_id: PRODUCT.slug,
+  app_name: PRODUCT.name,
+  surface: PRODUCT.surface,
+} as const
 
 declare global {
   interface Window {
@@ -84,11 +94,33 @@ export async function trackEvent(
   if (typeof window === "undefined" || !isAnalyticsEnabled()) return
   if (!hasConsent()) return
 
+  const enriched = {
+    ...ANALYTICS_IDENTITY,
+    ...properties,
+  }
+
   if (env.NEXT_PUBLIC_POSTHOG_KEY) {
-    posthog.capture(eventName, properties)
+    posthog.capture(eventName, enriched)
   }
 
   if (env.NEXT_PUBLIC_GA_MEASUREMENT_ID && typeof window.gtag === "function") {
-    window.gtag("event", eventName, properties ?? {})
+    window.gtag("event", eventName, enriched)
   }
+}
+
+export type AssetCopiedKind = "curve" | "share_url"
+
+export function trackAssetCopied(params: {
+  kind: AssetCopiedKind
+  item_id: string
+  format: string
+  legacyEventName: "ease_curve_copied" | "ease_share_url_copied"
+  legacyProps?: Record<string, unknown>
+}): void {
+  void trackEvent(params.legacyEventName, params.legacyProps)
+  void trackEvent("asset_copied", {
+    kind: params.kind,
+    item_id: params.item_id,
+    format: params.format,
+  })
 }

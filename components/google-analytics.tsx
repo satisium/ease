@@ -37,10 +37,12 @@ export function GoogleAnalytics() {
     if (!enabled || !gaId) return
 
     initGa4(gaId, {
+      ecosystem: PRODUCT.ecosystem,
+      group: PRODUCT.group,
+      product_type: PRODUCT.type,
       app_id: PRODUCT.slug,
       app_name: PRODUCT.name,
-      pillar: PRODUCT.pillar,
-      cluster: PRODUCT.cluster,
+      surface: PRODUCT.surface,
     })
   }, [enabled, gaId])
 
