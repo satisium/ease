@@ -5,11 +5,11 @@ import { cn } from "@/lib/utils"
 
 export interface SatisiumLogoProps extends React.SVGProps<SVGSVGElement> {
   size?: number | string
-  /** Upper-right dome fill (~58% area). Defaults to `var(--brand)`. */
+  /** Upper-right dome fill (~58% area). Defaults to `var(--brand-group)`. */
   largeFill?: string
-  /** Flared central saddle channel fill (~29% area). Defaults to `var(--brand)`. */
+  /** Flared central saddle channel fill (~29% area). Defaults to `var(--brand-product)`. */
   midFill?: string
-  /** Lower-left corner cap fill (~13% area). Defaults to `var(--brand)`. */
+  /** Lower-left corner cap fill (~13% area). Defaults to `var(--brand-product)`. */
   smallFill?: string
   /** @deprecated Legacy 3D orb prop retained for backwards compatibility. */
   squircleColor?: string
@@ -57,9 +57,9 @@ const BARE_ZONES = {
 export const SatisiumLogo: React.FC<SatisiumLogoProps> = ({
   size = 32,
   className,
-  largeFill = "var(--brand)",
-  midFill = "var(--brand)",
-  smallFill = "var(--brand)",
+  largeFill = "var(--brand-group)",
+  midFill = "var(--brand-product)",
+  smallFill = "var(--brand-product)",
   squircleColor: _squircleColor,
   orbColor: _orbColor,
   housingColor: _housingColor,

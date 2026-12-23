@@ -32,14 +32,14 @@ export function CSPostHogProvider({ children }: { children: React.ReactNode }) {
           cross_subdomain_cookie: true,
         })
 
-        // ✨ 2. ECOSYSTEM 4-TIER TAXONOMY SUPER-PROPERTIES
+        // ✨ 2. ECOSYSTEM ADR-020 6-KEY TAXONOMY SUPER-PROPERTIES
         posthog.register({
           ecosystem: PRODUCT.ecosystem,
-          pillar: PRODUCT.pillar,
-          cluster: PRODUCT.cluster,
+          group: PRODUCT.group,
           product_type: PRODUCT.type,
           app_id: PRODUCT.slug,
           app_name: PRODUCT.name,
+          surface: PRODUCT.surface,
         })
       }
     } else {

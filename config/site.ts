@@ -17,19 +17,20 @@ export const isDevelopment = env.NODE_ENV === "development"
 
 export type EcosystemPillar = "design" | "labs"
 
-export type ProductCluster =
-  | "infrastructure"
-  | "brain-economy"
-  | "management"
-  | "visual-primitives"
-  | "polish"
-  | "layout"
-  | "ship"
-  | "engagement"
-  | "collaboration"
-  | "moonshots"
+export type ProductGroup =
+  "org" | "plan" | "design" | "build" | "market-media" | "talent"
 
-export type ProductType = "library" | "saas" | "studio" | "cli" | "marketplace"
+export type ProductType =
+  | "hub"
+  | "saas"
+  | "studio"
+  | "library"
+  | "devtool"
+  | "cli"
+  | "marketplace"
+  | "directory"
+
+export type ProductSurface = "web" | "docs" | "cli"
 
 export interface SitelinkItem {
   name: string
@@ -48,8 +49,9 @@ export interface ProductConfig {
   slug: string
   ecosystem: "satisium"
   pillar: EcosystemPillar
-  cluster: ProductCluster
+  group: ProductGroup
   type: ProductType
+  surface: ProductSurface
   titleTemplate: string
   defaultTitle: string
   description: string
@@ -65,8 +67,9 @@ export const PRODUCT: ProductConfig = {
   slug: "ease",
   ecosystem: "satisium",
   pillar: "design",
-  cluster: "polish",
-  type: "studio",
+  group: "design",
+  type: "devtool",
+  surface: "web",
   titleTemplate: "%s | Ease",
   defaultTitle: "Ease | Satisium",
   description:

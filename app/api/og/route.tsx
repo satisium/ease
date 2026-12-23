@@ -70,33 +70,27 @@ export async function GET(req: NextRequest) {
               gap: "20px",
             }}
           >
-            {/* Satisium Squircle Logo with #f8f8f8 Center Orb */}
+            {/* Satisium flat 3-piece opposing basketball-seam squircle [Violet, Amber, Amber] */}
             <svg width="58" height="58" viewBox="0 0 108 108" fill="none">
-              {/* Outer Housing */}
-              <rect width="108" height="108" rx="32" fill="#181818" />
-              {/* Inner Screen */}
-              <rect
-                x="4"
-                y="4"
-                width="100"
-                height="100"
-                rx="28"
-                fill="#090909"
-              />
-              {/* Center Orb */}
-              <rect
-                x="29"
-                y="29"
-                width="50"
-                height="50"
-                rx="25"
-                fill="#f8f8f8"
-              />
-              {/* Frosted Glass Horizon Overlay on bottom half */}
-              <path
-                d="M4 54H104V76C104 91.464 91.464 104 76 104H32C16.536 104 4 91.464 4 76V54Z"
-                fill="rgba(0, 0, 0, 0.45)"
-              />
+              <defs>
+                <clipPath id="satisium-og-sq">
+                  <path d="M 43 0 H 65 C 83.5 0 93.2 4.0 98.6 9.4 C 104.0 14.8 108 24.5 108 43 V 65 C 108 83.5 104.0 93.2 98.6 98.6 C 93.2 104.0 83.5 108 65 108 H 43 C 24.5 108 14.8 104.0 9.4 98.6 C 4.0 93.2 0 83.5 0 65 V 43 C 0 24.5 4.0 14.8 9.4 9.4 C 14.8 4.0 24.5 0 43 0 Z" />
+                </clipPath>
+              </defs>
+              <g clipPath="url(#satisium-og-sq)">
+                <path
+                  d="M 28 -28 A 108 108 0 0 0 136 80 L 260 80 L 260 -260 L 28 -260 Z"
+                  fill="#946BF5"
+                />
+                <path
+                  d="M 19.5 -28 A 116.5 116.5 0 0 0 136 88.5 L 260 88.5 L 260 260 L 48.5 260 L 48.5 136 A 76.5 76.5 0 0 0 -28 59.5 L -260 59.5 L -260 -260 L 19.5 -260 Z"
+                  fill="#F2C45A"
+                />
+                <path
+                  d="M -28 68 A 68 68 0 0 1 40 136 L 40 260 L -260 260 L -260 68 Z"
+                  fill="#F2C45A"
+                />
+              </g>
             </svg>
 
             <span

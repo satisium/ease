@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils"
 import { motion, LayoutGroup, AnimatePresence } from "motion/react"
 import { type ExporterId, computeSpringSettleTimeMs } from "@/core"
 import { useEaseStore } from "@/hooks/use-ease-store"
-import { trackEvent } from "@/lib/analytics"
+import { trackAssetCopied } from "@/lib/analytics"
 import { env } from "@/lib/env"
 import { SATISIUM_SPRING_PILL, SATISIUM_IOS_SHEET_EASE } from "@/lib/motion"
 
@@ -236,16 +236,22 @@ export function ExportDialog() {
     try {
       await navigator.clipboard.writeText(code)
       setHasCopiedCode(true)
-      trackEvent("ease_curve_copied", {
+      trackAssetCopied({
+        kind: "curve",
+        item_id: activeCurve.id,
         format: preferredExporter,
-        scope: exportScope,
-        engine: activeCurve.engine,
+        legacyEventName: "ease_curve_copied",
+        legacyProps: {
+          format: preferredExporter,
+          scope: exportScope,
+          engine: activeCurve.engine,
+        },
       })
       setTimeout(() => setHasCopiedCode(false), 2000)
     } catch {
       // Fallback
     }
-  }, [code, preferredExporter, exportScope, activeCurve.engine])
+  }, [code, preferredExporter, exportScope, activeCurve.engine, activeCurve.id])
 
   const handleCopyUrl = React.useCallback(async () => {
     try {
@@ -256,12 +262,18 @@ export function ExportDialog() {
           : hash
       await navigator.clipboard.writeText(shareUrl)
       setHasCopiedUrl(true)
-      trackEvent("ease_share_url_copied", { engine: activeCurve.engine })
+      trackAssetCopied({
+        kind: "share_url",
+        item_id: activeCurve.id,
+        format: "share_url",
+        legacyEventName: "ease_share_url_copied",
+        legacyProps: { engine: activeCurve.engine },
+      })
       setTimeout(() => setHasCopiedUrl(false), 2000)
     } catch {
       // Fallback
     }
-  }, [getShareUrlHash, activeCurve.engine])
+  }, [getShareUrlHash, activeCurve.engine, activeCurve.id])
 
   return (
     <Dialog open={isExportOpen} onOpenChange={setExportOpen}>
@@ -328,7 +340,7 @@ export function ExportDialog() {
                       onClick={() => handleCompareSelect(item.id)}
                       data-type-role="control"
                       className={cn(
-                        "relative z-10 flex h-7 cursor-pointer items-center rounded-lg px-2.5 motion-instant outline-none",
+                        "relative surface-z-base flex h-7 cursor-pointer items-center rounded-lg px-2.5 motion-instant outline-none",
                         isSelected
                           ? "font-semibold text-foreground"
                           : "text-muted-foreground hover:text-foreground"
@@ -341,7 +353,9 @@ export function ExportDialog() {
                           className="absolute inset-0 rounded-lg bg-background"
                         />
                       )}
-                      <span className="relative z-20">{item.curve.name}</span>
+                      <span className="relative surface-z-raised">
+                        {item.curve.name}
+                      </span>
                     </button>
                   )
                 })}
@@ -371,7 +385,7 @@ export function ExportDialog() {
                     onClick={() => handleFrameworkChange(exp.id)}
                     data-type-role="control"
                     className={cn(
-                      "relative z-10 flex h-7 cursor-pointer items-center rounded-lg px-2.5 motion-instant outline-none",
+                      "relative surface-z-base flex h-7 cursor-pointer items-center rounded-lg px-2.5 motion-instant outline-none",
                       isSelected
                         ? "font-semibold text-foreground"
                         : "text-muted-foreground hover:text-foreground"
@@ -384,7 +398,9 @@ export function ExportDialog() {
                         className="absolute inset-0 rounded-lg bg-background"
                       />
                     )}
-                    <span className="relative z-20">{exp.label}</span>
+                    <span className="relative surface-z-raised">
+                      {exp.label}
+                    </span>
                   </button>
                 )
               })}
@@ -406,7 +422,7 @@ export function ExportDialog() {
                 onClick={() => handleScopeChange("ease")}
                 data-type-role="control"
                 className={cn(
-                  "relative z-10 flex h-7 cursor-pointer items-center rounded-lg px-2.5 motion-instant outline-none",
+                  "relative surface-z-base flex h-7 cursor-pointer items-center rounded-lg px-2.5 motion-instant outline-none",
                   exportScope === "ease"
                     ? "font-semibold text-foreground"
                     : "text-muted-foreground hover:text-foreground"
@@ -419,7 +435,7 @@ export function ExportDialog() {
                     className="absolute inset-0 rounded-lg bg-background"
                   />
                 )}
-                <span className="relative z-20">Ease Only</span>
+                <span className="relative surface-z-raised">Ease Only</span>
               </button>
               <button
                 type="button"
@@ -429,7 +445,7 @@ export function ExportDialog() {
                 onClick={() => handleScopeChange("snippet")}
                 data-type-role="control"
                 className={cn(
-                  "relative z-10 flex h-7 cursor-pointer items-center rounded-lg px-2.5 motion-instant outline-none",
+                  "relative surface-z-base flex h-7 cursor-pointer items-center rounded-lg px-2.5 motion-instant outline-none",
                   exportScope === "snippet"
                     ? "font-semibold text-foreground"
                     : "text-muted-foreground hover:text-foreground"
@@ -442,7 +458,7 @@ export function ExportDialog() {
                     className="absolute inset-0 rounded-lg bg-background"
                   />
                 )}
-                <span className="relative z-20">Snippet</span>
+                <span className="relative surface-z-raised">Snippet</span>
               </button>
             </div>
           </LayoutGroup>
@@ -455,11 +471,11 @@ export function ExportDialog() {
             <>
               <div
                 aria-hidden="true"
-                className="progressive-blur-left-muted pointer-events-none absolute inset-y-0 left-0 z-20 w-4 select-none"
+                className="progressive-blur-left-muted pointer-events-none absolute inset-y-0 left-0 surface-z-raised w-4 select-none"
               />
               <div
                 aria-hidden="true"
-                className="progressive-blur-right-muted pointer-events-none absolute inset-y-0 right-0 z-20 w-4 select-none"
+                className="progressive-blur-right-muted pointer-events-none absolute inset-y-0 right-0 surface-z-raised w-4 select-none"
               />
             </>
           )}
