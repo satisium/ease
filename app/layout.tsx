@@ -178,6 +178,11 @@ export default function RootLayout({
               "@id": "https://satisium.com/#organization",
               name: "The Satisium Umbrella",
               url: "https://satisium.com",
+              founder: {
+                "@type": "Person",
+                name: "Satish Kumar",
+                url: "https://x.com/iamsatish4564",
+              },
               sameAs: ORGANIZATION_SAME_AS,
               logo: {
                 "@type": "ImageObject",

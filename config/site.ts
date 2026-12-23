@@ -130,7 +130,14 @@ export const DOCS_LAYOUT: DocsLayoutVariant =
   ) ?? "three-pane"
 
 export type SocialPlatform =
-  "x" | "github" | "discord" | "instagram" | "youtube" | "linkedin" | "website"
+  | "x"
+  | "threads"
+  | "github"
+  | "discord"
+  | "instagram"
+  | "youtube"
+  | "linkedin"
+  | "website"
 
 export interface SocialLink {
   platform: SocialPlatform
@@ -142,6 +149,7 @@ export interface SocialLink {
 export const PROJECT = {
   name: "Ease",
   x: "https://x.com/satisium",
+  threads: "https://www.threads.com/@satisium",
   github: "https://github.com/satisium/ease",
   discord: "https://discord.gg/Jp3mJnqMT",
   instagram: "https://www.instagram.com/satisium/",
@@ -152,7 +160,6 @@ export const AUTHOR = {
   x: "https://x.com/iamsatish4564",
   github: "https://github.com/satishkumarsajjan",
   discord: "https://discord.gg/Jp3mJnqMT",
-  website: "https://satishkumar.xyz/",
 } as const
 
 /**
@@ -205,12 +212,12 @@ export const AUTHOR_SOCIALS: SocialLink[] = [
 export const TWITTER_CREATOR = "@iamsatish4564"
 
 export const ORGANIZATION_SAME_AS = [
+  "https://satisium.com",
   PROJECT.x,
+  PROJECT.threads,
   PROJECT.instagram,
-  PROJECT.github,
+  "https://github.com/satisium",
   PROJECT.discord,
-  AUTHOR.x,
-  AUTHOR.website,
 ] as const
 
 export const LEGAL = {
