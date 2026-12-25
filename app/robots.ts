@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/app", "/llms.txt"],
+        allow: ["/", "/llms.txt"],
         disallow: ["/api/", "/test/", "/embed/", "/preview/"],
       },
       {
@@ -19,7 +19,7 @@ export default function robots(): MetadataRoute.Robots {
           "Google-Extended",
           "Applebot-Extended",
         ],
-        allow: ["/", "/app", "/llms.txt"],
+        allow: ["/", "/llms.txt"],
         disallow: ["/api/", "/test/", "/embed/", "/preview/"],
       },
     ],
