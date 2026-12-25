@@ -98,7 +98,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "https://assets.satisium.com/ease/og/v1/home.png",
+        url: "https://assets.satisium.com/ease/og/v2/home.png",
         width: 1200,
         height: 630,
         type: "image/png",
@@ -114,7 +114,7 @@ export const metadata: Metadata = {
     creator: TWITTER_CREATOR,
     images: [
       {
-        url: "https://assets.satisium.com/ease/og/v1/home.png",
+        url: "https://assets.satisium.com/ease/og/v2/home.png",
         width: 1200,
         height: 630,
         alt: "Ease — Cubic-bezier & spring physics playground by Satisium",
