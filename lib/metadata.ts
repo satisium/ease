@@ -43,7 +43,13 @@ export function buildMetadata({
   return {
     title,
     description: desc,
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      languages: { "en-US": path },
+      types: {
+        "text/plain": "/llms.txt",
+      },
+    },
     robots: noIndex ? { index: false, follow: false } : undefined,
     openGraph: {
       type,
