@@ -1,7 +1,7 @@
 export const ROUTES = {
   home: "/",
-  app: "/app",
-  stage: "/app",
+  app: "/",
+  stage: "/",
   privacy: "/privacy",
   terms: "/terms",
   cookies: "/cookies",

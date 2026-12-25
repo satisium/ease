@@ -80,7 +80,7 @@ export const PRODUCT: ProductConfig = {
       name: "Ease App",
       description:
         "Interactive motion curve editor and analytical spring physics workstation.",
-      path: "/app",
+      path: "/",
     },
     {
       name: "Privacy Policy",

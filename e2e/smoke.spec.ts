@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 
-const ROUTES = ["/app", "/privacy", "/terms", "/cookies"]
+const ROUTES = ["/", "/privacy", "/terms", "/cookies"]
 
 for (const route of ROUTES) {
   test(`${route} renders without console errors`, async ({
@@ -20,7 +20,7 @@ for (const route of ROUTES) {
     })
 
     await page.goto(route)
-    if (route === "/app") {
+    if (route === "/") {
       if (isMobile) {
         await expect(
           page.getByRole("heading", { name: "Satisium Ease" })
@@ -35,9 +35,12 @@ for (const route of ROUTES) {
   })
 }
 
-test("/ redirects cleanly to /app", async ({ page, isMobile }) => {
+test("/ renders studio directly without redirecting to /app", async ({
+  page,
+  isMobile,
+}) => {
   await page.goto("/")
-  await expect(page).toHaveURL(/\/app/)
+  await expect(page).not.toHaveURL(/\/app/)
   if (isMobile) {
     await expect(
       page.getByRole("heading", { name: "Satisium Ease" })
@@ -47,13 +50,13 @@ test("/ redirects cleanly to /app", async ({ page, isMobile }) => {
   }
 })
 
-test("/app renders studio primitives default, preset catalog, and opens export dialog", async ({
+test("/ renders studio primitives default, preset catalog, and opens export dialog", async ({
   page,
   isMobile,
 }) => {
   test.skip(isMobile, "studio desktop workstation is tested on >= 1024px")
   await page.setViewportSize({ width: 1280, height: 800 })
-  await page.goto("/app")
+  await page.goto("/")
   await expect(page.locator("main").first()).toBeVisible()
   await expect(page.getByText("Primitives", { exact: false })).toBeVisible()
   await expect(page.getByText("Library")).toBeVisible()
@@ -71,7 +74,7 @@ test("mobile viewport (375px) renders graceful desktop handoff card", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 667 })
-  await page.goto("/app")
+  await page.goto("/")
   await expect(
     page.getByRole("heading", { name: "Satisium Ease" })
   ).toBeVisible()
@@ -115,7 +118,7 @@ test("command palette opens and displays studio actions", async ({
   isMobile,
 }) => {
   test.skip(isMobile, "palette is desktop-first")
-  await page.goto("/app")
+  await page.goto("/")
   await expect(page.locator("main").first()).toBeVisible()
   await page.waitForTimeout(500)
   await page.keyboard.press(

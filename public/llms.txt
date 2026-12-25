@@ -1,6 +1,6 @@
 # Ease | Satisium
 
-> Canonical: https://ease.satisium.com/app
+> Canonical: https://ease.satisium.com
 > Repository: https://github.com/satisium/ease (MIT License)
 > Ecosystem: https://satisium.com (The Satisium Umbrella)
 > Precision Cubic-Bézier curve editor and analytical ODE spring physics instrument for design engineers. Export production curves to CSS, Tailwind v4, Motion, and GSAP.
