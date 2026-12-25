@@ -92,6 +92,11 @@ export const PRODUCT: ProductConfig = {
       description: "Open-source MIT terms and usage guidelines.",
       path: "/terms",
     },
+    {
+      name: "Cookie Policy",
+      description: "Cookie usage, consent controls, and analytics practices.",
+      path: "/cookies",
+    },
   ],
   faqs: [
     {
