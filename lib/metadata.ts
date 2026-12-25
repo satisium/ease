@@ -38,7 +38,7 @@ export function buildMetadata({
     ? image.startsWith("http")
       ? image
       : `${SITE_URL}${image.startsWith("/") ? "" : "/"}${image}`
-    : "https://assets.satisium.com/ease/og/v1/home.png"
+    : "https://assets.satisium.com/ease/og/v2/home.png"
 
   return {
     title,
