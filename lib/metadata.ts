@@ -53,6 +53,7 @@ export function buildMetadata({
     robots: noIndex ? { index: false, follow: false } : undefined,
     openGraph: {
       type,
+      locale: "en_US",
       title,
       description: desc,
       url: canonical,
