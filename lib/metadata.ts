@@ -24,7 +24,6 @@ export function buildMetadata({
   description,
   path = "/",
   image,
-  label,
   noIndex,
   type = "website",
   publishedTime,
@@ -39,7 +38,7 @@ export function buildMetadata({
     ? image.startsWith("http")
       ? image
       : `${SITE_URL}${image.startsWith("/") ? "" : "/"}${image}`
-    : `${SITE_URL}/api/og?title=${encodeURIComponent(title)}${label ? `&label=${encodeURIComponent(label)}` : ""}`
+    : "https://assets.satisium.com/ease/og/v1/home.png"
 
   return {
     title,
@@ -52,7 +51,15 @@ export function buildMetadata({
       description: desc,
       url: canonical,
       siteName: PRODUCT.name,
-      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: title }],
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          type: "image/png",
+          alt: title,
+        },
+      ],
       ...(publishedTime ? { publishedTime } : {}),
       ...(modifiedTime ? { modifiedTime } : {}),
       ...(tags?.length ? { tags } : {}),

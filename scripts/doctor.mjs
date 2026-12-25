@@ -158,7 +158,6 @@ else {
 
 // 3 — required assets
 const requiredAssets = [
-  "public/PlusJakartaSans-Bold.ttf",
   "public/og-bg-optimized.jpg",
   "app/icon.svg",
   "app/favicon.ico",

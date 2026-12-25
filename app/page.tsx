@@ -7,11 +7,11 @@ import { ROUTES } from "@/lib/routes"
 
 export const metadata: Metadata = {
   ...buildMetadata({
-    title: "Ease | Satisium",
-    description: `The ${PRODUCT.name} motion curve & spring physics studio.`,
+    title: PRODUCT.defaultTitle,
+    description: PRODUCT.description,
     path: ROUTES.home,
   }),
-  title: { absolute: "Ease | Satisium" },
+  title: { absolute: PRODUCT.defaultTitle },
 }
 
 export default function HomePage() {
