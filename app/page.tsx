@@ -17,6 +17,9 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div data-type-scope="app" data-motion-scope="app">
+      <h1 className="sr-only">
+        Ease — Cubic-Bezier &amp; Spring Physics Playground
+      </h1>
       <EaseStoreProvider>
         <StudioShell />
       </EaseStoreProvider>
