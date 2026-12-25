@@ -20,6 +20,7 @@ import WebVitals from "@/components/web-vitals"
 import { GoogleAnalytics } from "@/components/google-analytics"
 import { CommandMenuDialog } from "@/components/layout/command-menu"
 import { SkipLink } from "@/components/layout/skip-link"
+import packageJson from "../package.json"
 
 const fontBrand = localFont({
   src: "../public/nulshock.bold.otf",
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
     canonical: "/",
     languages: { "en-US": "/" },
     types: {
-      "application/llms+txt": "/llms.txt",
+      "text/plain": "/llms.txt",
     },
   },
   keywords: [
@@ -92,14 +93,16 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
+    url: SITE_URL,
     siteName: PRODUCT.name,
     locale: "en_US",
     images: [
       {
-        url: "/api/og",
+        url: "https://assets.satisium.com/ease/og/v1/home.png",
         width: 1200,
         height: 630,
-        alt: "Ease — A tool by Satisium",
+        type: "image/png",
+        alt: "Ease — Cubic-bezier & spring physics playground by Satisium",
       },
     ],
   },
@@ -107,13 +110,14 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: PRODUCT.defaultTitle,
     description: PRODUCT.description,
+    site: "@satisium",
     creator: TWITTER_CREATOR,
     images: [
       {
-        url: "/api/og",
+        url: "https://assets.satisium.com/ease/og/v1/home.png",
         width: 1200,
         height: 630,
-        alt: "Ease — A tool by Satisium",
+        alt: "Ease — Cubic-bezier & spring physics playground by Satisium",
       },
     ],
   },
@@ -161,7 +165,7 @@ export default function RootLayout({
               "@type": "WebSite",
               "@id": `${SITE_URL}/#website`,
               name: PRODUCT.name,
-              alternateName: [PRODUCT.shortName, "The Satisium Umbrella"],
+              alternateName: [PRODUCT.shortName, "Satisium"],
               url: SITE_URL,
               publisher: {
                 "@id": "https://satisium.com/#organization",
@@ -176,7 +180,7 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Organization",
               "@id": "https://satisium.com/#organization",
-              name: "The Satisium Umbrella",
+              name: "Satisium",
               url: "https://satisium.com",
               founder: {
                 "@type": "Person",
@@ -205,7 +209,7 @@ export default function RootLayout({
               applicationCategory: PRODUCT.applicationCategory,
               operatingSystem: "WebBrowser",
               browserRequirements: "Requires JavaScript. Requires HTML5.",
-              softwareVersion: "1.0.0",
+              softwareVersion: packageJson.version,
               isAccessibleForFree: true,
               license: "https://opensource.org/licenses/MIT",
               publisher: {

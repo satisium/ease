@@ -71,9 +71,9 @@ export const PRODUCT: ProductConfig = {
   type: "devtool",
   surface: "web",
   titleTemplate: "%s | Ease",
-  defaultTitle: "Ease | Satisium",
+  defaultTitle: "Ease — Cubic-Bezier & Spring Playground | Satisium",
   description:
-    "Precision Cubic-Bézier curve editor and analytical ODE spring physics instrument for design engineers. Export production curves to CSS, Tailwind v4, Motion, and GSAP.",
+    "Preview, modify, compare, and export cubic-bezier curves and spring physics to CSS linear(), Tailwind v4, Motion & GSAP. Free tool by Satisium.",
   applicationCategory: "DeveloperApplication",
   sitelinks: [
     {

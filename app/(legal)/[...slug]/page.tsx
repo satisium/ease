@@ -200,7 +200,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
     title: doc.title,
     description: doc.description,
     path: `/${slug}`,
-    label: "LEGAL",
+    image: `https://assets.satisium.com/ease/og/v1/${["privacy", "terms", "cookies"].includes(slug) ? slug : "home"}.png`,
   })
 }
 
