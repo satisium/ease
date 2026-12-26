@@ -180,6 +180,12 @@ export const FOOTER_SOCIALS: SocialLink[] = [
     ariaLabel: `${PROJECT.name} on X`,
   },
   {
+    platform: "threads",
+    href: PROJECT.threads,
+    label: "Threads",
+    ariaLabel: `${PROJECT.name} on Threads`,
+  },
+  {
     platform: "instagram",
     href: PROJECT.instagram,
     label: "Instagram",
