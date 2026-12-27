@@ -20,7 +20,7 @@ const clientSchema = z.object({
   NEXT_PUBLIC_CF_PAGES_BRANCH: z.string().optional(),
   NEXT_PUBLIC_BING_SITE_VERIFICATION: z.string().optional(),
   NEXT_PUBLIC_SENTRY_DSN: z.string().optional(),
-  NEXT_PUBLIC_SPONSORS_ENABLED: z.enum(["true", "false"]).optional(),
+  NEXT_PUBLIC_SPONSOR_ENABLED: z.enum(["true", "false"]).optional(),
   NODE_ENV: z
     .enum(["development", "test", "production"])
     .default("development"),
@@ -51,8 +51,8 @@ function readClientRaw() {
     NEXT_PUBLIC_BING_SITE_VERIFICATION:
       process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || undefined,
     NEXT_PUBLIC_SENTRY_DSN: process.env.NEXT_PUBLIC_SENTRY_DSN || undefined,
-    NEXT_PUBLIC_SPONSORS_ENABLED:
-      process.env.NEXT_PUBLIC_SPONSORS_ENABLED || undefined,
+    NEXT_PUBLIC_SPONSOR_ENABLED:
+      process.env.NEXT_PUBLIC_SPONSOR_ENABLED || undefined,
     NODE_ENV: process.env.NODE_ENV || undefined,
   }
 }
@@ -125,8 +125,8 @@ export const env: Env = {
   get NEXT_PUBLIC_SENTRY_DSN() {
     return getClientEnv().NEXT_PUBLIC_SENTRY_DSN
   },
-  get NEXT_PUBLIC_SPONSORS_ENABLED() {
-    return getClientEnv().NEXT_PUBLIC_SPONSORS_ENABLED
+  get NEXT_PUBLIC_SPONSOR_ENABLED() {
+    return getClientEnv().NEXT_PUBLIC_SPONSOR_ENABLED
   },
   get NODE_ENV() {
     return getClientEnv().NODE_ENV
@@ -151,6 +151,6 @@ export const features = {
     return Boolean(env.GIT_TOKEN)
   },
   get sponsors() {
-    return env.NEXT_PUBLIC_SPONSORS_ENABLED === "true"
+    return env.NEXT_PUBLIC_SPONSOR_ENABLED === "true"
   },
 } as const
