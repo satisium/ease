@@ -1,44 +1,43 @@
 "use client"
 
 import Link from "next/link"
-import { useConsent } from "@/lib/consent" // Adjust path if needed
+import { useConsent } from "@/lib/consent"
 import { Button } from "@/components/ui/button"
 import { ROUTES } from "@/lib/routes"
 
 export function ConsentBanner() {
   const { status, isInitialized, accept, decline } = useConsent()
 
-  // Wait until we've checked localStorage to prevent the "flash" on refresh.
-  // If initialized and not pending, we also render nothing.
+  // Wait until we've checked localStorage to prevent a flash on refresh.
+  // If initialized and not pending, render nothing.
   if (!isInitialized || status !== "pending") return null
 
   return (
-    // Added animate-in classes so it enters gracefully for first-time users
-    <div className="fixed right-0 bottom-0 left-0 z-50 bg-background motion-spring-smooth">
-      <div className="container mx-auto flex flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-16">
-        <p data-type-role="body-sm" className="text-muted-foreground">
-          We use analytics to understand how our components are used and to
-          improve ease. No personal data is sold or shared. Review our{" "}
-          <Link
-            href={ROUTES.privacy}
-            className="underline underline-offset-4 hover:text-foreground"
-          >
-            privacy policy
-          </Link>{" "}
-          for details.
-        </p>
-        <div className="flex shrink-0 gap-3">
-          <Button variant="ghost" size="sm" onClick={decline}>
-            Decline
-          </Button>
-          <Button
-            size="sm"
-            className="bg-foreground text-background hover:bg-foreground"
-            onClick={accept}
-          >
-            Accept
-          </Button>
-        </div>
+    <div
+      role="region"
+      aria-label="Analytics consent"
+      className="fixed inset-x-4 bottom-4 surface-z-popover rounded-xl bg-popover p-4 text-popover-foreground surface-drop-2xl sm:right-auto sm:w-full sm:max-w-sm"
+    >
+      <p data-type-role="body-sm" className="text-muted-foreground">
+        We use privacy-friendly analytics to improve Ease. No personal data is
+        sold or shared. Review our{" "}
+        <Link
+          href={ROUTES.privacy}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-foreground underline underline-offset-4 hover:text-muted-foreground"
+        >
+          privacy policy
+        </Link>
+        .
+      </p>
+      <div className="mt-3 flex items-center justify-end gap-2">
+        <Button variant="ghost" size="sm" onClick={decline}>
+          Decline
+        </Button>
+        <Button size="sm" onClick={accept}>
+          Accept
+        </Button>
       </div>
     </div>
   )
