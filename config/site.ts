@@ -234,7 +234,7 @@ export const ORGANIZATION_SAME_AS = [
 export const LEGAL = {
   company: "SATISIUM",
   product: "Ease",
-  contactEmail: "hello@satisium.com",
+  contactEmail: "legal@satisium.com",
   jurisdiction: "India",
   updated: "2026-10-28",
 } as const
