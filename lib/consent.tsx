@@ -16,6 +16,7 @@ interface ConsentContextValue {
   isInitialized: boolean
   accept: () => void
   decline: () => void
+  reset: () => void
 }
 
 const ConsentContext = createContext<ConsentContextValue | null>(null)
@@ -85,9 +86,18 @@ export function ConsentProvider({ children }: { children: React.ReactNode }) {
     notifyConsentListeners()
   }, [])
 
+  const reset = useCallback(() => {
+    try {
+      localStorage.removeItem(CONSENT_KEY)
+    } catch (e) {
+      logger.error("Failed to clear consent from localStorage", e)
+    }
+    notifyConsentListeners()
+  }, [])
+
   const value = useMemo(
-    () => ({ status, isInitialized, accept, decline }),
-    [status, isInitialized, accept, decline]
+    () => ({ status, isInitialized, accept, decline, reset }),
+    [status, isInitialized, accept, decline, reset]
   )
 
   return (

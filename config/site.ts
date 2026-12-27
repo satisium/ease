@@ -236,5 +236,5 @@ export const LEGAL = {
   product: "Ease",
   contactEmail: "legal@satisium.com",
   jurisdiction: "India",
-  updated: "2026-10-28",
+  updated: "2026-12-28",
 } as const
