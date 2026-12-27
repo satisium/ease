@@ -156,7 +156,7 @@ export const PROJECT = {
   x: "https://x.com/satisium",
   threads: "https://www.threads.com/@satisium",
   github: "https://github.com/satisium/ease",
-  discord: "https://discord.gg/Jp3mJnqMT",
+  discord: "https://discord.gg/hKz3jqAnAj",
   instagram: "https://www.instagram.com/satisium/",
 } as const
 
@@ -164,7 +164,7 @@ export const AUTHOR = {
   name: "Satishkumar",
   x: "https://x.com/iamsatish4564",
   github: "https://github.com/satishkumarsajjan",
-  discord: "https://discord.gg/Jp3mJnqMT",
+  discord: "https://discord.gg/hKz3jqAnAj",
 } as const
 
 /**
