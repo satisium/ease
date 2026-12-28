@@ -1,4 +1,1 @@
-export {
-  MinimalLandingPage,
-  type MinimalLandingPageProps,
-} from "./minimal-landing-page"
+export { MinimalLandingPage } from "./minimal-landing-page"

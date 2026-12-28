@@ -15,7 +15,7 @@ import {
   syncHeroSquircleElement,
 } from "../hero-squircle"
 
-export interface HeroVariant1Props {
+interface HeroVariant1Props {
   className?: string
   text?: string
   badgeText?: string
@@ -28,7 +28,7 @@ export interface HeroVariant1Props {
   repo?: string
 }
 
-export type HeroProps = React.ComponentProps<"div">
+type HeroProps = React.ComponentProps<"div">
 
 /**
  * Static, zero-animation hero shell.
@@ -45,9 +45,9 @@ export function Hero({ className, children, ...props }: HeroProps) {
   )
 }
 
-export type HeroTopBarProps = React.ComponentProps<"header">
+type HeroTopBarProps = React.ComponentProps<"header">
 
-export function HeroTopBarBrand({
+function HeroTopBarBrand({
   className,
   children,
   ...props
@@ -91,9 +91,9 @@ export function HeroTopBar({ className, children, ...props }: HeroTopBarProps) {
   )
 }
 
-export type HeroBadgeProps = React.ComponentProps<"div">
+type HeroBadgeProps = React.ComponentProps<"div">
 
-export function HeroBadge({ className, children, ...props }: HeroBadgeProps) {
+function HeroBadge({ className, children, ...props }: HeroBadgeProps) {
   return (
     <div
       className={cn(
@@ -112,7 +112,7 @@ export function HeroBadge({ className, children, ...props }: HeroBadgeProps) {
   )
 }
 
-export interface HeroCanvasProps extends React.ComponentProps<"div"> {
+interface HeroCanvasProps extends React.ComponentProps<"div"> {
   className?: string
   text?: string
   badgeText?: string
@@ -212,7 +212,7 @@ export function HeroCanvas({
   )
 }
 
-export type HeroDescriptionProps = React.ComponentProps<"p">
+type HeroDescriptionProps = React.ComponentProps<"p">
 
 export function HeroDescription({
   className,
@@ -233,7 +233,7 @@ export function HeroDescription({
   )
 }
 
-export interface HeroActionsProps extends React.ComponentProps<"footer"> {
+interface HeroActionsProps extends React.ComponentProps<"footer"> {
   className?: string
   children?: React.ReactNode
   lightPreviewSrc?: string
@@ -274,7 +274,7 @@ export function HeroActions({
   )
 }
 
-export function HeroVariant1({
+function HeroVariant1({
   className,
   text = "ease.satisium.com",
   badgeText = "v1.0",

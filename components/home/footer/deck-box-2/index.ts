@@ -1,4 +1,1 @@
-export {
-  DeckBox2Variant1,
-  type DeckBox2Variant1Props,
-} from "./deck-box-2-variant-1"
+export { DeckBox2Variant1 } from "./deck-box-2-variant-1"

@@ -114,7 +114,7 @@ export function measureOpticalCenterY(
   }
 }
 
-export function calculateHeroSquircleMetrics(
+function calculateHeroSquircleMetrics(
   wrapper: HTMLElement | null,
   prefixLength: number
 ): HeroSquircleMetrics | null {

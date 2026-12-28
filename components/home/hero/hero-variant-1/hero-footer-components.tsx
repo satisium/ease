@@ -135,7 +135,7 @@ function GithubStarIcon() {
 // ==========================================
 // 1. DESKTOP GITHUB BUTTON
 // ==========================================
-export function DesktopGithubButton({
+function DesktopGithubButton({
   repo = REPO,
   className,
 }: {
@@ -194,7 +194,7 @@ export function DesktopGithubButton({
 // Concentric radii: 24px outer (rounded-3xl) / 8px pad (p-2) / 16px inner (rounded-2xl)
 // Zero entry animation, zero curtain overlay, zero layout shift.
 // ==========================================
-export interface MobileMediaCardProps {
+interface MobileMediaCardProps {
   lightPreviewSrc?: string
   darkPreviewSrc?: string
   ctaText?: string

@@ -84,6 +84,3 @@ export function FooterVariant3({
     </footer>
   )
 }
-
-export const MinimalFooter = FooterVariant3
-export const ToolFooter = FooterVariant3

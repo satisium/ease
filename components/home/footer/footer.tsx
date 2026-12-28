@@ -21,12 +21,12 @@ import { cn } from "@/lib/utils"
    COMPOUND ROOT: <Footer>
    ========================================================================== */
 
-export interface FooterProps extends React.ComponentProps<"footer"> {
+interface FooterProps extends React.ComponentProps<"footer"> {
   className?: string
   children?: React.ReactNode
 }
 
-export function Footer({
+function Footer({
   id = "site-footer",
   "aria-label": ariaLabel = "Site Footer",
   className,
@@ -49,7 +49,7 @@ export function Footer({
    SOCIAL ICONS & DOCK PRIMITIVES
    ========================================================================== */
 
-export function FooterSocialIcon({
+function FooterSocialIcon({
   platform,
   className,
 }: {
@@ -73,7 +73,7 @@ export function FooterSocialIcon({
   }
 }
 
-export interface FooterSocialDockProps extends React.ComponentProps<"div"> {
+interface FooterSocialDockProps extends React.ComponentProps<"div"> {
   socials?: SocialLink[]
   buttonClassName?: string
   squircle?: boolean
@@ -125,13 +125,13 @@ export function FooterSocialDock({
    BRAND ISLAND PRIMITIVE
    ========================================================================== */
 
-export interface FooterBrandIslandProps extends React.ComponentProps<"div"> {
+interface FooterBrandIslandProps extends React.ComponentProps<"div"> {
   productName?: string
   description?: string
   socials?: SocialLink[]
 }
 
-export function FooterBrandIsland({
+function FooterBrandIsland({
   productName = PRODUCT.name,
   description = "The architectural foundation for next-generation web craftsmanship.",
   socials = FOOTER_SOCIALS,
@@ -182,17 +182,13 @@ export function FooterBrandIsland({
    DIRECTORY MATRIX PRIMITIVES
    ========================================================================== */
 
-export interface FooterNavColumnProps {
+interface FooterNavColumnProps {
   title: string
   items: NavItem[]
   className?: string
 }
 
-export function FooterNavColumn({
-  title,
-  items,
-  className,
-}: FooterNavColumnProps) {
+function FooterNavColumn({ title, items, className }: FooterNavColumnProps) {
   return (
     <div className={cn("flex flex-col gap-3", className)}>
       <h3 data-type-role="eyebrow" className="font-semibold text-foreground">
@@ -230,11 +226,11 @@ export function FooterNavColumn({
   )
 }
 
-export interface FooterNavMatrixProps extends React.ComponentProps<"div"> {
+interface FooterNavMatrixProps extends React.ComponentProps<"div"> {
   navigation?: typeof FOOTER_NAV
 }
 
-export function FooterNavMatrix({
+function FooterNavMatrix({
   navigation = FOOTER_NAV,
   className,
   ...props
@@ -262,13 +258,13 @@ export function FooterNavMatrix({
    BASELINE & LEGAL ATTRIBUTION
    ========================================================================== */
 
-export interface FooterBaselineProps extends React.ComponentProps<"div"> {
+interface FooterBaselineProps extends React.ComponentProps<"div"> {
   companyName?: string
   authorName?: string
   authorHref?: string
 }
 
-export function FooterBaseline({
+function FooterBaseline({
   companyName = LEGAL.company,
   authorName = AUTHOR.name,
   authorHref = AUTHOR.x,
