@@ -39,8 +39,10 @@ export function initGa4(
 
   window.dataLayer = window.dataLayer || []
   if (!window.gtag) {
-    window.gtag = function gtag(...args: unknown[]) {
-      window.dataLayer?.push(args)
+    window.gtag = function gtag() {
+      // gtag.js requires the Arguments object; plain rest-param Arrays are silently ignored.
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments)
     }
   }
 
