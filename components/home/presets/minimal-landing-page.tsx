@@ -13,7 +13,13 @@ import {
   LandingBoxContent,
   LandingBoxFooter,
 } from "@/components/home/landing-box"
+import packageJson from "@/package.json"
 import { FooterVariant3 } from "@/components/home/footer"
+import { env } from "@/lib/env"
+
+const APP_VERSION = (
+  env.NEXT_PUBLIC_APP_VERSION || packageJson.version
+).replace(/^v/, "")
 
 export interface MinimalLandingPageProps {
   className?: string
@@ -32,7 +38,10 @@ export function MinimalLandingPage({
             {/* Unit 1 (top): Grounded directly below TopBar — zero dead top band */}
             <HeroTopBar />
             <div className="mt-12 flex w-full flex-col items-center sm:mt-14 md:mt-16">
-              <HeroCanvas text="ease.satisium.com" badgeText="v1.0" />
+              <HeroCanvas
+                text="ease.satisium.com"
+                badgeText={`v${APP_VERSION}`}
+              />
               <HeroDescription>
                 Desktop-only easing visualizer to select, customize, compare,
                 and export any curve.

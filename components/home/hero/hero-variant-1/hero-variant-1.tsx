@@ -123,7 +123,7 @@ interface HeroCanvasProps extends React.ComponentProps<"div"> {
 export function HeroCanvas({
   className,
   text = "ease.satisium.com",
-  badgeText = "v1.0",
+  badgeText,
   prefixLength,
   children,
   ...props
@@ -277,7 +277,7 @@ export function HeroActions({
 function HeroVariant1({
   className,
   text = "ease.satisium.com",
-  badgeText = "v1.0",
+  badgeText,
   description = "Desktop-only easing visualizer to select, customize, compare, and export any curve.",
   prefixLength,
   lightPreviewSrc = "/ease-studio-preview-light.webp",
