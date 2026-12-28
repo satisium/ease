@@ -23,7 +23,7 @@ for (const route of ROUTES) {
     if (route === "/") {
       if (isMobile) {
         await expect(
-          page.getByRole("heading", { name: "Satisium Ease" })
+          page.getByRole("heading", { name: /ease\.satisium\.com/i })
         ).toBeVisible()
       } else {
         await expect(page.locator("main").first()).toBeVisible()
@@ -43,7 +43,7 @@ test("/ renders studio directly without redirecting to /app", async ({
   await expect(page).not.toHaveURL(/\/app/)
   if (isMobile) {
     await expect(
-      page.getByRole("heading", { name: "Satisium Ease" })
+      page.getByRole("heading", { name: /ease\.satisium\.com/i })
     ).toBeVisible()
   } else {
     await expect(page.locator("main").first()).toBeVisible()
@@ -70,18 +70,21 @@ test("/ renders studio primitives default, preset catalog, and opens export dial
   await expect(page.getByText("Export Motion Kinetics")).toBeVisible()
 })
 
-test("mobile viewport (375px) renders graceful desktop handoff card", async ({
+test("mobile viewport (375px) renders dedicated mobile landing page", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 667 })
   await page.goto("/")
   await expect(
-    page.getByRole("heading", { name: "Satisium Ease" })
+    page.getByRole("heading", { name: /ease\.satisium\.com/i })
   ).toBeVisible()
   await expect(
-    page.getByText("Crafted for desktop screens (1024px+)", { exact: false })
+    page.getByText("Desktop-only easing visualizer", { exact: false })
   ).toBeVisible()
-  await expect(page.getByRole("link", { name: "View on GitHub" })).toBeVisible()
+  await expect(
+    page.getByRole("button", { name: /Copy desktop link/i })
+  ).toBeVisible()
+  await expect(page.getByRole("link", { name: "Star on GitHub" })).toBeVisible()
 })
 
 test("theme toggle persists across navigation", async ({ page, isMobile }) => {

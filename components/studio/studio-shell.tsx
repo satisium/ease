@@ -1,13 +1,13 @@
 "use client"
 
 import * as React from "react"
+import { MinimalLandingPage } from "@/components/home/presets"
 import { MotionConfig, MotionConfigContext } from "motion/react"
 import { useEaseStore } from "@/hooks/use-ease-store"
 import { StudioUiProvider, useStudioUi } from "./studio-ui-context"
 import { AuditionView } from "./modes/audition/audition-view"
 import { ExportDialog } from "./export-dialog"
 import { ErrorBoundary } from "@/components/error-boundary"
-import { PROJECT } from "@/lib/social-links"
 
 function StudioShellInner() {
   const isPlaying = useEaseStore((s) => s.isPlaying)
@@ -35,19 +35,6 @@ function StudioShellInner() {
   const backToPresets = useEaseStore((s) => s.backToPresets)
 
   const { toggleTimeline } = useStudioUi()
-
-  const [copiedMobileUrl, setCopiedMobileUrl] = React.useState(false)
-  const handleCopyMobileUrl = React.useCallback(async () => {
-    try {
-      if (typeof window !== "undefined") {
-        await navigator.clipboard.writeText(window.location.href)
-        setCopiedMobileUrl(true)
-        setTimeout(() => setCopiedMobileUrl(false), 2000)
-      }
-    } catch {
-      // Fallback
-    }
-  }, [])
 
   // Global Ergonomic Hotkeys (EASE_USER_FLOW.md §9)
   React.useEffect(() => {
@@ -147,38 +134,13 @@ function StudioShellInner() {
 
   return (
     <>
-      {/* 📱 Mobile Guard (< 1024px) */}
-      <div className="flex h-dvh w-full items-center justify-center bg-muted p-4 select-none lg:hidden">
-        <div className="flex w-full max-w-[340px] flex-col items-center gap-3 rounded-2xl bg-background p-6 text-center">
-          <h2
-            data-type-role="title-md"
-            className="font-semibold text-foreground"
-          >
-            Satisium Ease
-          </h2>
-          <p data-type-role="body-xs" className="text-muted-foreground">
-            Crafted for desktop screens (1024px+) to sculpt 120fps motion
-            curves, inspect physics dynamics, and run side-by-side curve duels.
-          </p>
-          <button
-            type="button"
-            onClick={handleCopyMobileUrl}
-            aria-label="Copy studio link for desktop"
-            data-type-role="panel-title"
-            className="inline-flex h-9 w-full cursor-pointer items-center justify-center rounded-lg bg-foreground font-medium text-background motion-instant hover:opacity-90"
-          >
-            {copiedMobileUrl ? "Link Copied" : "Copy Link for Desktop"}
-          </button>
-          <a
-            href={PROJECT.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-type-role="panel-title"
-            className="inline-flex h-9 w-full items-center justify-center rounded-lg bg-secondary font-medium text-foreground motion-instant hover:bg-muted"
-          >
-            View on GitHub
-          </a>
-        </div>
+      {/* 📱 Mobile Landing Page (< 1024px) */}
+      <div
+        data-type-scope="landing"
+        data-motion-scope="landing"
+        className="min-h-dvh w-full lg:hidden"
+      >
+        <MinimalLandingPage />
       </div>
 
       {/* 🖥️ Desktop Workstation (1024px+) */}
