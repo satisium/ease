@@ -72,7 +72,11 @@ describe("Phase D Master Integration: Mode 1 <-> Mode 2 <-> Mode 3 In-Place Morp
     expect(
       within(screen.getByLabelText("Studio Brand Lockup")).getByText("Ease")
     ).toBeDefined()
-    expect(screen.getByText(/^v\d+\.\d+\.\d+$/)).toBeDefined()
+    expect(
+      within(screen.getByLabelText("Studio Brand Lockup")).getByText(
+        /^v\d+\.\d+\.\d+$/
+      )
+    ).toBeDefined()
     expect(screen.getByLabelText("Preset Catalog")).toBeDefined()
     expect(screen.getByLabelText("Play animation")).toBeDefined()
     expect(screen.getByLabelText("Compare Queue")).toBeDefined()
