@@ -5,7 +5,14 @@
 
 import * as React from "react"
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest"
-import { render, screen, act, fireEvent, waitFor } from "@testing-library/react"
+import {
+  render,
+  screen,
+  act,
+  fireEvent,
+  waitFor,
+  within,
+} from "@testing-library/react"
 import { MotionConfig } from "motion/react"
 import { EaseStoreProvider, useEaseStoreApi } from "@/hooks/use-ease-store"
 import { StudioShell } from "@/components/studio/studio-shell"
@@ -62,7 +69,9 @@ describe("Phase D Master Integration: Mode 1 <-> Mode 2 <-> Mode 3 In-Place Morp
     expect(leftFlank).not.toBeNull()
 
     // Anchors are continuously mounted: BrandSlab, PresetCatalog, TimelineConsole, CompareQueueSlab, Export
-    expect(screen.getByText("Ease")).toBeDefined()
+    expect(
+      within(screen.getByLabelText("Studio Brand Lockup")).getByText("Ease")
+    ).toBeDefined()
     expect(screen.getByText(/^v\d+\.\d+\.\d+$/)).toBeDefined()
     expect(screen.getByLabelText("Preset Catalog")).toBeDefined()
     expect(screen.getByLabelText("Play animation")).toBeDefined()

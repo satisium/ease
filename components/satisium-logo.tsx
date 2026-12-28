@@ -24,7 +24,7 @@ export interface SatisiumLogoProps extends React.SVGProps<SVGSVGElement> {
 }
 
 // Continuous-curvature Apple-style squircle (108x108 viewBox, flat, wrapper-free)
-const APPLE_SQUIRCLE_PATH =
+export const APPLE_SQUIRCLE_PATH =
   "M 43 0 H 65 " +
   "C 83.5 0 93.2 4.0 98.6 9.4 " +
   "C 104.0 14.8 108 24.5 108 43 " +
